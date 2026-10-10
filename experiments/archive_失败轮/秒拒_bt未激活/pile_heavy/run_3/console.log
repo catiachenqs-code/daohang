@@ -1,0 +1,25 @@
+[17:13:36] AMCL active + 动作服务在线，发初值
+[17:13:36] 1) 读真值 → /initialpose
+真值: (2.300, 2.400)
+INITPOSE_SENT x2
+[17:13:37] 2) 场景注入: /mnt/d/导航/ranger_mini_v3_navigation/scenarios/pile_heavy.yaml
+[17:13:47] 3) eval_runner: /mnt/d/导航/ranger_mini_v3_navigation/tasks/patrol_a.yaml -> /mnt/d/导航/experiments/pile_heavy/run_3
+[INFO] [1791623628.691040897] [eval_runner]: 评测任务集 patrol_a_001: 4 个目标, goal_tolerance=0.15m, 默认超时 180.0s (sim)
+[INFO] [1791623628.693332417] [eval_runner]: TASK g1_west_mid -> [3.5, 3.2, 0.0] (timeout 180.0s)
+[WARN] [1791623628.947373870] [eval_runner]: 目标 g1_west_mid 第 1 次未接受（done=True），5s 后重试
+[WARN] [1791623633.953545247] [eval_runner]: 目标 g1_west_mid 第 2 次未接受（done=True），放弃
+[INFO] [1791623638.959410297] [eval_runner]: TASK g1_west_mid goal_reject makespan=None drift_final=None
+[INFO] [1791623638.959750365] [eval_runner]: TASK g2_ne_change_zone -> [8.0, 4.4, 1.5707963] (timeout 180.0s)
+[WARN] [1791623638.962813615] [eval_runner]: 目标 g2_ne_change_zone 第 1 次未接受（done=True），5s 后重试
+[WARN] [1791623643.966156527] [eval_runner]: 目标 g2_ne_change_zone 第 2 次未接受（done=True），放弃
+[INFO] [1791623648.969341929] [eval_runner]: TASK g2_ne_change_zone goal_reject makespan=None drift_final=None
+[INFO] [1791623648.969781882] [eval_runner]: TASK g3_se_corner -> [9.8, 1.3, 3.1415926] (timeout 180.0s)
+[WARN] [1791623648.973726904] [eval_runner]: 目标 g3_se_corner 第 1 次未接受（done=True），5s 后重试
+[WARN] [1791623653.978934061] [eval_runner]: 目标 g3_se_corner 第 2 次未接受（done=True），放弃
+[INFO] [1791623658.985842192] [eval_runner]: TASK g3_se_corner goal_reject makespan=None drift_final=None
+[INFO] [1791623658.986114136] [eval_runner]: TASK g4_home -> [2.6, 2.2, 0.0] (timeout 150.0s)
+[WARN] [1791623658.988759245] [eval_runner]: 目标 g4_home 第 1 次未接受（done=True），5s 后重试
+[WARN] [1791623663.993987442] [eval_runner]: 目标 g4_home 第 2 次未接受（done=True），放弃
+[INFO] [1791623668.997842745] [eval_runner]: TASK g4_home goal_reject makespan=None drift_final=None
+[INFO] [1791623669.416418216] [eval_runner]: 评测完成: SR=0.0 (0/4) -> 20261010_091348_patrol_a_001.summary.yaml
+EVAL_RUN_DONE

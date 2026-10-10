@@ -10,6 +10,8 @@ TASK="$1"; OUT="$2"; SCEN="${3:-}"
 source /opt/ros/humble/setup.bash
 # WSL2 的 /dev/shm + FastDDS SHM 传输会留僵尸端口锁（幽灵服务/秒拒根因之一）→ 纯 UDP
 export FASTDDS_BUILTIN_TRANSPORTS=UDPv4
+# WSL2 vEthernet 上 FastDDS 服务响应会丢包（lifecycle 卡死根因）→ 强制 loopback
+export ROS_LOCALHOST_ONLY=1
 source ~/ranger_ws/install/setup.bash
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
 
@@ -24,20 +26,19 @@ if [ "$READY" != "1" ]; then
     echo "NAV_NOT_READY: amcl state='$st'（重启栈后再试）"
     exit 2
 fi
-# 把关②：bt_navigator 动作服务必须已发现（AMCL active ≠ 整栈就绪——
-# 2026-10-10 run_2b 四任务全 no_action_server 就是这个竞态）
-ACTION_OK=0
-for i in $(seq 1 30); do
-    if timeout 5 ros2 action list 2>/dev/null | grep -q "navigate_to_pose"; then
-        ACTION_OK=1; break
-    fi
+# 把关②：bt_navigator 必须已激活（动作服务在节点构造时就存在，未激活照样秒拒目标
+# ——查 lifecycle 而不是 action list，2026-10-10 矩阵 5 轮全灭的根因）
+BT_OK=0
+for i in $(seq 1 60); do
+    bt=$(timeout 5 ros2 lifecycle get /bt_navigator 2>/dev/null | head -1)
+    case "$bt" in active*) BT_OK=1; break;; esac   # 前缀匹配，防 inactive 误判
     sleep 2
 done
-if [ "$ACTION_OK" != "1" ]; then
-    echo "NAV_NOT_READY: navigate_to_pose 动作服务未发现"
+if [ "$BT_OK" != "1" ]; then
+    echo "NAV_NOT_READY: bt_navigator state='$bt'"
     exit 2
 fi
-echo "[$(date +%H:%M:%S)] AMCL active + 动作服务在线，发初值"
+echo "[$(date +%H:%M:%S)] AMCL + bt_navigator 均 active，发初值"
 
 echo "[$(date +%H:%M:%S)] 1) 读真值 → /initialpose"
 python3 - <<'EOF'

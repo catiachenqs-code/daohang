@@ -12,6 +12,8 @@ sleep 3
 cd ~/ranger_ws
 # WSL2 的 /dev/shm + FastDDS SHM 传输会留僵尸端口锁（幽灵服务/秒拒根因之一）→ 纯 UDP
 export FASTDDS_BUILTIN_TRANSPORTS=UDPv4
+# WSL2 vEthernet 上 FastDDS 服务响应会丢包（lifecycle 卡死根因）→ 强制 loopback
+export ROS_LOCALHOST_ONLY=1
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 export LIBGL_ALWAYS_SOFTWARE=1
