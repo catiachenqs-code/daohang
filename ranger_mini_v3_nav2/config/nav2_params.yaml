@@ -1,0 +1,198 @@
+# Nav2 全套参数（Humble），经 nav2_bringup 的 localization/navigation launch 加载。
+# ══ 参数依据（可追溯）══════════════════════════════════════════════
+#  速度上限   cmd_vel_to_joints.py 硬限幅 2.0 m/s / 3.0 rad/s；
+#             交接 README 第 6 节要求先低速验证 -> 起步 0.3 m/s / 0.4 rad/s
+#  footprint  底盘轮位 x=±0.25、y=±0.19~0.206，轮半径 0.09~0.1
+#             （chassis_kinematics.py WHEEL_POS）→ 车轮包络 x±0.35 / y±0.31，
+#             再加机械臂/绑扎枪外伸未知量与 padding -> x±0.40 / y±0.35
+#             ⚠️ TODO：按整机真实包络（含绑扎枪收拢/展开两态）实测后修正
+#  激光      /scan frame=rslidar，有效 0.1~20m（scan_republisher.py）
+#  坐标系    只允许一条 map->odom（AMCL）+ 一条 odom->base_link（仿真）
+# ═════════════════════════════════════════════════════════════════
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: true
+    global_frame: map
+    robot_base_frame: base_link
+    default_bt_xml_filename: "navigate_to_pose_w_replanning_and_recovery.xml"
+    # 注意：默认 BT 的恢复分支含 Spin/BackUp。四轮转向底盘这两种行为
+    # 未单独验证前，尽量在空旷区试跑；一旦出现异常旋转/倒车，先 Ctrl-C
+    # （交接 README 第 6 节第 3 条），再考虑换无恢复 BT。
+
+controller_server:
+  ros__parameters:
+    use_sim_time: true
+    controller_frequency: 20.0
+    min_x_velocity_threshold: 0.001
+    min_theta_velocity_threshold: 0.001
+    controller_plugins: ["FollowPath"]
+
+    FollowPath:
+      # Humble 的插件类名（新版文档的 nav2_regulated_pure_pursuit:: 在此不存在）
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 0.3            # 起步低速；验证后逐步提，勿超 2.0
+      lookahead_dist: 0.6
+      min_lookahead_dist: 0.3
+      max_lookahead_dist: 0.9
+      lookahead_time: 1.5
+      transform_tolerance: 0.1
+      use_velocity_scaled_lookahead_dist: false
+      min_approach_linear_velocity: 0.05
+      approach_velocity_scaling_dist: 0.6
+      use_collision_detection: true
+      max_allowed_time_to_collision_up_to_carrot: 1.0
+      use_regulated_linear_velocity_scaling: true
+      use_cost_regulated_linear_velocity_scaling: false
+      regulated_linear_velocity_min_ratio: 0.25
+      regulated_linear_velocity_scaling_radius: 0.9
+      regulated_linear_velocity_min_speed: 0.075
+      # 四轮转向支持原地旋转（cmd_vel_to_joints 纯自转分支），先用它
+      # 对准航向；倒车保持关闭（交接 README 对倒车恢复同样保留意见）
+      use_rotate_to_heading: true
+      rotate_to_heading_min_angle: 0.785
+      rotate_to_heading_angular_vel: 0.4
+      max_angular_accel: 2.5
+      allow_reversing: false
+      max_robot_pose_search_dist: 10.0
+
+planner_server:
+  ros__parameters:
+    use_sim_time: true
+    expected_planner_frequency: 5.0
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.3
+      use_astar: true
+      allow_unknown: false
+
+behavior_server:
+  ros__parameters:
+    use_sim_time: true
+    costmap_topic: local_costmap/costmap_raw
+    footprint_topic: local_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "wait"]
+    spin:
+      plugin: "nav2_behaviors/Spin"
+    backup:
+      plugin: "nav2_behaviors/BackUp"
+    drive_on_heading:
+      plugin: "nav2_behaviors/DriveOnHeading"
+    wait:
+      plugin: "nav2_behaviors/Wait"
+    global_frame: odom
+    robot_base_frame: base_link
+    transform_tolerance: 0.1
+    # 恢复行为速度同控制器：低速起步
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 0.4
+    min_rotational_vel: 0.1
+    rotational_acc_lim: 2.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: true
+      global_frame: odom
+      robot_base_frame: base_link
+      rolling_window: true
+      width: 3        # Humble 的 costmap width/height 声明为 int，写 3.0 会崩
+      height: 3
+      resolution: 0.05
+      transform_tolerance: 0.1
+      footprint: "[[0.40, 0.35], [0.40, -0.35], [-0.40, -0.35], [-0.40, 0.35]]"
+      plugins: ["obstacle_layer", "inflation_layer"]
+
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: "LaserScan"
+          # scan_republisher 发布 BEST_EFFORT/depth=1；Nav2 代价地图
+          # 感知源默认 SensorDataQoS，与之一致
+          clearing: true
+          marking: true
+          raytrace_max_range: 18.0
+          obstacle_max_range: 15.0
+          inf_is_valid: false
+
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.45   # 略大于半宽 0.35，逼路径离开墙/料堆
+
+      always_send_full_costmap: true
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: true
+      global_frame: map
+      robot_base_frame: base_link
+      transform_tolerance: 0.1
+      footprint: "[[0.40, 0.35], [0.40, -0.35], [-0.40, -0.35], [-0.40, 0.35]]"
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: true
+
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: "LaserScan"
+          clearing: true
+          marking: true
+          raytrace_max_range: 18.0
+          obstacle_max_range: 15.0
+          inf_is_valid: false
+
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 3.0
+        inflation_radius: 0.45
+
+      always_send_full_costmap: true
+
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: ""    # 由 navigation.launch.py 的 map 参数注入
+
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    base_frame_id: base_link
+    odom_frame_id: odom
+    global_frame_id: map
+    scan_topic: /scan
+    set_initial_pose: false   # 用 RViz 2D Pose Estimate 给初值
+    # 仿真真值里程计漂移极小 → 运动噪声给小值，主要靠匹配修正
+    alpha1: 0.05   # 里程计旋转-旋转噪声
+    alpha2: 0.05   # 里程计旋转-平移噪声
+    alpha3: 0.05   # 里程计平移-平移噪声
+    alpha4: 0.05   # 里程计平移-旋转噪声
+    alpha5: 0.05
+    laser_max_range: 18.0
+    max_beams: 120
+    # 2026-10-10 依据 baseline run_2 发散收紧（g3 amcl_err 涨到 1.5m、静态图上中途丢失）：
+    # 仿真激光无噪声、odom≡真值 → 测量模型应收紧。旧值 z_hit 0.6 / z_rand 0.3 /
+    # max_beams 60——30% 随机测量权重会让粒子被随机项拉飞（门洞/钢筋网区尤甚）
+    z_hit: 0.9
+    z_short: 0.05
+    z_max: 0.05
+    z_rand: 0.05
+    sigma_hit: 0.15
+    laser_model_type: "likelihood_field"
+    odometry_model_type: "diff-corrected"   # 4WS 按差速近似起步
+    tf_broadcast: true                      # AMCL 负责 map->odom（唯一）
+    transform_tolerance: 0.1
+    recovery_alpha_slow: 0.001
+    recovery_alpha_fast: 0.1

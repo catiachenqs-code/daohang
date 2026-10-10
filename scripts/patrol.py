@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""航点巡逻驱动器 v2：订阅真值里程计，P 控制发 /cmd_vel 依次走航点。
+
+v2 改动：
+  - 心跳日志（含位姿/目标/指令），无论走到哪一步每5s必打一行
+  - 旋转卡死诊断：持续大航向差时打印 ROTATION_STUCK（方向符号问题的活证据）
+  - 全部 print 立即 flush；从 Linux 家目录运行（避开 /mnt 9p 抖动）
+"""
+import math
+import time
+
+import rclpy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
+
+WPTS = [
+    (3.5, 3.2), (5.0, 3.4), (6.5, 3.4),
+    (8.0, 4.4), (9.3, 4.4), (10.4, 4.0),   # 东北角
+    (10.4, 2.0),                            # 沿东墙南下（v2: 补东墙观测）
+    (9.8, 1.4), (8.2, 1.3),
+    (6.5, 3.4), (5.0, 3.4),
+    (3.2, 4.4), (2.6, 3.2), (2.6, 1.4),
+    (2.3, 2.4),
+]
+
+V = 0.22
+W_ANG = 0.35
+REACH = 0.25
+STALL = 40.0
+TOTAL = 840.0
+
+
+def yaw_of(q):
+    return math.atan2(2.0 * (q.w * q.z + q.x * q.y),
+                      1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+
+
+def main():
+    rclpy.init()
+    node = rclpy.create_node("patrol_driver")
+    pub = node.create_publisher(Twist, "/cmd_vel", 10)
+    st = {
+        "pose": None, "i": 0, "stall_t": time.monotonic(),
+        "hb_t": 0.0, "pub_cnt": 0, "rot_since": None, "t0": time.monotonic(),
+        "done": False,
+    }
+
+    def on_odom(m):
+        p = m.pose.pose
+        st["pose"] = (p.position.x, p.position.y, yaw_of(p.orientation))
+
+    node.create_subscription(Odometry, "/ground_truth/odom", on_odom, 10)
+
+    def heartbeat(tag):
+        now = time.monotonic()
+        if now - st["hb_t"] > 5.0:
+            st["hb_t"] = now
+            p = st["pose"]
+            ps = f"({p[0]:.2f},{p[1]:.2f},{p[2]:+.2f})" if p else "无"
+            tgt = WPTS[min(st["i"], len(WPTS) - 1)]
+            print(f"[hb] {tag} 位姿{ps} WP{st['i']}{tgt} 已发{st['pub_cnt']}",
+                  flush=True)
+
+    def tick():
+        if st["done"]:
+            return
+        if st["pose"] is None:
+            heartbeat("等odom")
+            return
+        now = time.monotonic()
+        x, y, th = st["pose"]
+
+        if now - st["stall_t"] > STALL:
+            print(f"[patrol] WP{st['i']} 超时未达，跳过", flush=True)
+            st["i"] += 1
+            st["stall_t"] = now
+            st["rot_since"] = None
+        if st["i"] >= len(WPTS):
+            pub.publish(Twist())
+            print("[patrol] PATROL_DONE", flush=True)
+            st["done"] = True
+            rclpy.shutdown()
+            return
+
+        tx, ty = WPTS[st["i"]]
+        dx, dy = tx - x, ty - y
+        d = math.hypot(dx, dy)
+        if d < REACH:
+            print(f"[patrol] WP{st['i']} ({tx},{ty}) 已到达", flush=True)
+            st["i"] += 1
+            st["stall_t"] = now
+            st["rot_since"] = None
+            return
+
+        tgt = math.atan2(dy, dx)
+        err = math.atan2(math.sin(tgt - th), math.cos(tgt - th))
+        t = Twist()
+        if abs(err) > 0.6:
+            t.angular.z = W_ANG * (1.0 if err > 0 else -1.0)
+            if st["rot_since"] is None:
+                st["rot_since"] = now
+            elif now - st["rot_since"] > 15.0:
+                print(f"[patrol] ROTATION_STUCK err={err:+.2f} th={th:+.2f} "
+                      f"tgt={tgt:+.2f}（持续纯转15s+，疑似转向符号问题）",
+                      flush=True)
+                st["rot_since"] = now
+        else:
+            st["rot_since"] = None
+            t.angular.z = max(-W_ANG, min(W_ANG, 1.5 * err))
+            t.linear.x = V if abs(err) < 0.3 else 0.08
+        pub.publish(t)
+        st["pub_cnt"] += 1
+        heartbeat("行进" if t.linear.x else "转向")
+
+    def watchdog():
+        if time.monotonic() - st["t0"] > TOTAL and not st["done"]:
+            pub.publish(Twist())
+            print("[patrol] 总时长超限，停车收工", flush=True)
+            st["done"] = True
+            rclpy.shutdown()
+
+    node.create_timer(0.1, tick)
+    node.create_timer(5.0, watchdog)
+    try:
+        rclpy.spin(node)
+    except Exception as e:
+        print(f"[patrol] spin异常退出: {type(e).__name__}: {e}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

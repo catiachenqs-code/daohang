@@ -1,0 +1,8 @@
+# 对照组：全程无变化——静态基线，用于测"静态地图导航"本身的指标
+# （变化组的 SR/碰撞/漂移都要跟这组比）
+scenario:
+  id: baseline_static_001
+  description: "对照组：零变化，静态地图本来就该跑好"
+  world: laboratory
+  hold_after_last: 60.0
+events: []
