@@ -49,7 +49,8 @@ def _code_version():
     except OSError:
         sha = "unknown"
     git = ""
-    for repo in (Path.cwd(), Path(__file__).resolve().parents[2]):
+    for repo in (Path.cwd(), Path("/mnt/d/导航"), Path("D:/导航"),
+                 Path(__file__).resolve().parents[2]):
         try:
             out = subprocess.run(
                 ["git", "-C", str(repo), "describe", "--always", "--dirty"],

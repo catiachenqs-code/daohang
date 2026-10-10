@@ -1,18 +1,17 @@
-# 上游交接大件（不进版本库，原件在 交接原件/ 和根目录）
-仿真(1)/
-导航套件配置清单/
-知识库导出PDF/
+# 大体积资产/交接原件不入库（源码、脚本、实验数据、文档入库）
 论文PDF/
+知识库导出PDF/
+仿真(1)/
 交接原件/
-# 一次性/归档
-archive/
-experiments/archive_失败轮/
-# 构建产物/临时
-log/
-build/
-install/
+导航套件配置清单/
+archive/log/
 __pycache__/
 *.pyc
-# 大文件
-*.zip
-*.pgm
+*.stale
+.pytest_cache/
+build/
+install/
+log/
+*.bag
+*.db3
+*.egg-info?

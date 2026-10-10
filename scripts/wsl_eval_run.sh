@@ -11,7 +11,7 @@ source /opt/ros/humble/setup.bash
 source ~/ranger_ws/install/setup.bash
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
 
-# 把关：AMCL 必须已激活（lifecycle 竞态会让它卡在未激活态，此时导航必败）
+# 把关①：AMCL 必须已激活（lifecycle 竞态会让它卡在未激活态，此时导航必败）
 READY=0
 for i in $(seq 1 30); do
     st=$(timeout 5 ros2 lifecycle get /amcl 2>/dev/null)
@@ -22,7 +22,20 @@ if [ "$READY" != "1" ]; then
     echo "NAV_NOT_READY: amcl state='$st'（重启栈后再试）"
     exit 2
 fi
-echo "[$(date +%H:%M:%S)] AMCL active，发初值"
+# 把关②：bt_navigator 动作服务必须已发现（AMCL active ≠ 整栈就绪——
+# 2026-10-10 run_2b 四任务全 no_action_server 就是这个竞态）
+ACTION_OK=0
+for i in $(seq 1 30); do
+    if timeout 5 ros2 action list 2>/dev/null | grep -q "navigate_to_pose"; then
+        ACTION_OK=1; break
+    fi
+    sleep 2
+done
+if [ "$ACTION_OK" != "1" ]; then
+    echo "NAV_NOT_READY: navigate_to_pose 动作服务未发现"
+    exit 2
+fi
+echo "[$(date +%H:%M:%S)] AMCL active + 动作服务在线，发初值"
 
 echo "[$(date +%H:%M:%S)] 1) 读真值 → /initialpose"
 python3 - <<'EOF'
