@@ -5,8 +5,9 @@
 # 每轮：清场 → 冷启动仿真+导航(AMCL 自愈) → rosbag 录制 → wsl_eval_run.sh
 # 产物：D:\导航\experiments\<cond>\run_N\{jsonl,summary.yaml,console.log,nav.log,bag/}
 exec > /tmp/matrix.log 2>&1
-# 死亡取证：编排器异常退出时记录信号（两次神秘死亡都在第 2 轮 start_stack 段）
-trap 'echo "[$(date +%H:%M:%S)] MATRIX_EXIT signal=$? 最后一行=$BASH_LINENO" >> /tmp/matrix.log' EXIT
+# 死亡取证：编排器异常退出时记录信号 + 执行轨迹（两次神秘死亡都在第 2/3 轮 start_stack 段）
+trap 'echo "[$(date +%H:%M:%S)] MATRIX_EXIT signal=$? line=$BASH_LINENO cmd=$BASH_COMMAND" >> /tmp/matrix.log' EXIT
+set -x
 
 D=/mnt/d/导航
 EXP=$D/experiments
