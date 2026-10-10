@@ -10,6 +10,8 @@ pkill -f async_slam_toolbox 2>/dev/null
 sleep 3
 
 cd ~/ranger_ws
+# WSL2 的 /dev/shm + FastDDS SHM 传输会留僵尸端口锁（幽灵服务/秒拒根因之一）→ 纯 UDP
+export FASTDDS_BUILTIN_TRANSPORTS=UDPv4
 source /opt/ros/humble/setup.bash
 source install/setup.bash
 export LIBGL_ALWAYS_SOFTWARE=1
@@ -18,7 +20,7 @@ export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/opt/ros/humble/lib:${IGN_GAZEBO_SYSTEM_PLU
 export GZ_SIM_SYSTEM_PLUGIN_PATH=/opt/ros/humble/lib:${GZ_SIM_SYSTEM_PLUGIN_PATH:-}
 
 echo "[$(date +%H:%M:%S)] 启动仿真..." | tee /tmp/stack.log
-ros2 launch ranger_mini_v3_gazebo laboratory_sim.launch.py \
+setsid ros2 launch ranger_mini_v3_gazebo laboratory_sim.launch.py \
     start_gazebo_gui:=false start_sensor_rviz:=false enable_cameras:=false \
     > /tmp/sim.log 2>&1 &
 SIM_PID=$!
@@ -49,7 +51,7 @@ MAX_NAV_TRY=3
 while [ "$NAV_TRY" -lt "$MAX_NAV_TRY" ]; do
     NAV_TRY=$((NAV_TRY+1))
     echo "[$(date +%H:%M:%S)] 启动导航栈 (第 $NAV_TRY/$MAX_NAV_TRY 次)..." | tee -a /tmp/stack.log
-    ros2 launch ranger_mini_v3_nav2 navigation.launch.py rviz:=true \
+    setsid ros2 launch ranger_mini_v3_nav2 navigation.launch.py rviz:=true \
         > /tmp/nav.log 2>&1 &
     NAV_PID=$!
     if nav_up; then

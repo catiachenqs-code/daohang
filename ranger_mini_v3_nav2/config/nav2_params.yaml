@@ -182,6 +182,10 @@ amcl:
     alpha5: 0.05
     laser_max_range: 18.0
     max_beams: 120
+    # 粒子数显式上调（2026-10-10 run_3 复盘：AMCL 误差沿任务递增 0.02→0.29，
+    # 东南角南侧开放无特征，默认 500-2000 粒子在该区漂移累积，g4 因此超时）
+    min_particles: 1000
+    max_particles: 5000
     # 2026-10-10 依据 baseline run_2 发散收紧（g3 amcl_err 涨到 1.5m、静态图上中途丢失）：
     # 仿真激光无噪声、odom≡真值 → 测量模型应收紧。旧值 z_hit 0.6 / z_rand 0.3 /
     # max_beams 60——30% 随机测量权重会让粒子被随机项拉飞（门洞/钢筋网区尤甚）

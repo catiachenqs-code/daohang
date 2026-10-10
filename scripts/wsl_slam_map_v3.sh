@@ -4,6 +4,8 @@
 # 是东南角 AMCL 退化/任务 abort 的根因。v3 巡逻加 (6.5,0.9)(4.5,0.9)(2.8,1.0) 南带。
 exec > /tmp/map_v3.log 2>&1
 source /opt/ros/humble/setup.bash
+# WSL2 的 /dev/shm + FastDDS SHM 传输会留僵尸端口锁（幽灵服务/秒拒根因之一）→ 纯 UDP
+export FASTDDS_BUILTIN_TRANSPORTS=UDPv4
 source ~/ranger_ws/install/setup.bash
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
 export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/opt/ros/humble/lib:${IGN_GAZEBO_SYSTEM_PLUGIN_PATH:-}

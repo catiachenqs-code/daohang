@@ -14,6 +14,8 @@ EXP=$D/experiments
 TASK=$D/ranger_mini_v3_navigation/tasks/patrol_a.yaml
 
 source /opt/ros/humble/setup.bash
+# WSL2 的 /dev/shm + FastDDS SHM 传输会留僵尸端口锁（幽灵服务/秒拒根因之一）→ 纯 UDP
+export FASTDDS_BUILTIN_TRANSPORTS=UDPv4
 source ~/ranger_ws/install/setup.bash
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
 export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/opt/ros/humble/lib:${IGN_GAZEBO_SYSTEM_PLUGIN_PATH:-}
@@ -30,8 +32,16 @@ start_stack() {
     pkill -9 -f scenario_runner 2>/dev/null
     pkill -9 -f eval_runner 2>/dev/null
     sleep 3
+    # 等 DDS 里的旧 bt_navigator 真正消散（否则动作服务探测会匹配到幽灵，
+    # 新目标全被秒拒——run_3 四连 goal_reject 的根因，2026-10-10）
+    for i in $(seq 1 15); do
+        timeout 5 ros2 node list 2>/dev/null | grep -q "bt_navigator" || break
+        sleep 2
+    done
 
-    ros2 launch ranger_mini_v3_gazebo laboratory_sim.launch.py \
+    # setsid：隔离进程组——ros2 launch 被 pkill 后清场会杀整个进程组，
+    # 不隔离就会连坐杀死矩阵编排器本身（2026-10-10 三次神秘死亡的根因）
+    setsid ros2 launch ranger_mini_v3_gazebo laboratory_sim.launch.py \
         start_gazebo_gui:=false start_sensor_rviz:=false enable_cameras:=false \
         > /tmp/sim.log 2>&1 &
     for i in $(seq 1 30); do
@@ -41,7 +51,7 @@ start_stack() {
 
     # 导航栈 + AMCL 激活自愈（≤3 次）
     for try in 1 2 3; do
-        ros2 launch ranger_mini_v3_nav2 navigation.launch.py rviz:=false \
+        setsid ros2 launch ranger_mini_v3_nav2 navigation.launch.py rviz:=false \
             > /tmp/nav.log 2>&1 &
         NAV_PID=$!
         st=""
@@ -73,7 +83,7 @@ run_one() {  # $1=cond $2=run_no
     echo "[$(date +%H:%M:%S)] ===== $cond run_$rno 开始 ====="
     start_stack || { echo "[$(date +%H:%M:%S)] $cond run_$rno SKIP（栈未就绪）"; return; }
     # rosbag：每轮都是配对数据集的采集机会（评审 P1-2，2026-10-10 补上）
-    ros2 bag record -o "$out/bag" \
+    setsid ros2 bag record -o "$out/bag" \
         /scan /odom /ground_truth/odom /amcl_pose /cmd_vel \
         /navigation/change_event /clock /tf \
         > "$out/bag_recorder.log" 2>&1 &
@@ -87,6 +97,11 @@ run_one() {  # $1=cond $2=run_no
     cp /tmp/eval_run.log "$out/console.log" 2>/dev/null
     cp /tmp/nav.log "$out/nav.log" 2>/dev/null
     cp /tmp/sim.log "$out/sim.log" 2>/dev/null
+    # 参数溯源：本轮实际生效的导航参数快照（地图路径 + AMCL/控制器全配置）
+    cp ~/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/config/nav2_params.yaml \
+       "$out/nav2_params.snapshot.yaml" 2>/dev/null
+    cp ~/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.yaml \
+       "$out/map.snapshot.yaml" 2>/dev/null
     echo "[$(date +%H:%M:%S)] ===== $cond run_$rno 完成 (rc=$rc) ====="
 }
 

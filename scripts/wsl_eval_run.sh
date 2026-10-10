@@ -8,6 +8,8 @@ exec > /tmp/eval_run.log 2>&1
 TASK="$1"; OUT="$2"; SCEN="${3:-}"
 
 source /opt/ros/humble/setup.bash
+# WSL2 的 /dev/shm + FastDDS SHM 传输会留僵尸端口锁（幽灵服务/秒拒根因之一）→ 纯 UDP
+export FASTDDS_BUILTIN_TRANSPORTS=UDPv4
 source ~/ranger_ws/install/setup.bash
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
 
