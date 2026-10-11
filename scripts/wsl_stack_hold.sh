@@ -31,7 +31,7 @@ SIM_PID=$!
 SCAN_OK=0
 for i in $(seq 1 30); do
     sleep 5
-    if timeout 8 ros2 topic echo /scan_raw --once >/dev/null 2>&1; then
+    if timeout -k 2 8 ros2 topic echo /scan_raw --once >/dev/null 2>&1; then
         SCAN_OK=1; break
     fi
 done
@@ -41,7 +41,7 @@ done
 nav_up() {
     for i in $(seq 1 30); do
         sleep 2
-        st=$(timeout 5 ros2 lifecycle get /amcl 2>/dev/null)
+        st=$(timeout -k 2 5 ros2 lifecycle get /amcl 2>/dev/null)
         case "$st" in *active*) return 0;; esac
     done
     return 1

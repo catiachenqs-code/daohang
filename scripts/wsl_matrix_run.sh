@@ -37,7 +37,7 @@ start_stack() {
     # 等 DDS 里的旧 bt_navigator 真正消散（否则动作服务探测会匹配到幽灵，
     # 新目标全被秒拒——run_3 四连 goal_reject 的根因，2026-10-10）
     for i in $(seq 1 15); do
-        timeout 5 ros2 node list 2>/dev/null | grep -q "bt_navigator" || break
+        timeout -k 2 5 ros2 node list 2>/dev/null | grep -q "bt_navigator" || break
         sleep 2
     done
 
@@ -48,7 +48,7 @@ start_stack() {
         > /tmp/sim.log 2>&1 &
     for i in $(seq 1 30); do
         sleep 5
-        timeout 8 ros2 topic echo /scan_raw --once >/dev/null 2>&1 && break
+        timeout -k 2 8 ros2 topic echo /scan_raw --once >/dev/null 2>&1 && break
     done
 
     # 导航栈 + 激活自愈（≤3 次）：AMCL 和 bt_navigator 都必须 active——
@@ -60,8 +60,8 @@ start_stack() {
         st=""; bt=""; sent_init=""
         for i in $(seq 1 60); do
             sleep 2
-            st=$(timeout 5 ros2 lifecycle get /amcl 2>/dev/null | head -1)
-            bt=$(timeout 5 ros2 lifecycle get /bt_navigator 2>/dev/null | head -1)
+            st=$(timeout -k 2 5 ros2 lifecycle get /amcl 2>/dev/null | head -1)
+            bt=$(timeout -k 2 5 ros2 lifecycle get /bt_navigator 2>/dev/null | head -1)
             # Humble AMCL 收到 /initialpose 前不发 map->odom（日志实证），
             # planner 激活会永等。机器人刚随新仿真出生在 (2.3,2.4,π/2)——
             # AMCL 一激活就发固定初值解锁 TF，评测脚本稍后会用真值再精发一次

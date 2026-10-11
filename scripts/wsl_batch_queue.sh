@@ -31,8 +31,8 @@ while IFS= read -r line; do
     else
         unset N_RUNS
     fi
-    nice -n 10 bash /mnt/d/导航/scripts/wsl_matrix_run.sh $line
-    echo "done:$i  # $line" >> "$STATE"
+    nice -n 10 bash /mnt/d/导航/scripts/wsl_matrix_run.sh $line 9>&-
+    echo "done:$i" >> "$STATE"
 done < "$Q"
 echo "QUEUE_ALL_DONE $(date +%m-%d_%H:%M)" >> "$STATE"
 echo "[$(date +%m-%d_%H:%M)] 全部批次完成"

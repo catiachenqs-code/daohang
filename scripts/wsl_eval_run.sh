@@ -18,7 +18,7 @@ export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
 # 把关①：AMCL 必须已激活（lifecycle 竞态会让它卡在未激活态，此时导航必败）
 READY=0
 for i in $(seq 1 30); do
-    st=$(timeout 5 ros2 lifecycle get /amcl 2>/dev/null)
+    st=$(timeout -k 2 5 ros2 lifecycle get /amcl 2>/dev/null)
     case "$st" in *active*) READY=1; break;; esac
     sleep 2
 done
@@ -30,7 +30,7 @@ fi
 # ——查 lifecycle 而不是 action list，2026-10-10 矩阵 5 轮全灭的根因）
 BT_OK=0
 for i in $(seq 1 60); do
-    bt=$(timeout 5 ros2 lifecycle get /bt_navigator 2>/dev/null | head -1)
+    bt=$(timeout -k 2 5 ros2 lifecycle get /bt_navigator 2>/dev/null | head -1)
     case "$bt" in active*) BT_OK=1; break;; esac   # 前缀匹配，防 inactive 误判
     sleep 2
 done
