@@ -1,0 +1,20 @@
+[19:50:11] AMCL + bt_navigator 均 active，发初值
+[19:50:11] 1) 读真值 → /initialpose
+真值: (2.300, 2.400)
+INITPOSE_SENT x2
+[19:50:14] 2) 场景注入: /mnt/d/导航/ranger_mini_v3_navigation/scenarios/pile_heavy.yaml
+[19:50:24] 3) eval_runner: /mnt/d/导航/ranger_mini_v3_navigation/tasks/patrol_a.yaml -> /mnt/d/导航/experiments/pile_heavy/run_7
+[37;1m2026-10-11 19:50:24.433 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7417: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[37;1m2026-10-11 19:50:24.434 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7431: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[37;1m2026-10-11 19:50:24.434 [31;1m[[37;1mRTPS_TRANSPORT_SHM[31;1m Error] [37mFailed init_port fastrtps_port7435: open_and_lock_file failed[34;1m -> Function [36mopen_port_internal[m
+[INFO] [1791719424.564970247] [eval_runner]: 评测任务集 patrol_a_001: 4 个目标, goal_tolerance=0.15m, 默认超时 180.0s (sim)
+[INFO] [1791719424.566484701] [eval_runner]: TASK g1_west_mid -> [3.5, 3.2, 0.0] (timeout 180.0s)
+[INFO] [1791719445.278567889] [eval_runner]: TASK g1_west_mid status_6 makespan=1049.645 drift_final=0.0
+[INFO] [1791719445.278815621] [eval_runner]: TASK g2_ne_change_zone -> [8.0, 4.4, 1.5707963] (timeout 180.0s)
+[INFO] [1791719464.673881338] [eval_runner]: TASK g2_ne_change_zone status_6 makespan=19.075000000000045 drift_final=0.0
+[INFO] [1791719464.674105540] [eval_runner]: TASK g3_se_corner -> [9.8, 1.3, 3.1415926] (timeout 180.0s)
+[INFO] [1791719483.879671274] [eval_runner]: TASK g3_se_corner status_6 makespan=19.1099999999999 drift_final=0.0
+[INFO] [1791719483.879894242] [eval_runner]: TASK g4_home -> [2.6, 2.2, 0.0] (timeout 150.0s)
+[INFO] [1791719503.674893230] [eval_runner]: TASK g4_home status_6 makespan=19.38000000000011 drift_final=0.0
+[INFO] [1791719505.151989690] [eval_runner]: 评测完成: SR=0.0 (0/4) -> 20261011_115024_patrol_a_001.summary.yaml
+EVAL_RUN_DONE

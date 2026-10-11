@@ -1,0 +1,710 @@
+[INFO] [launch]: All log files can be found below /home/<user>/.ros/log/2026-10-11-18-54-00-568649-<host>-15936
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [15939]
+[INFO] [amcl-2]: process started with pid [15941]
+[INFO] [lifecycle_manager-3]: process started with pid [15943]
+[INFO] [controller_server-4]: process started with pid [15945]
+[INFO] [smoother_server-5]: process started with pid [15947]
+[INFO] [planner_server-6]: process started with pid [15949]
+[INFO] [behavior_server-7]: process started with pid [15951]
+[INFO] [bt_navigator-8]: process started with pid [15953]
+[INFO] [waypoint_follower-9]: process started with pid [15955]
+[INFO] [velocity_smoother-10]: process started with pid [15957]
+[INFO] [lifecycle_manager-11]: process started with pid [15959]
+[INFO] [cmd_vel_to_joints.py-12]: process started with pid [15961]
+[controller_server-4] [INFO] [1791716040.715447463] [controller_server]: 
+[controller_server-4] 	controller_server lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1791716040.718212745] [controller_server]: Creating controller server
+[lifecycle_manager-3] [INFO] [1791716040.732403053] [lifecycle_manager_localization]: Creating
+[smoother_server-5] [INFO] [1791716040.746005895] [smoother_server]: 
+[smoother_server-5] 	smoother_server lifecycle node launched. 
+[smoother_server-5] 	Waiting on external lifecycle transitions to activate
+[smoother_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-5] [INFO] [1791716040.746709596] [smoother_server]: Creating smoother server
+[waypoint_follower-9] [INFO] [1791716040.758777983] [waypoint_follower]: 
+[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-9] [INFO] [1791716040.759100495] [waypoint_follower]: Creating
+[map_server-1] [INFO] [1791716040.759909899] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1791716040.759992432] [map_server]: Creating
+[lifecycle_manager-3] [INFO] [1791716040.760479496] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[amcl-2] [INFO] [1791716040.770866996] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1791716040.771908505] [amcl]: Creating
+[behavior_server-7] [INFO] [1791716040.783741477] [behavior_server]: 
+[behavior_server-7] 	behavior_server lifecycle node launched. 
+[behavior_server-7] 	Waiting on external lifecycle transitions to activate
+[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-10] [INFO] [1791716040.790660974] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1791716040.802324608] [planner_server]: 
+[planner_server-6] 	planner_server lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1791716040.806147081] [planner_server]: Creating
+[lifecycle_manager-11] [INFO] [1791716040.842573832] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-11] [INFO] [1791716040.846949214] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[bt_navigator-8] [INFO] [1791716040.856878428] [bt_navigator]: 
+[bt_navigator-8] 	bt_navigator lifecycle node launched. 
+[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1791716040.857033588] [bt_navigator]: Creating
+[controller_server-4] [INFO] [1791716040.920520068] [local_costmap.local_costmap]: 
+[controller_server-4] 	local_costmap lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1791716040.920962176] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-3] [INFO] [1791716040.994339609] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1791716040.995015894] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1791716040.995374592] [map_server]: Configuring
+[map_server-1] [INFO] [1791716040.995438365] [map_io]: Loading yaml file: /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.yaml
+[map_server-1] [INFO] [1791716040.995762563] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1791716040.995773602] [map_io]: origin[0]: 1.13
+[map_server-1] [INFO] [1791716040.995777131] [map_io]: origin[1]: 0.917
+[map_server-1] [INFO] [1791716040.995779842] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1791716040.995782240] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1791716040.995784604] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1791716040.995787740] [map_io]: mode: trinary
+[map_server-1] [INFO] [1791716040.995790688] [map_io]: negate: 0
+[map_server-1] [INFO] [1791716040.995949988] [map_io]: Loading image_file: /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.pgm
+[map_server-1] [INFO] [1791716040.997055694] [map_io]: Read map /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.pgm: 202 X 93 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1791716041.026860876] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1791716041.030544015] [amcl]: Configuring
+[amcl-2] [INFO] [1791716041.030663509] [amcl]: initTransforms
+[planner_server-6] [INFO] [1791716041.085119643] [global_costmap.global_costmap]: 
+[planner_server-6] 	global_costmap lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1791716041.086191630] [global_costmap.global_costmap]: Creating Costmap
+[amcl-2] [INFO] [1791716041.091844339] [amcl]: initPubSub
+[amcl-2] [INFO] [1791716041.108383954] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1791716041.128435089] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1791716041.128780860] [map_server]: Activating
+[map_server-1] [INFO] [1791716041.128909722] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1791716041.159722039] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1791716041.159799384] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1791716041.160117282] [amcl]: Activating
+[amcl-2] [INFO] [1791716041.160148891] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1791716041.177024088] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1791716041.177065521] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1791716041.177075924] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[cmd_vel_to_joints.py-12] [INFO] [1791716041.178987706] [cmd_vel_to_joints]: cmd_vel_to_joints ready (→ steering_position_controller + GZ 轮子 cmd_vel)
+[amcl-2] [INFO] [1791716041.225456180] [amcl]: Received a 202 X 93 map @ 0.050 m/pix
+[amcl-2] [INFO] [1791716041.295310373] [amcl]: createLaserObject
+[lifecycle_manager-11] [INFO] [1791716043.361903575] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1791716043.361956754] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-4] [INFO] [1791716043.362427861] [controller_server]: Configuring controller interface
+[controller_server-4] [INFO] [1791716043.364108763] [controller_server]: getting goal checker plugins..
+[controller_server-4] [INFO] [1791716043.366463602] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-4] [INFO] [1791716043.366585075] [local_costmap.local_costmap]: Configuring
+[controller_server-4] [INFO] [1791716043.385993063] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-4] [INFO] [1791716043.392448850] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-4] [INFO] [1791716043.401225454] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-4] [INFO] [1791716043.401263073] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-4] [INFO] [1791716043.401752276] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-4] [INFO] [1791716043.422404081] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-4] [INFO] [1791716043.422875734] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-4] [INFO] [1791716043.423093209] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-4] [INFO] [1791716043.423470068] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1791716043.430230414] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-11] [INFO] [1791716043.444722793] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-5] [INFO] [1791716043.445001609] [smoother_server]: Configuring smoother server
+[smoother_server-5] [INFO] [1791716043.454718740] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-5] [INFO] [1791716043.455582797] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-11] [INFO] [1791716043.464737746] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-6] [INFO] [1791716043.465036711] [planner_server]: Configuring
+[planner_server-6] [INFO] [1791716043.465066505] [global_costmap.global_costmap]: Configuring
+[planner_server-6] [INFO] [1791716043.478464256] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-6] [INFO] [1791716043.481297597] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-6] [INFO] [1791716043.482744157] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-6] [INFO] [1791716043.482769355] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-6] [INFO] [1791716043.484890041] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-6] [INFO] [1791716043.491512810] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-6] [INFO] [1791716043.491547653] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-6] [INFO] [1791716043.492420194] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-6] [INFO] [1791716043.503187858] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 202 X 93 at 0.050000 m/pix
+[planner_server-6] [INFO] [1791716043.503312433] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-6] [INFO] [1791716043.503548459] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1791716043.504917998] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-11] [INFO] [1791716043.517798067] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-7] [INFO] [1791716043.518027349] [behavior_server]: Configuring
+[behavior_server-7] [INFO] [1791716043.527131206] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-7] [INFO] [1791716043.527584707] [behavior_server]: Configuring spin
+[behavior_server-7] [INFO] [1791716043.533971077] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-7] [INFO] [1791716043.534659506] [behavior_server]: Configuring backup
+[behavior_server-7] [INFO] [1791716043.541158625] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-7] [INFO] [1791716043.541740523] [behavior_server]: Configuring drive_on_heading
+[behavior_server-7] [INFO] [1791716043.548687379] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-7] [INFO] [1791716043.549333919] [behavior_server]: Configuring wait
+[lifecycle_manager-11] [INFO] [1791716043.556940918] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1791716043.557296455] [bt_navigator]: Configuring
+[lifecycle_manager-11] [INFO] [1791716043.633569892] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1791716043.634001144] [waypoint_follower]: Configuring
+[waypoint_follower-9] [INFO] [1791716043.647689257] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-9] [INFO] [1791716043.647917702] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-11] [INFO] [1791716043.648613970] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1791716043.649033843] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1791716043.653879624] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-4] [INFO] [1791716043.654099933] [controller_server]: Activating
+[controller_server-4] [INFO] [1791716043.654132573] [local_costmap.local_costmap]: Activating
+[controller_server-4] [INFO] [1791716043.654141776] [local_costmap.local_costmap]: Checking transform
+[controller_server-4] [INFO] [1791716043.654157889] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-4] [INFO] [1791716044.154254421] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-4] [INFO] [1791716044.654241489] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1791716044.993367337] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[controller_server-4] [INFO] [1791716045.154290302] [local_costmap.local_costmap]: start
+[controller_server-4] [INFO] [1791716045.356123526] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1791716045.356173473] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791716045.426877807] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791716045.426942477] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-5] [INFO] [1791716045.427514014] [smoother_server]: Activating
+[smoother_server-5] [INFO] [1791716045.427547542] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791716045.530996869] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791716045.531053463] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-6] [INFO] [1791716045.532563215] [planner_server]: Activating
+[planner_server-6] [INFO] [1791716045.532681583] [global_costmap.global_costmap]: Activating
+[planner_server-6] [INFO] [1791716045.532696498] [global_costmap.global_costmap]: Checking transform
+[planner_server-6] [INFO] [1791716045.532719386] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791716046.032787657] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791716046.532808978] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1791716046.996643666] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1791716047.032793616] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [INFO] [1791716047.511337790] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716047.511506032] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.160000 but the latest data is at time 8.140000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716047.511561410] [amcl]: Setting pose (8.160000): 2.300 2.400 1.571
+[planner_server-6] [INFO] [1791716047.532799348] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [INFO] [1791716047.712068279] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716047.712207455] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.360000 but the latest data is at time 8.340000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716047.712230798] [amcl]: Setting pose (8.360000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716047.912415156] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716047.912462826] [amcl]: Setting pose (8.560000): 2.300 2.400 1.571
+[planner_server-6] [INFO] [1791716048.032853714] [global_costmap.global_costmap]: start
+[amcl-2] [INFO] [1791716048.112742973] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716048.112789601] [amcl]: Setting pose (8.760000): 2.300 2.400 1.571
+[planner_server-6] [INFO] [1791716048.234700515] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1791716048.236449910] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[amcl-2] [INFO] [1791716048.313223209] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716048.313264719] [amcl]: Setting pose (8.960000): 2.300 2.400 1.571
+[lifecycle_manager-11] [INFO] [1791716048.344929138] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791716048.344974737] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1791716048.345415515] [behavior_server]: Activating
+[behavior_server-7] [INFO] [1791716048.345476137] [behavior_server]: Activating spin
+[behavior_server-7] [INFO] [1791716048.345499036] [behavior_server]: Activating backup
+[behavior_server-7] [INFO] [1791716048.345508894] [behavior_server]: Activating drive_on_heading
+[behavior_server-7] [INFO] [1791716048.345515605] [behavior_server]: Activating wait
+[behavior_server-7] [INFO] [1791716048.345526585] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791716048.455029233] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791716048.455071333] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1791716048.455634604] [bt_navigator]: Activating
+[amcl-2] [INFO] [1791716048.513900308] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716048.514008678] [amcl]: Setting pose (9.160000): 2.300 2.400 1.571
+[bt_navigator-8] [INFO] [1791716048.557322258] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791716048.667348602] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-11] [INFO] [1791716048.667400718] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1791716048.667948554] [waypoint_follower]: Activating
+[waypoint_follower-9] [INFO] [1791716048.667993883] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[amcl-2] [INFO] [1791716048.714315530] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716048.714363557] [amcl]: Setting pose (9.360000): 2.300 2.400 1.571
+[lifecycle_manager-11] [INFO] [1791716048.779923660] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-11] [INFO] [1791716048.779964554] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1791716048.780451056] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1791716048.780528224] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791716048.890814767] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-11] [INFO] [1791716048.890880558] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1791716048.890903932] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[amcl-2] [INFO] [1791716048.914658293] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716048.914706308] [amcl]: Setting pose (9.560000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.115299312] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.115374858] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 9.755000 but the latest data is at time 9.740000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.115382426] [amcl]: Setting pose (9.755000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.315540449] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.315606211] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 9.955000 but the latest data is at time 9.940000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.315613684] [amcl]: Setting pose (9.955000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.515855015] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.515924099] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.155000 but the latest data is at time 10.140000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.515931434] [amcl]: Setting pose (10.155000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.581520143] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.581607682] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.220000 but the latest data is at time 10.200000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.581618261] [amcl]: Setting pose (10.220000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.585472287] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.585592037] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.225000 but the latest data is at time 10.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.585620572] [amcl]: Setting pose (10.225000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.590848725] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.590918314] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.230000 but the latest data is at time 10.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.590947656] [amcl]: Setting pose (10.230000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.595472719] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.595542689] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.235000 but the latest data is at time 10.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.595549992] [amcl]: Setting pose (10.235000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.600377482] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.600429184] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.240000 but the latest data is at time 10.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.600435923] [amcl]: Setting pose (10.240000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.618745357] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.618876623] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.255000 but the latest data is at time 10.240000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.618892975] [amcl]: Setting pose (10.255000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.619953948] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.620017048] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.260000 but the latest data is at time 10.240000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.620023883] [amcl]: Setting pose (10.260000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.621073189] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716049.621090133] [amcl]: Setting pose (10.260000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.625767656] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.625829332] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.265000 but the latest data is at time 10.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.625836802] [amcl]: Setting pose (10.265000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.630449672] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.630508977] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.270000 but the latest data is at time 10.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.630515547] [amcl]: Setting pose (10.270000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.635308609] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.635373145] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.275000 but the latest data is at time 10.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.635381329] [amcl]: Setting pose (10.275000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.640675105] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.640781945] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.280000 but the latest data is at time 10.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.640796521] [amcl]: Setting pose (10.280000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.645377127] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.645441933] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.285000 but the latest data is at time 10.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.645450715] [amcl]: Setting pose (10.285000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.650423659] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.650513801] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.290000 but the latest data is at time 10.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.650541066] [amcl]: Setting pose (10.290000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.655388125] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.655462051] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.295000 but the latest data is at time 10.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.655471664] [amcl]: Setting pose (10.295000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.660270817] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.660342667] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.300000 but the latest data is at time 10.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.660352230] [amcl]: Setting pose (10.300000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.665571287] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.665641224] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.305000 but the latest data is at time 10.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.665648604] [amcl]: Setting pose (10.305000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.670537967] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.670609567] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.310000 but the latest data is at time 10.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.670617758] [amcl]: Setting pose (10.310000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.675662370] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.675727655] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.315000 but the latest data is at time 10.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.675735022] [amcl]: Setting pose (10.315000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.681031974] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.681098841] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.320000 but the latest data is at time 10.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.681107791] [amcl]: Setting pose (10.320000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.685993130] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.686088771] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.325000 but the latest data is at time 10.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.686102375] [amcl]: Setting pose (10.325000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.690989527] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.691072319] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.330000 but the latest data is at time 10.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.691085111] [amcl]: Setting pose (10.330000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.695512309] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.695590283] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.335000 but the latest data is at time 10.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.695599154] [amcl]: Setting pose (10.335000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.700370158] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.700426667] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.340000 but the latest data is at time 10.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.700451303] [amcl]: Setting pose (10.340000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.705445276] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.705510319] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.345000 but the latest data is at time 10.340000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.705518105] [amcl]: Setting pose (10.345000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.720508676] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.720583019] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.360000 but the latest data is at time 10.340000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.720590606] [amcl]: Setting pose (10.360000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.721631033] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716049.721644374] [amcl]: Setting pose (10.360000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.725532885] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.725596873] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.365000 but the latest data is at time 10.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.725603296] [amcl]: Setting pose (10.365000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.730460239] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.730529287] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.370000 but the latest data is at time 10.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.730545979] [amcl]: Setting pose (10.370000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.735413930] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.735502049] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.375000 but the latest data is at time 10.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.735521959] [amcl]: Setting pose (10.375000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.740597725] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.740677981] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.380000 but the latest data is at time 10.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.740688825] [amcl]: Setting pose (10.380000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.745290255] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.745358541] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.385000 but the latest data is at time 10.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.745368366] [amcl]: Setting pose (10.385000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.751004540] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.751074068] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.390000 but the latest data is at time 10.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.751080828] [amcl]: Setting pose (10.390000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.755781185] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.755860459] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.395000 but the latest data is at time 10.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.755870620] [amcl]: Setting pose (10.395000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.760779813] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.760862200] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.400000 but the latest data is at time 10.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.760899099] [amcl]: Setting pose (10.400000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.768996031] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.769066086] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.405000 but the latest data is at time 10.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.769074725] [amcl]: Setting pose (10.405000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.770604483] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.770664812] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.410000 but the latest data is at time 10.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.770671775] [amcl]: Setting pose (10.410000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.775646465] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.775716858] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.415000 but the latest data is at time 10.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.775723972] [amcl]: Setting pose (10.415000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.780616217] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.780684126] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.420000 but the latest data is at time 10.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.780692210] [amcl]: Setting pose (10.420000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.787113316] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.787210313] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.425000 but the latest data is at time 10.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.787223499] [amcl]: Setting pose (10.425000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.792623641] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.792703563] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.430000 but the latest data is at time 10.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.792715086] [amcl]: Setting pose (10.430000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.795585780] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.795655674] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.435000 but the latest data is at time 10.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.795663490] [amcl]: Setting pose (10.435000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.800389701] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.800448877] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.440000 but the latest data is at time 10.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.800455950] [amcl]: Setting pose (10.440000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.805431920] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.805496609] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.445000 but the latest data is at time 10.440000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.805504246] [amcl]: Setting pose (10.445000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.820512811] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.820583234] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.460000 but the latest data is at time 10.440000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.820622575] [amcl]: Setting pose (10.460000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.821764048] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716049.821784800] [amcl]: Setting pose (10.460000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.825624054] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.825695867] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.465000 but the latest data is at time 10.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.825705312] [amcl]: Setting pose (10.465000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.830589911] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.830645355] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.470000 but the latest data is at time 10.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.830651443] [amcl]: Setting pose (10.470000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.835302559] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.835375419] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.475000 but the latest data is at time 10.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.835384958] [amcl]: Setting pose (10.475000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.840566213] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.840657749] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.480000 but the latest data is at time 10.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.840668789] [amcl]: Setting pose (10.480000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.845327079] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.845438843] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.485000 but the latest data is at time 10.480000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.845488359] [amcl]: Setting pose (10.485000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.850397011] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.850496456] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.490000 but the latest data is at time 10.480000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.850507189] [amcl]: Setting pose (10.490000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.856921573] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.856989961] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.495000 but the latest data is at time 10.480000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.856997175] [amcl]: Setting pose (10.495000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.860373849] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.860443815] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.500000 but the latest data is at time 10.480000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.860452057] [amcl]: Setting pose (10.500000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.865829921] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.865908475] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.505000 but the latest data is at time 10.500000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.865917747] [amcl]: Setting pose (10.505000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.873998675] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.874068750] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.510000 but the latest data is at time 10.500000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.874097819] [amcl]: Setting pose (10.510000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.876258669] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.876320934] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.515000 but the latest data is at time 10.500000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.876328847] [amcl]: Setting pose (10.515000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.880734017] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.880799084] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.520000 but the latest data is at time 10.500000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.880828611] [amcl]: Setting pose (10.520000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.885659453] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.885733424] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.525000 but the latest data is at time 10.520000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.885741723] [amcl]: Setting pose (10.525000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.890633512] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.890734806] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.530000 but the latest data is at time 10.520000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.890747664] [amcl]: Setting pose (10.530000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.896171384] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.896241706] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.535000 but the latest data is at time 10.520000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.896250817] [amcl]: Setting pose (10.535000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.900375344] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.900438954] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.540000 but the latest data is at time 10.520000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.900447890] [amcl]: Setting pose (10.540000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716049.905530477] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716049.905609015] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 10.545000 but the latest data is at time 10.540000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716049.905617366] [amcl]: Setting pose (10.545000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716064.109177217] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791716064.109250871] [amcl]: Setting pose (24.740000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791716065.112789847] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791716065.112854735] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 25.745000 but the latest data is at time 25.740000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791716065.112862282] [amcl]: Setting pose (25.745000): 2.300 2.400 1.571
+[bt_navigator-8] [INFO] [1791716077.424140466] [bt_navigator]: Begin navigating from current location (2.30, 2.41) to (3.50, 3.20)
+[controller_server-4] [INFO] [1791716077.445058254] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791716077.445149980] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+[controller_server-4] [INFO] [1791716078.495345539] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716079.545256907] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716080.545263926] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716081.595275327] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716082.595270778] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716083.645281755] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716084.695274065] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716085.695266406] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716085.815673629] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791716085.854483740] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1791716085.857976263] [bt_navigator]: Begin navigating from current location (3.29, 3.10) to (8.00, 4.40)
+[controller_server-4] [INFO] [1791716085.878796345] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791716086.928953847] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716087.978995261] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716088.979018070] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716090.029087151] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716091.029083954] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716092.078964949] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716093.129015790] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716094.129001401] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716095.178979111] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716096.179091289] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716097.228978653] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716098.278961230] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716099.278996050] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716100.329062210] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716101.328976049] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716102.379001569] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716103.379050340] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716104.428953780] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716105.428950358] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716106.478963253] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716107.479005394] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716107.929125036] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791716107.968180965] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1791716107.973691353] [bt_navigator]: Begin navigating from current location (7.78, 4.34) to (9.80, 1.30)
+[controller_server-4] [INFO] [1791716107.994170946] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791716109.044357619] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716109.495134706] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716109.595190645] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716109.695127130] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716109.795157101] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716109.895387773] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716109.995044452] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716110.095074116] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716110.095114096] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716110.195115284] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716111.094368714] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716112.144589311] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716113.144383275] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716114.194356775] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716114.995257623] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716115.095156851] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716115.195296773] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716115.244359079] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716115.295277070] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716115.395484999] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716115.495251772] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716115.595228384] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716115.695192319] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716115.795001748] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716115.895275153] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716115.995306404] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716116.095245559] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716116.195329272] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716116.244376987] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716116.295214986] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716116.395334572] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716116.495369811] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716116.595097030] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716116.695221595] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716116.795313037] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716116.895258149] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716116.995175926] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716117.105459817] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716117.195482165] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716117.295190189] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716117.295224747] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716117.395402664] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716117.495189739] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716117.595197397] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716117.695178239] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716117.795285037] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716117.895248083] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716117.995006218] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716118.195136295] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716118.294352679] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716119.344505987] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716120.394379435] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716121.394354909] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716122.444358111] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716123.444359457] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716124.494367853] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716125.544343238] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716126.544389064] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716127.594406744] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716128.594364909] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716129.644418240] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716130.694399389] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716131.694398171] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716132.744383878] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716133.195081663] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716133.744361812] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716133.995113237] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716134.295031711] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716134.395049982] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716134.495134475] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716134.595132204] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716134.694950711] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716134.795082792] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716134.795118843] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716134.895167737] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716134.995131768] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716135.095029254] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716135.795128178] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716135.795163141] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716135.995191365] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716136.844405966] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716137.894360147] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716138.894376334] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716138.995155238] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716139.095106091] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716139.195007685] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716139.305257047] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716139.395390642] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716139.595169267] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716139.695042315] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716139.795093216] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716139.905230342] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716139.905266115] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716140.005183630] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716140.105364277] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716140.205119559] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716140.295005693] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716140.395054395] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716140.495186713] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716140.594980839] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716140.695049928] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791716140.733971042] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1791716140.740016513] [bt_navigator]: Begin navigating from current location (9.59, 1.49) to (2.60, 2.20)
+[controller_server-4] [INFO] [1791716140.760701786] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791716141.810899663] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716142.411653073] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716142.860850434] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716143.860864935] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716143.911952532] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716144.910862229] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716145.910928113] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716146.960857349] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716148.010976041] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716149.010868381] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716150.060941659] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716151.060862308] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716152.110865033] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716152.812238112] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716153.111924001] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716153.161038404] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716153.212129448] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716154.161129665] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716155.210884631] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716156.210921583] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716157.260879085] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716158.260882828] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716159.310883001] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716160.360874448] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716161.360858422] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716162.410896862] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716163.410847630] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716164.460861708] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716165.510847017] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716166.510856799] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716167.560868319] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716168.560852268] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716169.610886459] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716170.610861317] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716171.660849155] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716172.660855712] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716173.710854307] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716174.760868597] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716175.760857700] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716176.810899731] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791716177.761012878] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791716177.761123343] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791716177.780883709] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791716177.781459296] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791716177.961573187] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716177.982168548] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716178.832267652] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716179.882252660] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716180.932250342] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716181.932259050] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716182.982262205] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716183.982256585] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716185.032275287] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716186.082254348] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716187.082256560] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791716187.982352336] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791716187.982451543] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791716188.000428853] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1791716188.000938232] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-4] [INFO] [1791716188.060523886] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791716188.171025587] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716189.125691426] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716190.131476395] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716191.167230408] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716192.221122903] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716193.221143740] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716194.271100341] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716195.271128050] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716196.321105286] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716197.321139120] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791716198.221286298] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791716198.221391670] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791716198.240417514] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791716198.240929415] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791716198.361043696] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716198.361251604] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716199.396399392] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716200.451784710] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716201.456515847] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716202.511342280] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716203.511373967] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716204.561341814] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716205.561330743] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716206.611354049] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716207.661348586] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791716208.411352216] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791716208.411449529] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1791716208.431045527] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1791716208.431206390] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-7] [INFO] [1791716215.131392176] [behavior_server]: spin completed successfully
+[controller_server-4] [INFO] [1791716215.180580094] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791716216.230795639] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716217.230772776] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716218.280781840] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716219.330755215] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716220.330791068] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716221.380782686] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716222.380775437] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716223.430785746] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716224.430774384] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791716225.180825308] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791716225.180942059] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791716225.200510209] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791716225.201180184] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791716225.361448099] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716225.461559173] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716225.512622414] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716225.912328296] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716226.511563679] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716227.512572512] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716227.512612648] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716228.522378025] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716228.561609878] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716228.612564299] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716228.712631162] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716229.561579667] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716229.612612480] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716230.322747954] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716230.612341867] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716230.612379990] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716230.712438112] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716230.912220442] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716231.661599714] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716232.012257375] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716232.412584543] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716232.661654627] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791716232.712586120] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791716233.222443501] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791716233.711546872] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716234.711525095] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791716235.411611663] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791716235.411697554] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1791716235.430561046] [behavior_server]: Running wait
+[behavior_server-7] [INFO] [1791716240.430739621] [behavior_server]: wait completed successfully
+[controller_server-4] [INFO] [1791716240.480625326] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791716241.530788439] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716242.580806818] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716243.580793564] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791716244.130912024] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791716244.170266578] [bt_navigator]: Goal succeeded
