@@ -1,0 +1,17 @@
+# 关键通路收窄对照组（2026-10-11 计划新增，dose-response 的第五个点）：
+# 单个料堆放在隔断门洞正中 (5.7, 3.35)——东西区之间唯一的门被收窄
+# （料堆半宽 0.29 + 膨胀 0.45，两侧各余 ~1m，可过但难）。
+# 设计意图：所有穿门任务 (g2/g3/g4) 都受影响，预期退化介于 light 与 heavy 之间
+# 且集中在穿门任务——与"距离路径远近"的 offpath/light 形成完整梯度。
+scenario:
+  id: pile_doorblock_001
+  description: "门洞收窄：1 料堆卡在唯一东西通路的正中"
+  world: laboratory
+  hold_after_last: 60.0
+events:
+  - t: 20.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_door_mid
+    pose: [5.7, 3.35, 0.0, 0.0, 0.0, 0.7853982]
+    tag: material_pile

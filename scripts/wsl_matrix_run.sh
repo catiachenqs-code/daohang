@@ -146,8 +146,9 @@ run_one() {  # $1=cond $2=run_no
 # 条件由参数给定；缺省跑全套（含 2026-10-10 新增的非挡路对照 pile_offpath）
 CONDS=("$@")
 [ ${#CONDS[@]} -eq 0 ] && CONDS=(baseline pile_offpath pile_light pile_heavy)
+N_RUNS="${N_RUNS:-5}"   # n=5 补跑：N_RUNS=5 bash wsl_matrix_run.sh ...
 for cond in "${CONDS[@]}"; do
-    for r in 1 2 3; do run_one "$cond" $r; done
+    for r in $(seq 1 $N_RUNS); do run_one "$cond" $r; done
 done
 
 echo "MATRIX_ALL_DONE"
