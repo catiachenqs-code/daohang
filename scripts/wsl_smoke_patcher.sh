@@ -16,7 +16,7 @@ sleep 3
 
 echo "=== 1) 起仿真 ==="
 setsid ros2 launch ranger_mini_v3_gazebo laboratory_sim.launch.py \
-    start_gazebo_gui:=false start_sensor_rviz:=false enable_cameras:=false \
+    start_gazebo_gui:=true   # 无头渲染坏（2026-10-12 定位），GUI 模式健康 start_sensor_rviz:=false enable_cameras:=false \
     > /tmp/sim.log 2>&1 &
 for i in $(seq 1 30); do
     sleep 5
