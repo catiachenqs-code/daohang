@@ -30,6 +30,7 @@ setup(
             'scenario_runner = ranger_mini_v3_navigation.scenario_runner:main',
             'change_event_logger = ranger_mini_v3_navigation.change_event_logger:main',
             'eval_runner = ranger_mini_v3_navigation.eval_runner:main',
+            'change_costmap_patcher = ranger_mini_v3_navigation.change_costmap_patcher:main',
         ],
     },
 )

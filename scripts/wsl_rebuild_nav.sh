@@ -11,6 +11,7 @@ cd ~/ranger_ws
 
 echo "=== 1) 同步 D 盘主本 → WSL src ==="
 cp "$D/ranger_mini_v3_navigation/ranger_mini_v3_navigation/"*.py "$SRC_NAV/ranger_mini_v3_navigation/"
+cp "$D/ranger_mini_v3_navigation/setup.py" "$D/ranger_mini_v3_navigation/setup.cfg" "$D/ranger_mini_v3_navigation/package.xml" "$SRC_NAV/"   # 入口点/依赖变了必须同步清单
 cp "$D/ranger_mini_v3_navigation/scenarios/"*.yaml "$SRC_NAV/scenarios/" 2>/dev/null
 cp "$D/ranger_mini_v3_navigation/tasks/"*.yaml "$SRC_NAV/tasks/" 2>/dev/null
 cp "$D/ranger_mini_v3_nav2/config/"*.yaml "$SRC_NAV2/config/"
