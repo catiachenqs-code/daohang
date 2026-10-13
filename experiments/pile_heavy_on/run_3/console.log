@@ -1,18 +1,18 @@
-[13:51:50] AMCL + bt_navigator 均 active，发初值
-[13:51:50] 1) 读真值 → /initialpose
+[18:11:33] AMCL + bt_navigator 均 active，发初值
+[18:11:33] 1) 读真值 → /initialpose
 真值: (2.300, 2.400)
 INITPOSE_SENT x2
-[13:51:52] 2) 场景注入: /mnt/d/导航/ranger_mini_v3_navigation/scenarios/pile_heavy.yaml
-[13:52:02] 2.5) 轻档补丁节点 ON（change_costmap_patcher）
-[13:52:04] 3) eval_runner: /mnt/d/导航/ranger_mini_v3_navigation/tasks/patrol_a.yaml -> /mnt/d/导航/experiments/pile_heavy_on/run_3
-[INFO] [1791870725.335407102] [eval_runner]: 评测任务集 patrol_a_001: 4 个目标, goal_tolerance=0.15m, 默认超时 180.0s (sim)
-[INFO] [1791870725.337082775] [eval_runner]: TASK g1_west_mid -> [3.5, 3.2, 0.0] (timeout 180.0s)
-[INFO] [1791870734.708076360] [eval_runner]: TASK g1_west_mid success makespan=402.355 drift_final=0.0
-[INFO] [1791870734.708288414] [eval_runner]: TASK g2_ne_change_zone -> [8.0, 4.4, 1.5707963] (timeout 180.0s)
-[INFO] [1791870760.552838259] [eval_runner]: TASK g2_ne_change_zone success makespan=25.534999999999968 drift_final=0.0
-[INFO] [1791870760.553029169] [eval_runner]: TASK g3_se_corner -> [9.8, 1.3, 3.1415926] (timeout 180.0s)
-[INFO] [1791870819.601583529] [eval_runner]: TASK g3_se_corner success makespan=58.31999999999999 drift_final=0.0
-[INFO] [1791870819.601836586] [eval_runner]: TASK g4_home -> [2.6, 2.2, 0.0] (timeout 150.0s)
-[INFO] [1791870969.621679982] [eval_runner]: TASK g4_home timeout makespan=150.00000000000006 drift_final=0.0
-[INFO] [1791870971.696450650] [eval_runner]: 评测完成: SR=0.75 (3/4) -> 20261013_055205_patrol_a_001.summary.yaml
+[18:11:34] 2) 场景注入: /mnt/d/导航/ranger_mini_v3_navigation/scenarios/pile_heavy.yaml
+[18:11:45] 2.5) 轻档补丁节点 ON（change_costmap_patcher）
+[18:11:47] 3) eval_runner: /mnt/d/导航/ranger_mini_v3_navigation/tasks/patrol_a.yaml -> /mnt/d/导航/experiments/pile_heavy_on/run_3
+[INFO] [1791886307.594878471] [eval_runner]: 评测任务集 patrol_a_001: 4 个目标, goal_tolerance=0.15m, 默认超时 180.0s (sim)
+[INFO] [1791886307.596886653] [eval_runner]: TASK g1_west_mid -> [3.5, 3.2, 0.0] (timeout 180.0s)
+[INFO] [1791886316.877124037] [eval_runner]: TASK g1_west_mid success makespan=43.615 drift_final=0.0
+[INFO] [1791886316.877320852] [eval_runner]: TASK g2_ne_change_zone -> [8.0, 4.4, 1.5707963] (timeout 180.0s)
+[INFO] [1791886340.121891017] [eval_runner]: TASK g2_ne_change_zone success makespan=22.889999999999993 drift_final=0.0
+[INFO] [1791886340.122085112] [eval_runner]: TASK g3_se_corner -> [9.8, 1.3, 3.1415926] (timeout 180.0s)
+[INFO] [1791886482.776875844] [eval_runner]: TASK g3_se_corner status_6 makespan=141.785 drift_final=0.0
+[INFO] [1791886482.777137635] [eval_runner]: TASK g4_home -> [2.6, 2.2, 0.0] (timeout 150.0s)
+[INFO] [1791886579.729893996] [eval_runner]: TASK g4_home success makespan=96.85499999999999 drift_final=0.0
+[INFO] [1791886582.415878250] [eval_runner]: 评测完成: SR=0.75 (3/4) -> 20261013_101147_patrol_a_001.summary.yaml
 EVAL_RUN_DONE
