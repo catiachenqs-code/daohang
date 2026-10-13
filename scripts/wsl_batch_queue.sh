@@ -24,6 +24,7 @@ while IFS= read -r line; do
     n=""; export PATCHER=0
     case "$line" in
         PATCHER=1*) export PATCHER=1; line="${line#PATCHER=1 }";;
+        PATCHER=0*) export PATCHER=0; line="${line#PATCHER=0 }";;
     esac
     case "$line" in
         N=*) n="${line%% *}"; line="${line#* }";;
