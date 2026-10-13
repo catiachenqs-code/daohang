@@ -1,0 +1,1404 @@
+[INFO] [launch]: All log files can be found below /home/<user>/.ros/log/2026-10-13-13-41-48-082054-<host>-9096
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [9099]
+[INFO] [amcl-2]: process started with pid [9101]
+[INFO] [lifecycle_manager-3]: process started with pid [9103]
+[INFO] [controller_server-4]: process started with pid [9105]
+[INFO] [smoother_server-5]: process started with pid [9107]
+[INFO] [planner_server-6]: process started with pid [9109]
+[INFO] [behavior_server-7]: process started with pid [9111]
+[INFO] [bt_navigator-8]: process started with pid [9113]
+[INFO] [waypoint_follower-9]: process started with pid [9115]
+[INFO] [velocity_smoother-10]: process started with pid [9117]
+[INFO] [lifecycle_manager-11]: process started with pid [9119]
+[INFO] [cmd_vel_to_joints.py-12]: process started with pid [9121]
+[lifecycle_manager-3] [INFO] [1791870108.224814978] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-3] [INFO] [1791870108.227091418] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[waypoint_follower-9] [INFO] [1791870108.232382942] [waypoint_follower]: 
+[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-9] [INFO] [1791870108.232695035] [waypoint_follower]: Creating
+[planner_server-6] [INFO] [1791870108.236694937] [planner_server]: 
+[planner_server-6] 	planner_server lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1791870108.237350600] [planner_server]: Creating
+[controller_server-4] [INFO] [1791870108.241411892] [controller_server]: 
+[controller_server-4] 	controller_server lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1791870108.243067548] [controller_server]: Creating controller server
+[planner_server-6] [INFO] [1791870108.251155503] [global_costmap.global_costmap]: 
+[planner_server-6] 	global_costmap lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1791870108.251443107] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-11] [INFO] [1791870108.253834464] [lifecycle_manager_navigation]: Creating
+[smoother_server-5] [INFO] [1791870108.257322969] [smoother_server]: 
+[smoother_server-5] 	smoother_server lifecycle node launched. 
+[smoother_server-5] 	Waiting on external lifecycle transitions to activate
+[smoother_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-5] [INFO] [1791870108.258024522] [smoother_server]: Creating smoother server
+[lifecycle_manager-11] [INFO] [1791870108.263371870] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-4] [INFO] [1791870108.270340175] [local_costmap.local_costmap]: 
+[controller_server-4] 	local_costmap lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1791870108.270855828] [local_costmap.local_costmap]: Creating Costmap
+[map_server-1] [INFO] [1791870108.274013508] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1791870108.274783033] [map_server]: Creating
+[behavior_server-7] [INFO] [1791870108.285584390] [behavior_server]: 
+[behavior_server-7] 	behavior_server lifecycle node launched. 
+[behavior_server-7] 	Waiting on external lifecycle transitions to activate
+[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1791870108.584685896] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1791870108.587132965] [amcl]: Creating
+[velocity_smoother-10] [INFO] [1791870108.591798298] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1791870108.629230422] [bt_navigator]: 
+[bt_navigator-8] 	bt_navigator lifecycle node launched. 
+[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1791870108.629357515] [bt_navigator]: Creating
+[lifecycle_manager-3] [INFO] [1791870108.640873541] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1791870108.640998962] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[cmd_vel_to_joints.py-12] [INFO] [1791870108.697490570] [cmd_vel_to_joints]: cmd_vel_to_joints ready (→ steering_position_controller + GZ 轮子 cmd_vel)
+[map_server-1] [INFO] [1791870108.736287655] [map_server]: Configuring
+[map_server-1] [INFO] [1791870108.736350052] [map_io]: Loading yaml file: /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.yaml
+[map_server-1] [INFO] [1791870108.736518401] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1791870108.736522868] [map_io]: origin[0]: 1.13
+[map_server-1] [INFO] [1791870108.736525467] [map_io]: origin[1]: 0.917
+[map_server-1] [INFO] [1791870108.736527402] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1791870108.736529412] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1791870108.736531318] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1791870108.736533452] [map_io]: mode: trinary
+[map_server-1] [INFO] [1791870108.736535955] [map_io]: negate: 0
+[map_server-1] [INFO] [1791870108.736658933] [map_io]: Loading image_file: /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.pgm
+[map_server-1] [INFO] [1791870108.737497380] [map_io]: Read map /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.pgm: 202 X 93 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1791870108.741788035] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1791870108.742027209] [amcl]: Configuring
+[amcl-2] [INFO] [1791870108.742085411] [amcl]: initTransforms
+[amcl-2] [INFO] [1791870108.750868164] [amcl]: initPubSub
+[amcl-2] [INFO] [1791870108.754760777] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1791870108.758472492] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1791870108.758645824] [map_server]: Activating
+[map_server-1] [INFO] [1791870108.758795888] [map_server]: Creating bond (map_server) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1791870108.813506975] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1791870108.813545317] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1791870108.813822926] [amcl]: Activating
+[amcl-2] [INFO] [1791870108.813847506] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1791870108.828268182] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1791870108.828337946] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1791870108.828344028] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-11] [INFO] [1791870109.316802791] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1791870109.316851754] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-4] [INFO] [1791870109.317264096] [controller_server]: Configuring controller interface
+[controller_server-4] [INFO] [1791870109.317435219] [controller_server]: getting goal checker plugins..
+[controller_server-4] [INFO] [1791870109.317579632] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-4] [INFO] [1791870109.317601975] [local_costmap.local_costmap]: Configuring
+[controller_server-4] [INFO] [1791870109.323183455] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-4] [INFO] [1791870109.325874088] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[amcl-2] [INFO] [1791870109.326410067] [amcl]: Received a 202 X 93 map @ 0.050 m/pix
+[controller_server-4] [INFO] [1791870109.330122769] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-4] [INFO] [1791870109.330155344] [local_costmap.local_costmap]: Using plugin "obstacle_layer_patch"
+[controller_server-4] [INFO] [1791870109.331005604] [local_costmap.local_costmap]: Subscribed to Topics: change_patches
+[controller_server-4] [INFO] [1791870109.334714541] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer_patch"
+[controller_server-4] [INFO] [1791870109.334745228] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-4] [INFO] [1791870109.335647643] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-4] [INFO] [1791870109.345787600] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-4] [INFO] [1791870109.346628415] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-4] [INFO] [1791870109.347301349] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-4] [INFO] [1791870109.347587977] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1791870109.353495638] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-11] [INFO] [1791870109.360216319] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-5] [INFO] [1791870109.360445132] [smoother_server]: Configuring smoother server
+[smoother_server-5] [INFO] [1791870109.367587112] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-5] [INFO] [1791870109.368647875] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-11] [INFO] [1791870109.376586562] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-6] [INFO] [1791870109.376981050] [planner_server]: Configuring
+[planner_server-6] [INFO] [1791870109.377013952] [global_costmap.global_costmap]: Configuring
+[planner_server-6] [INFO] [1791870109.382440136] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-6] [INFO] [1791870109.384083403] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-6] [INFO] [1791870109.385860703] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-6] [INFO] [1791870109.385889327] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-6] [INFO] [1791870109.386849510] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-6] [INFO] [1791870109.390665630] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-6] [INFO] [1791870109.390699195] [global_costmap.global_costmap]: Using plugin "obstacle_layer_patch"
+[planner_server-6] [INFO] [1791870109.391866781] [global_costmap.global_costmap]: Subscribed to Topics: change_patches
+[planner_server-6] [INFO] [1791870109.395826070] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer_patch"
+[planner_server-6] [INFO] [1791870109.395861306] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-6] [INFO] [1791870109.396168267] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-6] [INFO] [1791870109.405889257] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 202 X 93 at 0.050000 m/pix
+[planner_server-6] [INFO] [1791870109.405969689] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-6] [INFO] [1791870109.405991103] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1791870109.406328681] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-11] [INFO] [1791870109.415967281] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-7] [INFO] [1791870109.416339122] [behavior_server]: Configuring
+[amcl-2] [INFO] [1791870109.416912573] [amcl]: createLaserObject
+[behavior_server-7] [INFO] [1791870109.423861134] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-7] [INFO] [1791870109.424403517] [behavior_server]: Configuring spin
+[behavior_server-7] [INFO] [1791870109.430245307] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-7] [INFO] [1791870109.430775053] [behavior_server]: Configuring backup
+[behavior_server-7] [INFO] [1791870109.436027822] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-7] [INFO] [1791870109.436499647] [behavior_server]: Configuring drive_on_heading
+[behavior_server-7] [INFO] [1791870109.441642189] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-7] [INFO] [1791870109.442104808] [behavior_server]: Configuring wait
+[lifecycle_manager-11] [INFO] [1791870109.446893115] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1791870109.447153603] [bt_navigator]: Configuring
+[lifecycle_manager-11] [INFO] [1791870109.505221677] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1791870109.505471139] [waypoint_follower]: Configuring
+[waypoint_follower-9] [INFO] [1791870109.517100752] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-9] [INFO] [1791870109.517320230] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-11] [INFO] [1791870109.517778746] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1791870109.517988142] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1791870109.521498343] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-4] [INFO] [1791870109.521775365] [controller_server]: Activating
+[controller_server-4] [INFO] [1791870109.521808854] [local_costmap.local_costmap]: Activating
+[controller_server-4] [INFO] [1791870109.521815860] [local_costmap.local_costmap]: Checking transform
+[controller_server-4] [INFO] [1791870109.521882877] [local_costmap.local_costmap]: start
+[controller_server-4] [INFO] [1791870109.723654507] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1791870109.723694919] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791870109.798255563] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791870109.798306959] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-5] [INFO] [1791870109.798673447] [smoother_server]: Activating
+[smoother_server-5] [INFO] [1791870109.798712075] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791870109.833566665] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791870109.833603501] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-6] [INFO] [1791870109.833894917] [planner_server]: Activating
+[planner_server-6] [INFO] [1791870109.833932654] [global_costmap.global_costmap]: Activating
+[planner_server-6] [INFO] [1791870109.833940008] [global_costmap.global_costmap]: Checking transform
+[planner_server-6] [INFO] [1791870109.833954277] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791870110.334027451] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1791870110.809421567] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1791870110.834059160] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791870111.334020541] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791870111.833994026] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791870112.334058048] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [INFO] [1791870112.800231823] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.800334880] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.430000 but the latest data is at time 6.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.800343523] [amcl]: Setting pose (6.430000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.804934675] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.805004725] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.435000 but the latest data is at time 6.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.805012645] [amcl]: Setting pose (6.435000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.810085486] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.810187926] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.440000 but the latest data is at time 6.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.810223055] [amcl]: Setting pose (6.440000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.815304746] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.815396558] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.445000 but the latest data is at time 6.440000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.815406484] [amcl]: Setting pose (6.445000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.831230595] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791870112.831274890] [amcl]: Setting pose (6.460000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.832307739] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791870112.832323174] [amcl]: Setting pose (6.460000): 2.300 2.400 1.571
+[planner_server-6] [INFO] [1791870112.834048540] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 6.460000, but only time 6.500000 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[amcl-2] [INFO] [1791870112.834641866] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.834680802] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 6.465000, but only time 6.500000 is in the buffer, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.834686689] [amcl]: Setting pose (6.465000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.839724275] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.839768802] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 6.470000, but only time 6.500000 is in the buffer, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.839775011] [amcl]: Setting pose (6.470000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.844978334] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.845030086] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 6.475000, but only time 6.500000 is in the buffer, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.845036338] [amcl]: Setting pose (6.475000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.849751625] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.849808829] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 6.480000, but only time 6.500000 is in the buffer, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.849841628] [amcl]: Setting pose (6.480000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.854788539] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.854824363] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 6.485000, but only time 6.500000 is in the buffer, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.854829724] [amcl]: Setting pose (6.485000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.859603451] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.859636088] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 6.490000, but only time 6.500000 is in the buffer, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.859640927] [amcl]: Setting pose (6.490000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870112.864563694] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870112.864599827] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation at time 6.495000, but only time 6.500000 is in the buffer, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870112.864605115] [amcl]: Setting pose (6.495000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.200341223] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.200434314] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.830000 but the latest data is at time 6.820000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.200443253] [amcl]: Setting pose (6.830000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.201453344] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.201472215] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.830000 but the latest data is at time 6.820000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.201475911] [amcl]: Setting pose (6.830000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.202620336] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.202664680] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.830000 but the latest data is at time 6.820000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.202670350] [amcl]: Setting pose (6.830000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.204626102] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.204662820] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.835000 but the latest data is at time 6.820000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.204668144] [amcl]: Setting pose (6.835000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.209634416] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.209688518] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.840000 but the latest data is at time 6.820000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.209695632] [amcl]: Setting pose (6.840000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.225352324] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.225413007] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.855000 but the latest data is at time 6.840000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.225419815] [amcl]: Setting pose (6.855000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.226924782] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.226960556] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.855000 but the latest data is at time 6.840000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.226966880] [amcl]: Setting pose (6.855000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.229564181] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.229603367] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.860000 but the latest data is at time 6.840000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.229608802] [amcl]: Setting pose (6.860000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.234675179] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.234728451] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.865000 but the latest data is at time 6.860000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.234735378] [amcl]: Setting pose (6.865000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.239499192] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.239534503] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.870000 but the latest data is at time 6.860000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.239540527] [amcl]: Setting pose (6.870000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.244474457] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.244512537] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.875000 but the latest data is at time 6.860000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.244518153] [amcl]: Setting pose (6.875000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.249721100] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.249780263] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.880000 but the latest data is at time 6.860000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.249786821] [amcl]: Setting pose (6.880000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.255052353] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.255098939] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.885000 but the latest data is at time 6.880000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.255104530] [amcl]: Setting pose (6.885000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.259671454] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.259746160] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.890000 but the latest data is at time 6.880000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.259750918] [amcl]: Setting pose (6.890000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.264575425] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.264616635] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.895000 but the latest data is at time 6.880000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.264636567] [amcl]: Setting pose (6.895000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.269686301] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.269754641] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.900000 but the latest data is at time 6.880000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.269764907] [amcl]: Setting pose (6.900000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.274889270] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.274938982] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.905000 but the latest data is at time 6.900000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.274945494] [amcl]: Setting pose (6.905000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.279698098] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.279742927] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.910000 but the latest data is at time 6.900000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.279749168] [amcl]: Setting pose (6.910000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.285078930] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.285139106] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.915000 but the latest data is at time 6.900000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.285145400] [amcl]: Setting pose (6.915000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.289712063] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.289768420] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.920000 but the latest data is at time 6.900000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.289775595] [amcl]: Setting pose (6.920000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.294651243] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.294694256] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.925000 but the latest data is at time 6.920000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.294699490] [amcl]: Setting pose (6.925000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.299526622] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.299570966] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.930000 but the latest data is at time 6.920000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.299576660] [amcl]: Setting pose (6.930000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.304678063] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.304733729] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.935000 but the latest data is at time 6.920000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.304740446] [amcl]: Setting pose (6.935000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.309683536] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.309736283] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.940000 but the latest data is at time 6.920000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.309742655] [amcl]: Setting pose (6.940000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.324308320] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.324401884] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.950000 but the latest data is at time 6.940000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.324435869] [amcl]: Setting pose (6.955000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.325976870] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.326025296] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.955000 but the latest data is at time 6.940000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.326030968] [amcl]: Setting pose (6.955000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.329805825] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.329875980] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.960000 but the latest data is at time 6.940000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.329882558] [amcl]: Setting pose (6.960000): 2.300 2.400 1.571
+[planner_server-6] [INFO] [1791870113.334076916] [global_costmap.global_costmap]: start
+[amcl-2] [INFO] [1791870113.334746532] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.334794197] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.965000 but the latest data is at time 6.960000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.334799896] [amcl]: Setting pose (6.965000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.339615627] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.339664756] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.970000 but the latest data is at time 6.960000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.339670449] [amcl]: Setting pose (6.970000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.344920463] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.344977826] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.975000 but the latest data is at time 6.960000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.344984125] [amcl]: Setting pose (6.975000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.349662053] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.349713315] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.980000 but the latest data is at time 6.960000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.349718365] [amcl]: Setting pose (6.980000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.354712602] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.354741869] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.985000 but the latest data is at time 6.980000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.354746226] [amcl]: Setting pose (6.985000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.359662403] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.359697251] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.990000 but the latest data is at time 6.980000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.359704510] [amcl]: Setting pose (6.990000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.364621815] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.364666496] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 6.995000 but the latest data is at time 6.980000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.364672260] [amcl]: Setting pose (6.995000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.369581090] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.369615614] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.000000 but the latest data is at time 6.980000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.369632234] [amcl]: Setting pose (7.000000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.374935473] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.375000746] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.005000 but the latest data is at time 7.000000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.375007218] [amcl]: Setting pose (7.005000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.379767259] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.379808691] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.010000 but the latest data is at time 7.000000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.379814763] [amcl]: Setting pose (7.010000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.384753314] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.384789025] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.015000 but the latest data is at time 7.000000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.384794176] [amcl]: Setting pose (7.015000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.389735930] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.389790822] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.020000 but the latest data is at time 7.000000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.389798088] [amcl]: Setting pose (7.020000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.394879377] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.394939278] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.025000 but the latest data is at time 7.020000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.394945333] [amcl]: Setting pose (7.025000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.399649247] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.399695575] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.030000 but the latest data is at time 7.020000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.399702034] [amcl]: Setting pose (7.030000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.404664938] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.404716166] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.035000 but the latest data is at time 7.020000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.404722254] [amcl]: Setting pose (7.035000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.409778979] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.409838229] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.040000 but the latest data is at time 7.020000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.409844999] [amcl]: Setting pose (7.040000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.425006297] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.425068305] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.055000 but the latest data is at time 7.040000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.425074324] [amcl]: Setting pose (7.055000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.426684876] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.426728526] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.055000 but the latest data is at time 7.040000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.426749216] [amcl]: Setting pose (7.055000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.429692301] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.429731379] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.060000 but the latest data is at time 7.040000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.429737307] [amcl]: Setting pose (7.060000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.434608562] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.434648806] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.065000 but the latest data is at time 7.060000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.434654582] [amcl]: Setting pose (7.065000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.439580032] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.439613443] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.070000 but the latest data is at time 7.060000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.439618640] [amcl]: Setting pose (7.070000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.444647334] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.444698152] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.075000 but the latest data is at time 7.060000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.444703405] [amcl]: Setting pose (7.075000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.449807883] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.449843058] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.080000 but the latest data is at time 7.060000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.449848095] [amcl]: Setting pose (7.080000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.454637121] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.454685498] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.085000 but the latest data is at time 7.080000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.454690387] [amcl]: Setting pose (7.085000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.459779293] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.459823094] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.090000 but the latest data is at time 7.080000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.459829215] [amcl]: Setting pose (7.090000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.464567807] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.464607395] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.095000 but the latest data is at time 7.080000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.464613173] [amcl]: Setting pose (7.095000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.469608855] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.469667931] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.100000 but the latest data is at time 7.080000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.469673299] [amcl]: Setting pose (7.100000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.474825666] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.474876863] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.105000 but the latest data is at time 7.100000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.474882825] [amcl]: Setting pose (7.105000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.479751642] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.479792594] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.110000 but the latest data is at time 7.100000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.479798683] [amcl]: Setting pose (7.110000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.484908546] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.484945761] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.115000 but the latest data is at time 7.100000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.484951120] [amcl]: Setting pose (7.115000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.489937097] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.490006355] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.120000 but the latest data is at time 7.100000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.490013922] [amcl]: Setting pose (7.120000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.494622524] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.494671352] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.125000 but the latest data is at time 7.120000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.494677795] [amcl]: Setting pose (7.125000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.499557400] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.499599426] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.130000 but the latest data is at time 7.120000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.499605416] [amcl]: Setting pose (7.130000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.504670025] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.504728522] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.135000 but the latest data is at time 7.120000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.504734673] [amcl]: Setting pose (7.135000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.509721517] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.509791751] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.140000 but the latest data is at time 7.120000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.509798989] [amcl]: Setting pose (7.140000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.524344249] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.524431592] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.155000 but the latest data is at time 7.140000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.524442185] [amcl]: Setting pose (7.155000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.526263399] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.526308881] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.155000 but the latest data is at time 7.140000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.526315007] [amcl]: Setting pose (7.155000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.529597313] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.529642605] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.160000 but the latest data is at time 7.140000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.529648758] [amcl]: Setting pose (7.160000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.534595469] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.534642086] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.165000 but the latest data is at time 7.160000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.534647842] [amcl]: Setting pose (7.165000): 2.300 2.400 1.571
+[planner_server-6] [INFO] [1791870113.536754961] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1791870113.538395321] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[amcl-2] [INFO] [1791870113.539717451] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.539768311] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.170000 but the latest data is at time 7.160000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.539774903] [amcl]: Setting pose (7.170000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.544737467] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.544801675] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.175000 but the latest data is at time 7.160000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.544808438] [amcl]: Setting pose (7.175000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.549783680] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.549849528] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.180000 but the latest data is at time 7.160000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.549858662] [amcl]: Setting pose (7.180000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.554688192] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.554749596] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.185000 but the latest data is at time 7.180000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.554759041] [amcl]: Setting pose (7.185000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.559559608] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.559594003] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.190000 but the latest data is at time 7.180000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.559599072] [amcl]: Setting pose (7.190000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.564633100] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.564671059] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.195000 but the latest data is at time 7.180000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.564676329] [amcl]: Setting pose (7.195000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.569680977] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.569744347] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.200000 but the latest data is at time 7.180000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.569753157] [amcl]: Setting pose (7.200000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.574815500] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.574870531] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.205000 but the latest data is at time 7.200000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.574879314] [amcl]: Setting pose (7.205000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.579745355] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.579793396] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.210000 but the latest data is at time 7.200000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.579798673] [amcl]: Setting pose (7.210000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.584675970] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.584729015] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.215000 but the latest data is at time 7.200000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.584754011] [amcl]: Setting pose (7.215000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.589743030] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.589803258] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.220000 but the latest data is at time 7.200000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.589810284] [amcl]: Setting pose (7.220000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.594803567] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.594855127] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.225000 but the latest data is at time 7.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.594861542] [amcl]: Setting pose (7.225000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.599694460] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.599754728] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.230000 but the latest data is at time 7.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.599761674] [amcl]: Setting pose (7.230000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.604594680] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.604645191] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.235000 but the latest data is at time 7.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.604651981] [amcl]: Setting pose (7.235000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.623128861] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.623187063] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.250000 but the latest data is at time 7.240000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.623194680] [amcl]: Setting pose (7.250000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.624813386] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.624862219] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.255000 but the latest data is at time 7.240000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.624868066] [amcl]: Setting pose (7.255000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.629625947] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.629697615] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.260000 but the latest data is at time 7.240000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.629706352] [amcl]: Setting pose (7.260000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.634622375] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.634664933] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.265000 but the latest data is at time 7.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.634670883] [amcl]: Setting pose (7.265000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.639633494] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.639669186] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.270000 but the latest data is at time 7.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.639674871] [amcl]: Setting pose (7.270000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.644500119] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.644532146] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.275000 but the latest data is at time 7.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.644549987] [amcl]: Setting pose (7.275000): 2.300 2.400 1.571
+[lifecycle_manager-11] [INFO] [1791870113.645976181] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791870113.646011072] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1791870113.646462459] [behavior_server]: Activating
+[behavior_server-7] [INFO] [1791870113.646488841] [behavior_server]: Activating spin
+[behavior_server-7] [INFO] [1791870113.646496547] [behavior_server]: Activating backup
+[behavior_server-7] [INFO] [1791870113.646502195] [behavior_server]: Activating drive_on_heading
+[behavior_server-7] [INFO] [1791870113.646507010] [behavior_server]: Activating wait
+[behavior_server-7] [INFO] [1791870113.646515410] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[amcl-2] [INFO] [1791870113.650028278] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.650101448] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.280000 but the latest data is at time 7.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.650109670] [amcl]: Setting pose (7.280000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.654656820] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.654711535] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.285000 but the latest data is at time 7.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.654717486] [amcl]: Setting pose (7.285000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.659633765] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.659671731] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.290000 but the latest data is at time 7.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.659677262] [amcl]: Setting pose (7.290000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.664614021] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.664659935] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.295000 but the latest data is at time 7.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.664666022] [amcl]: Setting pose (7.295000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.669701962] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.669739748] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.300000 but the latest data is at time 7.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.669745668] [amcl]: Setting pose (7.300000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.674818643] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.674861080] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.305000 but the latest data is at time 7.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.674866821] [amcl]: Setting pose (7.305000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.679906523] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.679949525] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.310000 but the latest data is at time 7.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.679955405] [amcl]: Setting pose (7.310000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.684783547] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.684838541] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.315000 but the latest data is at time 7.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.684843312] [amcl]: Setting pose (7.315000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.689742463] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.689804410] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.320000 but the latest data is at time 7.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.689811547] [amcl]: Setting pose (7.320000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.694899088] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.694951325] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.325000 but the latest data is at time 7.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.694973574] [amcl]: Setting pose (7.325000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.699625955] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.699679376] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.330000 but the latest data is at time 7.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.699686085] [amcl]: Setting pose (7.330000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.704679827] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.704777634] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.335000 but the latest data is at time 7.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.704792124] [amcl]: Setting pose (7.335000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.709943870] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.710047897] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.340000 but the latest data is at time 7.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.710059754] [amcl]: Setting pose (7.340000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.724375322] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.724440478] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.355000 but the latest data is at time 7.340000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.724447327] [amcl]: Setting pose (7.355000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.726162256] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.726193426] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.355000 but the latest data is at time 7.340000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.726226102] [amcl]: Setting pose (7.355000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.729586763] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.729633471] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.360000 but the latest data is at time 7.340000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.729639954] [amcl]: Setting pose (7.360000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.734605026] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.734646166] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.365000 but the latest data is at time 7.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.734652407] [amcl]: Setting pose (7.365000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.739509505] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.739551813] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.370000 but the latest data is at time 7.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.739557892] [amcl]: Setting pose (7.370000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.744816615] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.744873687] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.375000 but the latest data is at time 7.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.744880230] [amcl]: Setting pose (7.375000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.749690891] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.749731005] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.380000 but the latest data is at time 7.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.749751451] [amcl]: Setting pose (7.380000): 2.300 2.400 1.571
+[lifecycle_manager-11] [INFO] [1791870113.753993559] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791870113.754023843] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1791870113.754570389] [bt_navigator]: Activating
+[amcl-2] [INFO] [1791870113.754752259] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.754788252] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.385000 but the latest data is at time 7.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.754794191] [amcl]: Setting pose (7.385000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.759941436] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.760006666] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.390000 but the latest data is at time 7.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.760014868] [amcl]: Setting pose (7.390000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.764758668] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.764825422] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.395000 but the latest data is at time 7.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.764833689] [amcl]: Setting pose (7.395000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.769730417] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.769791460] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.400000 but the latest data is at time 7.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.769799173] [amcl]: Setting pose (7.400000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.774889265] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.774962074] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.405000 but the latest data is at time 7.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.774973260] [amcl]: Setting pose (7.405000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.779800250] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.779865823] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.410000 but the latest data is at time 7.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.779872672] [amcl]: Setting pose (7.410000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.784818289] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.784937126] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.415000 but the latest data is at time 7.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.784975096] [amcl]: Setting pose (7.415000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.789704014] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.789798358] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.420000 but the latest data is at time 7.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.789811039] [amcl]: Setting pose (7.420000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.795086340] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.795169566] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.425000 but the latest data is at time 7.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.795178427] [amcl]: Setting pose (7.425000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.799920266] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.799984736] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.430000 but the latest data is at time 7.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.799991693] [amcl]: Setting pose (7.430000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.805113145] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.805220723] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.435000 but the latest data is at time 7.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.805238005] [amcl]: Setting pose (7.435000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.810000240] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.810072952] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.440000 but the latest data is at time 7.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.810086620] [amcl]: Setting pose (7.440000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.814835094] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.814911544] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.445000 but the latest data is at time 7.440000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.814925635] [amcl]: Setting pose (7.445000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.830387423] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.830466798] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.460000 but the latest data is at time 7.440000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.830475981] [amcl]: Setting pose (7.460000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.831534617] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791870113.831549392] [amcl]: Setting pose (7.460000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.834967822] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.835048532] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.465000 but the latest data is at time 7.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.835056739] [amcl]: Setting pose (7.465000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.840229474] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.840310306] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.470000 but the latest data is at time 7.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.840319713] [amcl]: Setting pose (7.470000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.844796318] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.844867728] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.475000 but the latest data is at time 7.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.844875486] [amcl]: Setting pose (7.475000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.850167399] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.850302411] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.480000 but the latest data is at time 7.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.850325924] [amcl]: Setting pose (7.480000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.855159373] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.855225727] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.485000 but the latest data is at time 7.480000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.855233146] [amcl]: Setting pose (7.485000): 2.300 2.400 1.571
+[bt_navigator-8] [INFO] [1791870113.856554311] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[amcl-2] [INFO] [1791870113.860125306] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.860193007] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.490000 but the latest data is at time 7.480000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.860218428] [amcl]: Setting pose (7.490000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.864749043] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.864814997] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.495000 but the latest data is at time 7.480000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.864823993] [amcl]: Setting pose (7.495000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.869812802] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.869879270] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.500000 but the latest data is at time 7.480000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.869886073] [amcl]: Setting pose (7.500000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.874718841] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.874763716] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.505000 but the latest data is at time 7.500000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.874769482] [amcl]: Setting pose (7.505000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.879686170] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.879724691] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.510000 but the latest data is at time 7.500000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.879730320] [amcl]: Setting pose (7.510000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.884940769] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.885001969] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.515000 but the latest data is at time 7.500000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.885008674] [amcl]: Setting pose (7.515000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.889821646] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.889876100] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.520000 but the latest data is at time 7.500000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.889882969] [amcl]: Setting pose (7.520000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.894819346] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.894865931] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.525000 but the latest data is at time 7.520000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.894872295] [amcl]: Setting pose (7.525000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.900042141] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.900124736] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.530000 but the latest data is at time 7.520000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.900132417] [amcl]: Setting pose (7.530000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.904905267] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.904983043] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.535000 but the latest data is at time 7.520000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.904990901] [amcl]: Setting pose (7.535000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.910007856] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.910076222] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.540000 but the latest data is at time 7.520000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.910104781] [amcl]: Setting pose (7.540000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.926614340] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.926676250] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.555000 but the latest data is at time 7.540000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.926683614] [amcl]: Setting pose (7.555000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.928583208] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.928636981] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.555000 but the latest data is at time 7.540000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.928644368] [amcl]: Setting pose (7.555000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.929917533] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.929971532] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.560000 but the latest data is at time 7.540000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.929977749] [amcl]: Setting pose (7.560000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.934979112] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.935055659] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.565000 but the latest data is at time 7.560000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.935062888] [amcl]: Setting pose (7.565000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.939963528] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.940029944] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.570000 but the latest data is at time 7.560000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.940037637] [amcl]: Setting pose (7.570000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.944683478] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.944729111] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.575000 but the latest data is at time 7.560000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.944735043] [amcl]: Setting pose (7.575000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.949667785] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.949709148] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.580000 but the latest data is at time 7.560000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.949714852] [amcl]: Setting pose (7.580000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.954875050] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.954936805] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.585000 but the latest data is at time 7.580000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.954943141] [amcl]: Setting pose (7.585000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.959727576] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.959773957] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.590000 but the latest data is at time 7.580000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.959779671] [amcl]: Setting pose (7.590000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.964525999] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.964567421] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.595000 but the latest data is at time 7.580000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.964572933] [amcl]: Setting pose (7.595000): 2.300 2.400 1.571
+[lifecycle_manager-11] [INFO] [1791870113.965056481] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-11] [INFO] [1791870113.965112710] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1791870113.965588278] [waypoint_follower]: Activating
+[waypoint_follower-9] [INFO] [1791870113.965626793] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[amcl-2] [INFO] [1791870113.969787394] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.969847457] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.600000 but the latest data is at time 7.580000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.969854739] [amcl]: Setting pose (7.600000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.974844908] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.974906578] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.605000 but the latest data is at time 7.600000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.974913688] [amcl]: Setting pose (7.605000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.979782482] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.979824884] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.610000 but the latest data is at time 7.600000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.979830604] [amcl]: Setting pose (7.610000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.984668173] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.984713474] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.615000 but the latest data is at time 7.600000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.984719972] [amcl]: Setting pose (7.615000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.990034708] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.990097632] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.620000 but the latest data is at time 7.600000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.990105297] [amcl]: Setting pose (7.620000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.994794483] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.994849692] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.625000 but the latest data is at time 7.620000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.994856457] [amcl]: Setting pose (7.625000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870113.999834906] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870113.999892540] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.630000 but the latest data is at time 7.620000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870113.999899396] [amcl]: Setting pose (7.630000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.004804537] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.004863602] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.635000 but the latest data is at time 7.620000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.004869596] [amcl]: Setting pose (7.635000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.009685310] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.009822821] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.640000 but the latest data is at time 7.620000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.009830329] [amcl]: Setting pose (7.640000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.024767521] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.024829144] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.655000 but the latest data is at time 7.640000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.024835494] [amcl]: Setting pose (7.655000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.026371746] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.026505007] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.655000 but the latest data is at time 7.640000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.026512190] [amcl]: Setting pose (7.655000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.029786947] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.029833783] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.660000 but the latest data is at time 7.640000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.029839468] [amcl]: Setting pose (7.660000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.035950553] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.036004900] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.665000 but the latest data is at time 7.660000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.036011347] [amcl]: Setting pose (7.665000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.039628945] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.039669006] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.670000 but the latest data is at time 7.660000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.039674648] [amcl]: Setting pose (7.670000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.044797387] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.044842233] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.675000 but the latest data is at time 7.660000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.044848052] [amcl]: Setting pose (7.675000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.049889840] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.049946208] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.680000 but the latest data is at time 7.660000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.049953126] [amcl]: Setting pose (7.680000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.054605365] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.054643785] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.685000 but the latest data is at time 7.680000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.054649379] [amcl]: Setting pose (7.685000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.059800874] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.059841558] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.690000 but the latest data is at time 7.680000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.059850400] [amcl]: Setting pose (7.690000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.064839362] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.064908422] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.695000 but the latest data is at time 7.680000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.064914377] [amcl]: Setting pose (7.695000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.069821594] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.069884330] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.700000 but the latest data is at time 7.680000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.069891533] [amcl]: Setting pose (7.700000): 2.300 2.400 1.571
+[lifecycle_manager-11] [INFO] [1791870114.073145588] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-11] [INFO] [1791870114.073190447] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1791870114.074027815] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1791870114.074077269] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[amcl-2] [INFO] [1791870114.075019090] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.075066881] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.705000 but the latest data is at time 7.700000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.075087292] [amcl]: Setting pose (7.705000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.079975451] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.080067294] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.710000 but the latest data is at time 7.700000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.080079517] [amcl]: Setting pose (7.710000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.084961929] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.085028647] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.715000 but the latest data is at time 7.700000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.085036879] [amcl]: Setting pose (7.715000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.089725016] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.089788234] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.720000 but the latest data is at time 7.700000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.089795246] [amcl]: Setting pose (7.720000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.094810397] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.094859642] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.725000 but the latest data is at time 7.720000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.094865783] [amcl]: Setting pose (7.725000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.099626859] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.099672473] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.730000 but the latest data is at time 7.720000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.099678430] [amcl]: Setting pose (7.730000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.104765344] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.104825477] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.735000 but the latest data is at time 7.720000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.104833092] [amcl]: Setting pose (7.735000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.110161740] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.110239985] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.740000 but the latest data is at time 7.720000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.110249874] [amcl]: Setting pose (7.740000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.125029463] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.125085207] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.755000 but the latest data is at time 7.740000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.125091668] [amcl]: Setting pose (7.755000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.126935380] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.126979283] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.755000 but the latest data is at time 7.740000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.126985785] [amcl]: Setting pose (7.755000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.129599216] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.129640228] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.760000 but the latest data is at time 7.740000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.129660099] [amcl]: Setting pose (7.760000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.134696474] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.134748686] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.765000 but the latest data is at time 7.760000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.134755574] [amcl]: Setting pose (7.765000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.139831755] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.139886269] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.770000 but the latest data is at time 7.760000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.139892597] [amcl]: Setting pose (7.770000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.144806583] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.144849540] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.775000 but the latest data is at time 7.760000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.144854985] [amcl]: Setting pose (7.775000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.149625090] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.149664469] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.780000 but the latest data is at time 7.760000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.149669640] [amcl]: Setting pose (7.780000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.154677319] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.154722236] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.785000 but the latest data is at time 7.780000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.154729398] [amcl]: Setting pose (7.785000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.159658192] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.159693845] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.790000 but the latest data is at time 7.780000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.159699153] [amcl]: Setting pose (7.790000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.164654036] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.164695994] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.795000 but the latest data is at time 7.780000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.164701783] [amcl]: Setting pose (7.795000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.169911927] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.170015015] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.800000 but the latest data is at time 7.780000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.170026851] [amcl]: Setting pose (7.800000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.174839287] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.174898845] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.805000 but the latest data is at time 7.800000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.174905580] [amcl]: Setting pose (7.805000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.179560961] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.179602976] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.810000 but the latest data is at time 7.800000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.179624034] [amcl]: Setting pose (7.810000): 2.300 2.400 1.571
+[lifecycle_manager-11] [INFO] [1791870114.182981472] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-11] [INFO] [1791870114.183040791] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1791870114.183047094] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[amcl-2] [INFO] [1791870114.184851282] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.184905009] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.815000 but the latest data is at time 7.800000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.184911030] [amcl]: Setting pose (7.815000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.189685140] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.189745501] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.820000 but the latest data is at time 7.800000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.189759123] [amcl]: Setting pose (7.820000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.194698156] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.194740430] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.825000 but the latest data is at time 7.820000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.194746579] [amcl]: Setting pose (7.825000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.199734860] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.199798105] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.830000 but the latest data is at time 7.820000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.199805089] [amcl]: Setting pose (7.830000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.204974358] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.205038167] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.835000 but the latest data is at time 7.820000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.205044479] [amcl]: Setting pose (7.835000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.209890903] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.209960764] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.840000 but the latest data is at time 7.820000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.209971033] [amcl]: Setting pose (7.840000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.226350971] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.226434667] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.855000 but the latest data is at time 7.840000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.226444764] [amcl]: Setting pose (7.855000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.228680866] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.228726390] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.855000 but the latest data is at time 7.840000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.228739819] [amcl]: Setting pose (7.855000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.230096212] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.230140684] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.860000 but the latest data is at time 7.840000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.230146312] [amcl]: Setting pose (7.860000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.234926754] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.234997173] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.865000 but the latest data is at time 7.860000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.235027903] [amcl]: Setting pose (7.865000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.239675357] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.239727427] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.870000 but the latest data is at time 7.860000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.239734694] [amcl]: Setting pose (7.870000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.244648970] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.244704483] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.875000 but the latest data is at time 7.860000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.244711512] [amcl]: Setting pose (7.875000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.249630445] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.249688487] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.880000 but the latest data is at time 7.860000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.249694824] [amcl]: Setting pose (7.880000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.254988923] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.255037940] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.885000 but the latest data is at time 7.880000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.255043716] [amcl]: Setting pose (7.885000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.259674692] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.259726457] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.890000 but the latest data is at time 7.880000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.259732157] [amcl]: Setting pose (7.890000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.264764037] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.264829037] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.895000 but the latest data is at time 7.880000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.264835744] [amcl]: Setting pose (7.895000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.269798958] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.269848154] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.900000 but the latest data is at time 7.880000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.269854594] [amcl]: Setting pose (7.900000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.274832953] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.274891617] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.905000 but the latest data is at time 7.900000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.274898967] [amcl]: Setting pose (7.905000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.279717952] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.279768935] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.910000 but the latest data is at time 7.900000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.279774838] [amcl]: Setting pose (7.910000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.284722020] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.284772685] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.915000 but the latest data is at time 7.900000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.284779387] [amcl]: Setting pose (7.915000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.289675741] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.289748302] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.920000 but the latest data is at time 7.900000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.289757984] [amcl]: Setting pose (7.920000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.294817462] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.294881538] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.925000 but the latest data is at time 7.920000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.294892201] [amcl]: Setting pose (7.925000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.299658905] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.299707246] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.930000 but the latest data is at time 7.920000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.299713556] [amcl]: Setting pose (7.930000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.304913847] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.304981076] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.935000 but the latest data is at time 7.920000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.304990774] [amcl]: Setting pose (7.935000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.309876267] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.309935311] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.940000 but the latest data is at time 7.920000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.309942410] [amcl]: Setting pose (7.940000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.325522982] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.325586156] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.955000 but the latest data is at time 7.940000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.325595017] [amcl]: Setting pose (7.955000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.327317052] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.327369083] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.955000 but the latest data is at time 7.940000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.327375515] [amcl]: Setting pose (7.955000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.329884194] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.329946314] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.960000 but the latest data is at time 7.940000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.329953490] [amcl]: Setting pose (7.960000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.334843706] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.334894006] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.965000 but the latest data is at time 7.960000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.334900419] [amcl]: Setting pose (7.965000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.339735692] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.339769918] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.970000 but the latest data is at time 7.960000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.339774621] [amcl]: Setting pose (7.970000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.344729535] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.344800505] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.975000 but the latest data is at time 7.960000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.344806816] [amcl]: Setting pose (7.975000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.349566227] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.349610574] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.980000 but the latest data is at time 7.960000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.349616946] [amcl]: Setting pose (7.980000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.354639197] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.354749631] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.985000 but the latest data is at time 7.980000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.354756194] [amcl]: Setting pose (7.985000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.359544193] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.359586380] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.990000 but the latest data is at time 7.980000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.359592944] [amcl]: Setting pose (7.990000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.364719696] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.364771571] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.995000 but the latest data is at time 7.980000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.364777506] [amcl]: Setting pose (7.995000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.369656750] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.369710421] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.000000 but the latest data is at time 7.980000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.369716853] [amcl]: Setting pose (8.000000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.374667558] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.374721400] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.005000 but the latest data is at time 8.000000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.374727945] [amcl]: Setting pose (8.005000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.379951901] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.380025626] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.010000 but the latest data is at time 8.000000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.380034837] [amcl]: Setting pose (8.010000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.384732630] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.384787434] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.015000 but the latest data is at time 8.000000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.384794590] [amcl]: Setting pose (8.015000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.389610661] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.389677060] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.020000 but the latest data is at time 8.000000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.389684696] [amcl]: Setting pose (8.020000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.394985608] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.395039275] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.025000 but the latest data is at time 8.020000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.395062904] [amcl]: Setting pose (8.025000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.399619410] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.399664276] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.030000 but the latest data is at time 8.020000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.399670874] [amcl]: Setting pose (8.030000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.404694278] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.404749867] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.035000 but the latest data is at time 8.020000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.404755763] [amcl]: Setting pose (8.035000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.409863639] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.409927871] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.040000 but the latest data is at time 8.020000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.409935130] [amcl]: Setting pose (8.040000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.424487145] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.424557753] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.055000 but the latest data is at time 8.040000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.424566835] [amcl]: Setting pose (8.055000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.426488115] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.426545020] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.055000 but the latest data is at time 8.040000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.426553929] [amcl]: Setting pose (8.055000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.429602317] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.429651741] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.060000 but the latest data is at time 8.040000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.429657768] [amcl]: Setting pose (8.060000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.434630656] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.434676266] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.065000 but the latest data is at time 8.060000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.434686959] [amcl]: Setting pose (8.065000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.439598458] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.439635284] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.070000 but the latest data is at time 8.060000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.439640853] [amcl]: Setting pose (8.070000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.444623743] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.444677349] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.075000 but the latest data is at time 8.060000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.444683873] [amcl]: Setting pose (8.075000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.449634977] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.449693673] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.080000 but the latest data is at time 8.060000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.449714505] [amcl]: Setting pose (8.080000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.454717710] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.454776054] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.085000 but the latest data is at time 8.080000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.454785298] [amcl]: Setting pose (8.085000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.459534865] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.459573555] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.090000 but the latest data is at time 8.080000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.459579012] [amcl]: Setting pose (8.090000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.464621306] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.464669868] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.095000 but the latest data is at time 8.080000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.464676191] [amcl]: Setting pose (8.095000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.469813762] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.469901580] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.100000 but the latest data is at time 8.080000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.469915323] [amcl]: Setting pose (8.100000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.474696957] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.474750317] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.105000 but the latest data is at time 8.100000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.474757079] [amcl]: Setting pose (8.105000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.479795359] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.479847332] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.110000 but the latest data is at time 8.100000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.479853862] [amcl]: Setting pose (8.110000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.484539072] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.484581857] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.115000 but the latest data is at time 8.100000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.484587994] [amcl]: Setting pose (8.115000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.489716482] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.489793981] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.120000 but the latest data is at time 8.100000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.489804630] [amcl]: Setting pose (8.120000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.494713899] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.494773505] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.125000 but the latest data is at time 8.120000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.494780239] [amcl]: Setting pose (8.125000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.499553487] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.499609944] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.130000 but the latest data is at time 8.120000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.499632992] [amcl]: Setting pose (8.130000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.505012499] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.505073846] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.135000 but the latest data is at time 8.120000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.505080863] [amcl]: Setting pose (8.135000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.509945410] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.510010686] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.140000 but the latest data is at time 8.120000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.510017859] [amcl]: Setting pose (8.140000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.525716910] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.525786457] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.155000 but the latest data is at time 8.140000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.525793555] [amcl]: Setting pose (8.155000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.527450121] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.527496791] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.155000 but the latest data is at time 8.140000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.527502647] [amcl]: Setting pose (8.155000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.529820567] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.529871052] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.160000 but the latest data is at time 8.140000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.529879189] [amcl]: Setting pose (8.160000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.534545995] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.534589318] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.165000 but the latest data is at time 8.160000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.534595263] [amcl]: Setting pose (8.165000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.539728748] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.539780817] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.170000 but the latest data is at time 8.160000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.539787301] [amcl]: Setting pose (8.170000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.544657275] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.544708859] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.175000 but the latest data is at time 8.160000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.544714956] [amcl]: Setting pose (8.175000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.549625558] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.549674293] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.180000 but the latest data is at time 8.160000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.549680618] [amcl]: Setting pose (8.180000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.554549808] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.554599167] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.185000 but the latest data is at time 8.180000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.554620801] [amcl]: Setting pose (8.185000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.559627267] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.559663737] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.190000 but the latest data is at time 8.180000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.559669385] [amcl]: Setting pose (8.190000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.564512178] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.564555469] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.195000 but the latest data is at time 8.180000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.564561433] [amcl]: Setting pose (8.195000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.569658591] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.569722408] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.200000 but the latest data is at time 8.180000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.569729895] [amcl]: Setting pose (8.200000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.574780474] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.574849903] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.205000 but the latest data is at time 8.200000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.574859413] [amcl]: Setting pose (8.205000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.579803062] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.579853699] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.210000 but the latest data is at time 8.200000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.579861352] [amcl]: Setting pose (8.210000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.584584278] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.584640339] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.215000 but the latest data is at time 8.200000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.584647281] [amcl]: Setting pose (8.215000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.589824825] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.589919314] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.220000 but the latest data is at time 8.200000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.589930424] [amcl]: Setting pose (8.220000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.594663485] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.594731586] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.225000 but the latest data is at time 8.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.594741248] [amcl]: Setting pose (8.225000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.599664876] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.599717694] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.230000 but the latest data is at time 8.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.599724256] [amcl]: Setting pose (8.230000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.604805691] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.604875369] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.235000 but the latest data is at time 8.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.604882666] [amcl]: Setting pose (8.235000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.609780407] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.609842028] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.240000 but the latest data is at time 8.220000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.609849935] [amcl]: Setting pose (8.240000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.624301683] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.624375037] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.255000 but the latest data is at time 8.240000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.624381950] [amcl]: Setting pose (8.255000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.625818001] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.625869507] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.255000 but the latest data is at time 8.240000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.625880686] [amcl]: Setting pose (8.255000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.629537048] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.629581698] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.260000 but the latest data is at time 8.240000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.629586751] [amcl]: Setting pose (8.260000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.634853838] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.634917975] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.265000 but the latest data is at time 8.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.634924540] [amcl]: Setting pose (8.265000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.639689458] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.639730624] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.270000 but the latest data is at time 8.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.639736712] [amcl]: Setting pose (8.270000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.644678278] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.644716725] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.275000 but the latest data is at time 8.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.644722901] [amcl]: Setting pose (8.275000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.649784148] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.649839885] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.280000 but the latest data is at time 8.260000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.649846714] [amcl]: Setting pose (8.280000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.654702783] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.654745860] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.285000 but the latest data is at time 8.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.654751817] [amcl]: Setting pose (8.285000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.659689198] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.659766656] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.290000 but the latest data is at time 8.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.659789258] [amcl]: Setting pose (8.290000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.664774670] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.664876077] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.295000 but the latest data is at time 8.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.664887443] [amcl]: Setting pose (8.295000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.669806286] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.669856105] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.300000 but the latest data is at time 8.280000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.669862018] [amcl]: Setting pose (8.300000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.674766141] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.674840255] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.305000 but the latest data is at time 8.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.674850017] [amcl]: Setting pose (8.305000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.679741667] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.679799153] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.310000 but the latest data is at time 8.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.679805198] [amcl]: Setting pose (8.310000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.684597175] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.684650215] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.315000 but the latest data is at time 8.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.684656660] [amcl]: Setting pose (8.315000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.689735445] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.689812936] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.320000 but the latest data is at time 8.300000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.689822510] [amcl]: Setting pose (8.320000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.694625760] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.694674944] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.325000 but the latest data is at time 8.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.694681270] [amcl]: Setting pose (8.325000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.699791604] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.699857804] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.330000 but the latest data is at time 8.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.699865370] [amcl]: Setting pose (8.330000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.704685279] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.704740689] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.335000 but the latest data is at time 8.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.704747883] [amcl]: Setting pose (8.335000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.709799834] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.709878346] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.340000 but the latest data is at time 8.320000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.709885943] [amcl]: Setting pose (8.340000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.723949015] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.724004941] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.350000 but the latest data is at time 8.340000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.724030026] [amcl]: Setting pose (8.350000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.725537226] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.725576351] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.355000 but the latest data is at time 8.340000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.725582325] [amcl]: Setting pose (8.355000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.729785397] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.729854100] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.360000 but the latest data is at time 8.340000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.729861716] [amcl]: Setting pose (8.360000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.734476648] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.734521535] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.365000 but the latest data is at time 8.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.734527608] [amcl]: Setting pose (8.365000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.739445995] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.739483222] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.370000 but the latest data is at time 8.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.739488715] [amcl]: Setting pose (8.370000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.744626476] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.744676140] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.375000 but the latest data is at time 8.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.744682914] [amcl]: Setting pose (8.375000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.749699580] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.749741673] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.380000 but the latest data is at time 8.360000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.749750397] [amcl]: Setting pose (8.380000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.754854887] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.754902768] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.385000 but the latest data is at time 8.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.754909321] [amcl]: Setting pose (8.385000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.759681278] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.759732468] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.390000 but the latest data is at time 8.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.759737988] [amcl]: Setting pose (8.390000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.764601722] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.764659266] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.395000 but the latest data is at time 8.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.764666966] [amcl]: Setting pose (8.395000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.769714086] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.769763249] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.400000 but the latest data is at time 8.380000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.769787199] [amcl]: Setting pose (8.400000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.774777055] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.774843945] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.405000 but the latest data is at time 8.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.774851749] [amcl]: Setting pose (8.405000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.779672589] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.779717911] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.410000 but the latest data is at time 8.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.779723626] [amcl]: Setting pose (8.410000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.784570300] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.784613500] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.415000 but the latest data is at time 8.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.784618856] [amcl]: Setting pose (8.415000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.789919135] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.789990239] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.420000 but the latest data is at time 8.400000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.789998301] [amcl]: Setting pose (8.420000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.794839824] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.794899510] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.425000 but the latest data is at time 8.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.794908695] [amcl]: Setting pose (8.425000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.799634956] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.799680932] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.430000 but the latest data is at time 8.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.799687858] [amcl]: Setting pose (8.430000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.804760558] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.804813421] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.435000 but the latest data is at time 8.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.804820584] [amcl]: Setting pose (8.435000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.809713720] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.809799599] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.440000 but the latest data is at time 8.420000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.809810665] [amcl]: Setting pose (8.440000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.824269592] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.824342542] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.455000 but the latest data is at time 8.440000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.824352079] [amcl]: Setting pose (8.455000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.826204350] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.826255875] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.455000 but the latest data is at time 8.440000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.826280092] [amcl]: Setting pose (8.455000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.829614485] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.829668572] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.460000 but the latest data is at time 8.440000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.829675125] [amcl]: Setting pose (8.460000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.834588208] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.834639150] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.465000 but the latest data is at time 8.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.834645057] [amcl]: Setting pose (8.465000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870114.839594259] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870114.839654684] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.470000 but the latest data is at time 8.460000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870114.839661120] [amcl]: Setting pose (8.470000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870122.051649069] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1791870122.051699630] [amcl]: Setting pose (15.680000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1791870123.054446522] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791870123.054566535] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 16.685000 but the latest data is at time 16.680000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791870123.054575246] [amcl]: Setting pose (16.685000): 2.300 2.400 1.571
+[bt_navigator-8] [INFO] [1791870136.606587807] [bt_navigator]: Begin navigating from current location (2.30, 2.41) to (3.50, 3.20)
+[controller_server-4] [INFO] [1791870136.627359554] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791870136.627405985] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+[controller_server-4] [INFO] [1791870137.677507612] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870138.727515487] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870139.727565134] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870140.777520438] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870141.777535158] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870142.827515795] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870143.877502003] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870144.877523783] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870145.237757295] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791870145.276919807] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1791870145.280087621] [bt_navigator]: Begin navigating from current location (3.30, 3.11) to (8.00, 4.40)
+[controller_server-4] [INFO] [1791870145.300716718] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791870146.350912816] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870147.400931043] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870148.400906622] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870149.450907945] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870150.450943891] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870151.500951979] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870152.550921338] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870153.550909489] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870154.600905750] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791870155.251608760] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870155.600930630] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870156.650903232] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870157.700911051] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870158.700915847] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870159.750908848] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870160.750913339] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870161.800919014] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870162.800936841] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870163.850904866] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870164.900910476] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870165.900897711] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870166.950904790] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870167.950911864] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870168.021282586] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791870168.060282251] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1791870168.063941243] [bt_navigator]: Begin navigating from current location (7.78, 4.34) to (9.80, 1.30)
+[controller_server-4] [INFO] [1791870168.084507175] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791870169.134681106] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870170.184642487] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870171.184640233] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870172.234669535] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870173.234713607] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870174.284683566] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870175.284655300] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870176.334663502] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870177.384640834] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870178.384661458] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870179.434700909] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870180.434633833] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870181.484659147] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870182.534679590] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870183.534635474] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870184.584635590] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870185.584673538] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870186.634693152] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870187.684679019] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870188.684638951] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870189.734640313] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870190.734642906] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870191.784645497] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870192.784634040] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870193.834686394] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870194.884639202] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870195.884639150] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791870196.205902814] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870196.934717724] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870197.934632717] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870198.984638882] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791870199.634688842] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791870199.634764940] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791870199.654368183] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791870199.654909980] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791870199.725177654] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870200.005077659] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870201.055098237] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870202.055042683] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870203.105035360] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870204.105036399] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791870204.334219579] [global_costmap.global_costmap]: Sensor origin at (9.41, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870204.534355272] [global_costmap.global_costmap]: Sensor origin at (9.38, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870204.734223880] [global_costmap.global_costmap]: Sensor origin at (9.38, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870204.934295348] [global_costmap.global_costmap]: Sensor origin at (9.37, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791870205.155047198] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791870205.334281681] [global_costmap.global_costmap]: Sensor origin at (9.35, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870205.534299349] [global_costmap.global_costmap]: Sensor origin at (9.35, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870205.734239892] [global_costmap.global_costmap]: Sensor origin at (9.35, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870205.934270217] [global_costmap.global_costmap]: Sensor origin at (9.36, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870206.134230191] [global_costmap.global_costmap]: Sensor origin at (9.38, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791870206.155043548] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791870206.334242289] [global_costmap.global_costmap]: Sensor origin at (9.42, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870206.534242737] [global_costmap.global_costmap]: Sensor origin at (9.47, 0.89) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870206.734214810] [global_costmap.global_costmap]: Sensor origin at (9.52, 0.89) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870206.934150874] [global_costmap.global_costmap]: Sensor origin at (9.55, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870207.134238833] [global_costmap.global_costmap]: Sensor origin at (9.54, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791870207.205047255] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870208.255038460] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791870208.734216222] [global_costmap.global_costmap]: Sensor origin at (9.48, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791870209.255072510] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791870209.755130751] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791870209.755220466] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791870209.774252541] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1791870209.774672938] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-4] [INFO] [1791870209.954405155] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-6] [WARN] [1791870210.534229787] [global_costmap.global_costmap]: Sensor origin at (9.46, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870210.734258042] [global_costmap.global_costmap]: Sensor origin at (9.49, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870210.934233850] [global_costmap.global_costmap]: Sensor origin at (9.47, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791870211.004615857] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791870211.134236213] [global_costmap.global_costmap]: Sensor origin at (9.49, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870211.334228946] [global_costmap.global_costmap]: Sensor origin at (9.49, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870211.534267213] [global_costmap.global_costmap]: Sensor origin at (9.49, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791870211.734279358] [global_costmap.global_costmap]: Sensor origin at (9.48, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791870212.054545745] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870213.054541545] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870214.104574043] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870215.104533180] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870216.154544633] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870217.204493576] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870218.204570498] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870219.254539153] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870220.254534520] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791870220.254645456] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791870220.254680554] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791870220.284223916] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791870220.284832507] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791870220.345475502] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870221.285044077] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870222.335077234] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870223.385101645] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870224.385063250] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870225.435116292] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870226.435045176] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870226.855434765] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791870226.894162933] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1791870226.909607524] [bt_navigator]: Begin navigating from current location (9.61, 1.34) to (2.60, 2.20)
+[controller_server-4] [INFO] [1791870226.930355755] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791870227.980526355] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870229.030518604] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870230.030527441] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870231.080521731] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791870231.781406793] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870232.080534429] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870233.130556918] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870234.180542887] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791870234.781483456] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870235.180521965] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870236.230532203] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791870236.781571627] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791870236.981288479] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870237.230587902] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791870237.281594414] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791870237.781440141] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791870237.981281948] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791870238.181402217] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791870238.281382054] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870238.281416020] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791870238.381288184] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870239.280547258] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870240.330533274] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870241.380539278] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870242.380569467] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870243.430536105] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870244.430529809] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870245.480550155] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870246.480527189] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870247.530524650] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870248.580519787] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870249.580535253] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870250.630517878] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870251.630522626] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870252.680525886] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870253.730539496] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870254.730524976] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870255.780520909] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870256.780518673] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870257.830516126] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870258.880515826] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870259.880653821] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870260.930563034] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870261.930557452] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870262.980525406] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791870263.830605696] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791870263.830697122] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791870263.849938586] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791870263.850487941] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791870263.961210329] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791870264.011406667] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870265.066669443] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870266.061300301] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870267.111334602] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870268.111286896] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870269.161335160] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870270.211327256] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870271.211295635] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870272.261286487] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870273.261298306] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791870273.961314874] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791870273.961392672] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1791870273.980163693] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1791870273.980272871] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-7] [INFO] [1791870280.880463490] [behavior_server]: spin completed successfully
+[controller_server-4] [INFO] [1791870280.930113289] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791870281.980308666] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870283.030309019] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870284.030241595] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870285.080265849] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791870285.770861957] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791870285.809865908] [bt_navigator]: Goal succeeded

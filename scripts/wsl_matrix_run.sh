@@ -109,25 +109,21 @@ PYEOF
 
 run_one() {  # $1=cond $2=run_no
     local cond=$1 rno=$2 scen=""
-    # 已完整跑过的轮次跳过（console.log 有 EVAL_RUN_DONE 即算完整）
-    if [ -f "$EXP/$cond/run_$rno/console.log" ] && \
-       grep -q "EVAL_RUN_DONE" "$EXP/$cond/run_$rno/console.log" 2>/dev/null; then
-        echo "[$(date +%H:%M:%S)] $cond run_$rno 已有完整数据，跳过"
+    local suffix=""; [ "${PATCHER:-0}" = "1" ] && suffix="_on"
+    local out=$EXP/${cond}${suffix}/run_$rno
+    # 守卫查带后缀目录，否则补丁组被对照组数据误跳（2026-10-13 两次翻车）
+    if [ -f "$out/console.log" ] &&        grep -q "EVAL_RUN_DONE" "$out/console.log" 2>/dev/null; then
+        echo "[$(date +%H:%M:%S)] ${cond}${suffix} run_$rno 已有完整数据，跳过"
         return
     fi
     [ "$cond" != "baseline" ] && scen="$D/ranger_mini_v3_navigation/scenarios/$cond.yaml"
-    local out=$EXP/$cond/run_$rno
     mkdir -p "$out"
-    echo "[$(date +%H:%M:%S)] ===== $cond run_$rno 开始 ====="
-    start_stack || { echo "[$(date +%H:%M:%S)] $cond run_$rno SKIP（栈未就绪）"; return; }
-    # rosbag：每轮都是配对数据集的采集机会（评审 P1-2，2026-10-10 补上）
-    setsid ros2 bag record -o "$out/bag" \
-        /scan /odom /ground_truth/odom /amcl_pose /cmd_vel \
-        /navigation/change_event /clock /tf \
-        > "$out/bag_recorder.log" 2>&1 &
+    echo "[$(date +%H:%M:%S)] ===== ${cond}${suffix} run_$rno 开始 ====="
+    start_stack || { echo "[$(date +%H:%M:%S)] ${cond}${suffix} run_$rno SKIP（栈未就绪）"; return; }
+    setsid ros2 bag record -o "$out/bag"         /scan /odom /ground_truth/odom /amcl_pose /cmd_vel         /navigation/change_event /clock /tf         > "$out/bag_recorder.log" 2>&1 &
     local BAG_PID=$!
-    # 评测（墙钟看门狗 25 分钟：RTF 异常低时防挂死，被杀则本轮数据残缺但流程继续）
-    timeout 1500 bash $D/scripts/wsl_eval_run.sh "$TASK" "$out" "$scen"
+    local PATCHER_ARG=""; [ "${PATCHER:-0}" = "1" ] && PATCHER_ARG="patcher"
+    timeout 1500 bash $D/scripts/wsl_eval_run.sh "$TASK" "$out" "$scen" "$PATCHER_ARG"
     local rc=$?
     kill -INT $BAG_PID 2>/dev/null; sleep 3
     kill -9 $BAG_PID 2>/dev/null
@@ -135,12 +131,9 @@ run_one() {  # $1=cond $2=run_no
     cp /tmp/eval_run.log "$out/console.log" 2>/dev/null
     cp /tmp/nav.log "$out/nav.log" 2>/dev/null
     cp /tmp/sim.log "$out/sim.log" 2>/dev/null
-    # 参数溯源：本轮实际生效的导航参数快照（地图路径 + AMCL/控制器全配置）
-    cp ~/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/config/nav2_params.yaml \
-       "$out/nav2_params.snapshot.yaml" 2>/dev/null
-    cp ~/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.yaml \
-       "$out/map.snapshot.yaml" 2>/dev/null
-    echo "[$(date +%H:%M:%S)] ===== $cond run_$rno 完成 (rc=$rc) ====="
+    cp ~/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/config/nav2_params.yaml        "$out/nav2_params.snapshot.yaml" 2>/dev/null
+    cp ~/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.yaml        "$out/map.snapshot.yaml" 2>/dev/null
+    echo "[$(date +%H:%M:%S)] ===== ${cond}${suffix} run_$rno 完成 (rc=$rc) ====="
 }
 
 # 条件由参数给定；缺省跑全套（含 2026-10-10 新增的非挡路对照 pile_offpath）
