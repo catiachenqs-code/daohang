@@ -1,0 +1,69 @@
+# slam_toolbox lifelong 续建配置（W2 中档，2026-10-13 开工）。
+# 用途：实验中持续更新底图——料堆出现/消失后底图自动刷新，
+# 解决"轻变化下补丁与激光观测冲突"（light 条件 -0.08 的根因）。
+#
+# 与 mapping 模式的区别：
+#   mapping = 从零建图，一次性的
+#   lifelong = 在已有地图上续建，持续吸收新观测、遗忘过时结构
+#
+# 关键参数（lifelong 专属）：
+#   lifelong_min_trans_thresh / lifelong_min_rot_thresh
+#     → 机器人移动多少才触发一次地图更新（太小=频繁更新吃算力，太大=变化响应慢）
+#   lifelong_ignore_islands
+#     → 是否忽略孤立小岛（料堆消失后留下的残影）
+#   serialized_map_path
+#     → 从这里加载已有地图继续建（vs 从零开始）
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: true
+
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_use_nonmonotonic_steps: false
+
+    base_frame: base_link
+    odom_frame: odom
+    map_frame: map
+    scan_topic: /scan
+
+    # ★ lifelong 模式（W2 中档核心）★
+    mode: lifelong
+
+    # lifelong 专属：变化触发阈值
+    # 机器人移动 0.3m 或转 0.3rad 后触发一次地图更新
+    # （料堆出现/消失后，机器人巡逻路过时自动吸收进底图）
+    lifelong_min_trans_thresh: 0.3
+    lifelong_min_rot_thresh: 0.3
+    # 忽略孤立小岛（料堆消失后的残影不留在图上）
+    lifelong_ignore_islands: true
+
+    # 分辨率/距离与 mapping 模式一致
+    resolution: 0.05
+    max_laser_range: 18.0
+    minimum_time_interval: 0.5
+    throttle_scans: 1
+
+    # 更新阈值：lifelong 下可以更敏感（变化响应快）
+    linear_update: 0.15
+    angular_update: 0.20
+    map_update_interval: 2.0   # 比 mapping 的 3.0 更频繁
+    transform_publish_period: 0.05
+
+    # 闭环检测（lifelong 需要更强的闭环来维持全局一致性）
+    loop_search_space_resolution: 0.05
+    loop_search_space_smoothing_distance: 0.05
+    loop_search_maximum_distance: 4.0
+    loop_match_minimum_chain_size: 8
+    loop_match_maximum_variance_coarse: 3.0
+    loop_match_minimum_response_coarse: 0.35
+    loop_match_maximum_variance_fine: 0.05
+    loop_match_minimum_response_fine: 0.4
+
+    # 序列化：lifelong 需要保存/加载地图状态
+    # （重启后续建，而不是从零开始）
+    map_file_name: /home/<user>/lab_lifelong
+    map_start_pose: [0.0, 0.0, 0.0]
+    map_start_at_dock: false
