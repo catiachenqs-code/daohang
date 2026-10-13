@@ -89,9 +89,21 @@ else
     sleep 8    # AMCL 收敛
 fi
 
+# W2 轻档补丁（第 4 参 = patcher 时启动；A/B 对照的关键开关）
+PATCHER_PID=""
+if [ "$4" = "patcher" ]; then
+    echo "[$(date +%H:%M:%S)] 2.5) 轻档补丁节点 ON（change_costmap_patcher）"
+    setsid ros2 run ranger_mini_v3_navigation change_costmap_patcher \
+        > /tmp/patcher.log 2>&1 &
+    PATCHER_PID=$!
+    sleep 2
+fi
+
 echo "[$(date +%H:%M:%S)] 3) eval_runner: $TASK -> $OUT"
 ros2 run ranger_mini_v3_navigation eval_runner --ros-args \
     -p task_file:="$TASK" -p output_dir:="$OUT"
 
 [ -n "$SCEN_PID" ] && kill "$SCEN_PID" 2>/dev/null
+[ -n "$PATCHER_PID" ] && kill "$PATCHER_PID" 2>/dev/null
+pkill -f "[c]hange_costmap_patcher" 2>/dev/null
 echo "EVAL_RUN_DONE"

@@ -50,9 +50,13 @@ class ChangeCostmapPatcher(Node):
         self.ring = int(self.get_parameter("ring_points").value)
         self.z = float(self.get_parameter("z_height").value)
 
+        # RELIABLE 发布：向下兼容 RELIABLE/BEST_EFFORT 两种订阅端——
+        # BEST_EFFORT 发布遇 RELIABLE 订阅（STVL 可能如此）= QoS 不匹配零投递
+        from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy
         self.pub = self.create_publisher(
             PointCloud2, self.get_parameter("patch_topic").value,
-            qos_profile_sensor_data)
+            QoSProfile(depth=5, reliability=QoSReliabilityPolicy.RELIABLE,
+                       history=QoSHistoryPolicy.KEEP_LAST))
         self.create_subscription(
             String, self.get_parameter("event_topic").value,
             self._on_event, 10)

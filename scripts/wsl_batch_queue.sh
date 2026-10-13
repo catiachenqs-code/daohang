@@ -21,7 +21,10 @@ while IFS= read -r line; do
     [ -z "$line" ] && continue
     i=$((i+1))
     grep -qx "done:$i" "$STATE" && continue
-    n=""
+    n=""; export PATCHER=0
+    case "$line" in
+        PATCHER=1*) export PATCHER=1; line="${line#PATCHER=1 }";;
+    esac
     case "$line" in
         N=*) n="${line%% *}"; line="${line#* }";;
     esac

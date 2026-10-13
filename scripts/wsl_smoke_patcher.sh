@@ -15,33 +15,25 @@ pkill -f "[i]gn gazebo"; pkill -f rviz2; pkill -f cmd_vel_to_joints
 sleep 3
 
 echo "=== 1) 起仿真 ==="
+# 2026-10-13 修正：此前"无头空转"实为探针语法误报（ign topic -e 少 -t），仿真一直健康。
+# 且注意：行内注释会吞掉同行后续参数——上次的教训，注释必须独占一行。
 setsid ros2 launch ranger_mini_v3_gazebo laboratory_sim.launch.py \
-    start_gazebo_gui:=true   # 无头渲染坏（2026-10-12 定位），GUI 模式健康 start_sensor_rviz:=false enable_cameras:=false \
+    start_gazebo_gui:=false start_sensor_rviz:=false enable_cameras:=false \
     > /tmp/sim.log 2>&1 &
 for i in $(seq 1 30); do
     sleep 5
     timeout -k 2 8 ros2 topic echo /scan_raw --once >/dev/null 2>&1 && break
 done
 
-echo "=== 2) 起导航（AMCL 一激活就发出生点初值解锁 map->odom，再等 bt_navigator） ==="
-sent_init=""
-for try in 1 2 3; do
-    setsid ros2 launch ranger_mini_v3_nav2 navigation.launch.py rviz:=false \
-        > /tmp/nav.log 2>&1 &
-    for i in $(seq 1 60); do
-        sleep 2
-        st=$(timeout -k 2 5 ros2 lifecycle get /amcl 2>/dev/null | head -1)
-        bt=$(timeout -k 2 5 ros2 lifecycle get /bt_navigator 2>/dev/null | head -1)
-        if [ -z "$sent_init" ]; then
-            case "$st" in active*)
-                python3 /mnt/d/导航/scripts/early_initpose.py >/dev/null 2>&1 && sent_init=1 && echo "初值已发";;
-            esac
-        fi
-        case "$st:$bt" in active*:active*) break 2;; esac
-    done
-    pkill -f "navigation.launch"; pkill -f cmd_vel_to_joints; sleep 5
-done
-case "$st:$bt" in active*:active*) echo "栈就绪";; *) echo "栈未就绪: $st / $bt"; exit 1;; esac
+echo "=== 2) 起导航（常驻探针：等AMCL→发初值→等bt_navigator，240s 超时） ==="
+setsid ros2 launch ranger_mini_v3_nav2 navigation.launch.py rviz:=false     > /tmp/nav.log 2>&1 &
+if timeout -k 5 260 python3 /mnt/d/导航/scripts/gate_probe.py 240; then
+    echo "栈就绪"
+else
+    echo "栈未就绪（探针超时）"
+    tail -5 /tmp/nav.log
+    exit 1
+fi
 
 echo "=== 3) 起补丁节点 ==="
 setsid ros2 run ranger_mini_v3_navigation change_costmap_patcher \
@@ -71,26 +63,26 @@ sleep 6   # 2Hz 发布 × 数帧 + costmap 更新
 echo "=== 5) 断言：全局 costmap 在 (5.5,3.0) 被标记 ==="
 python3 - <<'PYEOF'
 import math, time, rclpy
-from nav2_msgs.msg import Costmap
+from nav_msgs.msg import OccupancyGrid
 rclpy.init()
 n = rclpy.create_node('cm_probe')
 n.set_parameters([rclpy.parameter.Parameter('use_sim_time', rclpy.Parameter.Type.BOOL, True)])
 got = {}
 def on_cm(msg):
     got['msg'] = msg
-n.create_subscription(Costmap, '/global_costmap/costmap', on_cm, 1)
+n.create_subscription(OccupancyGrid, '/global_costmap/costmap', on_cm, 5)
 end = time.time() + 12
 while time.time() < end and 'msg' not in got:
     rclpy.spin_once(n, timeout_sec=0.2)
 if 'msg' not in got:
     print('NO_COSTMAP'); raise SystemExit(1)
 m = got['msg']
-res = m.metadata.resolution
-ox, oy = m.metadata.origin.position.x, m.metadata.origin.position.y
+res = m.info.resolution
+ox, oy = m.info.origin.position.x, m.info.origin.position.y
 def cell_cost(x, y):
     cx = int((x - ox) / res); cy = int((y - oy) / res)
-    if 0 <= cx < m.metadata.size_x and 0 <= cy < m.metadata.size_y:
-        return m.data[cy * m.metadata.size_x + cx]
+    if 0 <= cx < m.info.width and 0 <= cy < m.info.height:
+        return m.data[cy * m.info.width + cx]
     return None
 c_center = cell_cost(5.5, 3.0)
 c_near = cell_cost(5.5 + 0.25, 3.0)
@@ -123,7 +115,7 @@ PYEOF
 sleep 15   # voxel_decay 5s + 更新周期
 python3 - <<'PYEOF'
 import time, rclpy
-from nav2_msgs.msg import Costmap
+from nav_msgs.msg import OccupancyGrid
 rclpy.init()
 n = rclpy.create_node('cm_probe2')
 n.set_parameters([rclpy.parameter.Parameter('use_sim_time', rclpy.Parameter.Type.BOOL, True)])
@@ -133,10 +125,10 @@ end = time.time() + 12
 while time.time() < end and 'msg' not in got:
     rclpy.spin_once(n, timeout_sec=0.2)
 m = got['msg']
-res = m.metadata.resolution
-ox, oy = m.metadata.origin.position.x, m.metadata.origin.position.y
+res = m.info.resolution
+ox, oy = m.info.origin.position.x, m.info.origin.position.y
 cx = int((5.5 - ox) / res); cy = int((3.0 - oy) / res)
-c = m.data[cy * m.metadata.size_x + cx]
+c = m.data[cy * m.info.width + cx]
 print(f'删除后 cost@pile={c}')
 assert c == 0, '删除后未衰减！'
 print('SMOKE_DECAY_OK')
