@@ -86,6 +86,15 @@ class ChangeCostmapPatcher(Node):
             self.get_logger().info(
                 f"跳过 {name}: off_path（不影响任务路径，策略={strat}）")
             return
+        if cat == "block_corridor":
+            # patch_slow：门洞被封时**不在全局图上标记致命障碍**——
+            # 那会封死唯一通路（2026-10-13 闭环实验证实：盲补 doorblock -0.30）。
+            # 改为不标记，让激光 obstacle_layer 的局部避障处理（机器人减速挤过）。
+            self.get_logger().info(
+                f"patch_slow {name}: block_corridor（门洞事件，"
+                f"不标全局图，靠激光局部避障+减速挤过）")
+            return
+        # block_path：正常补标记（规划器提前绕行）
         self.get_logger().info(
             f"分类 {name}: {cat} (conf={conf:.2f}, 段={segs}, 策略={strat})")
         name, action = self.tracker.apply(ev)
