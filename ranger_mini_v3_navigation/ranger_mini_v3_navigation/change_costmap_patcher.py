@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""轻档变化更新节点（W2）：消费变化事件 → 在线补丁 costmap（STVL 层）。
+"""轻档变化更新节点（W2）：消费变化事件 → 语义分档 → 在线补丁 costmap。
 
-设计契约（与 NavPatch 划界一致，2026-10-11 开工）：
-  - 只动在线障碍层（STVL 增量层），**永不碰静态地图**——静态图的过时留给中/重档；
-  - 只吃 tag 白名单（material_pile）——"料堆 vs 结构"的语义分档从这里开始；
-  - 增量：spawn/move → 在新位姿持续发布标记点云；delete → 停发（STVL 体素
-    按 voxel_decay 衰减消失）——删除免费获得撤销语义。
+设计契约（与 NavPatch 划界一致，2026-10-11 开工；2026-10-13 加语义分档）：
+  - 只动在线障碍层（ObstacleLayer 增量层），**永不碰静态地图**；
+  - **语义分档**（2026-10-13 A/B 实验驱动）：不是所有变化都该补标记——
+    block_path → 补标记（规划器绕行）
+    block_corridor → 补标记 + 收窄膨胀（给挤过机会，不封死）
+    off_path → 忽略（省算力，避免 light 条件的反伤）
+  - delete → 停发标记（ObstacleLayer 下一帧重算时自然清除）。
 
 数据流：
-  /navigation/change_event (String JSON, scenario_runner 产)
+  /navigation/change_event (String JSON)
+    → ChangeClassifier 语义分档（纯逻辑在 change_classifier，可测）
     → PileTracker 状态机（纯逻辑在 change_patch_logic，可测）
     → 2Hz 汇总发布 /change_patches (PointCloud2, map 系)
-    → nav2 两张 costmap 里的 stvl_change_layer 消费
+    → nav2 两张 costmap 里的 obstacle_layer_patch 消费
 
 A/B 开关：本节点不启动 = 增量层无源 = costmap 与 baseline 完全一致。
 """
@@ -19,12 +22,18 @@ import json
 
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import QoSProfile, QoSHistoryPolicy, QoSReliabilityPolicy
 from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py import point_cloud2
 from std_msgs.msg import Header, String
 
+from .change_classifier import make_classifier
 from .change_patch_logic import PileTracker, pile_cloud_points
+
+# patrol_a 的 4 个目标（与 tasks/patrol_a.yaml 同步）
+_TASK_GOALS = [(3.5, 3.2), (8.0, 4.4), (9.8, 1.3), (2.6, 2.2)]
+# 门洞（唯一东西通路）
+_DOOR_GAPS = [(5.7, 3.4, 1.0)]
 
 
 class ChangeCostmapPatcher(Node):
@@ -46,6 +55,7 @@ class ChangeCostmapPatcher(Node):
 
         self.tracker = PileTracker(
             tuple(self.get_parameter("enabled_tags").value))
+        self.classifier = make_classifier(_TASK_GOALS, door_gaps=_DOOR_GAPS)
         self.radius = float(self.get_parameter("pile_radius").value)
         self.ring = int(self.get_parameter("ring_points").value)
         self.z = float(self.get_parameter("z_height").value)
@@ -69,6 +79,15 @@ class ChangeCostmapPatcher(Node):
         except ValueError:
             self.get_logger().warning(f"事件 JSON 非法: {msg.data[:80]}")
             return
+        # 语义分档：先判断该不该补标记（2026-10-13 A/B 实验的核心教训）
+        cat, conf, segs, strat = self.classifier.classify(ev)
+        name = ev.get("name", "?")
+        if cat == "off_path":
+            self.get_logger().info(
+                f"跳过 {name}: off_path（不影响任务路径，策略={strat}）")
+            return
+        self.get_logger().info(
+            f"分类 {name}: {cat} (conf={conf:.2f}, 段={segs}, 策略={strat})")
         name, action = self.tracker.apply(ev)
         if name is not None:
             cur = self.tracker.piles.get(name, {})
