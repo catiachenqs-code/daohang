@@ -5,7 +5,7 @@ exec > /tmp/lifelong_queue.log 2>&1
 echo "[$(date +%H:%M:%S)] 等 n=8 批次跑完..."
 
 # 最多等 3 小时（每 60 秒查一次）
-for i in $(seq 1 180); do
+for i in $(seq 1 300); do
     if grep -q "QUEUE_ALL_DONE" /mnt/d/导航/experiments/queue_state.txt 2>/dev/null; then
         echo "[$(date +%H:%M:%S)] n=8 批次完成，启动 lifelong 冒烟"
         bash /mnt/d/导航/scripts/wsl_lifelong_smoke.sh

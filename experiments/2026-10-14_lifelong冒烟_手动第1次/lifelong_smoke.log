@@ -1,0 +1,20 @@
+=== 1) 清场 ===
+=== 2) 起仿真（无头） ===
+仿真就绪
+=== 3) 起 lifelong 建图 ===
+LIFELONG_UP
+=== 4) 巡逻一圈（吸收观测进底图） ===
+巡逻完成
+=== 5) 注入料堆事件（模拟环境变化） ===
+料堆事件已注入
+/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 63:  9067 Killed                  setsid python3 -u ~/patrol.py > /tmp/patrol.log 2>&1
+=== 6) 再巡逻一圈（让 lifelong 吸收变化） ===
+第二圈巡逻完成
+=== 7) 验证底图更新（门洞处应有新障碍） ===
+[ros2run]: Process exited with failure 1
+/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 77:  9485 Killed                  setsid python3 -u ~/patrol.py > /tmp/patrol2.log 2>&1
+门洞(5.7,3.35)=205  隔断墙(5.7,1.8)=205  空地(4.0,3.0)=254
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+AssertionError: 门洞未更新！door=205
+LIFELONG_SMOKE_DONE

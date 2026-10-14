@@ -64,6 +64,8 @@ slam_toolbox:
 
     # 序列化：lifelong 需要保存/加载地图状态
     # （重启后续建，而不是从零开始）
-    map_file_name: /home/<user>/lab_lifelong
-    map_start_pose: [0.0, 0.0, 0.0]
-    map_start_at_dock: false
+    # 首次运行不加载序列化地图（从零建图）
+    # 后续运行可取消注释加载已有地图继续建
+    # map_file_name: /home/<user>/lab_lifelong
+    # map_start_pose: [0.0, 0.0, 0.0]
+    # map_start_at_dock: false
