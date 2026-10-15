@@ -5,7 +5,7 @@ exec > /tmp/lifelong_minimal.log 2>&1
 source /opt/ros/humble/setup.bash
 source ~/ranger_ws/install/setup.bash
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
-export FASTDDS_BUILTIN_TRANSPORTS=UDPv4 ROS_LOCALHOST_ONLY=1
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/opt/ros/humble/lib:${IGN_GAZEBO_SYSTEM_PLUGIN_PATH:-}
 
 echo "[$(date +%H:%M:%S)] 清场"

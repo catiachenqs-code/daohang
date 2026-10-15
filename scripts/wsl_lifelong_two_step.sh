@@ -21,6 +21,7 @@ for i in $(seq 1 30); do
 done
 echo "仿真就绪"
 
+ros2 run ranger_mini_v3_gazebo cmd_vel_to_joints.py > /tmp/cmdvel.log 2>&1 &
 echo "=== 第 3 步：mapping 模式建底图 ==="
 setsid ros2 launch ranger_mini_v3_nav2 slam.launch.py rviz:=false \
     > /tmp/slam_mapping.log 2>&1 &

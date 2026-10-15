@@ -21,6 +21,7 @@ for i in $(seq 1 30); do
 done
 echo "仿真就绪"
 
+ros2 run ranger_mini_v3_gazebo cmd_vel_to_joints.py > /tmp/cmdvel.log 2>&1 &
 echo "=== 起 lifelong（加载底图） ==="
 # 确保配置指向序列化文件
 sed -i 's|# map_file_name|map_file_name|; s|# map_start_pose|map_start_pose|; s|# map_start_at_dock|map_start_at_dock|' \

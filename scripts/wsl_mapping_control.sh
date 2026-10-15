@@ -5,7 +5,7 @@ exec > /tmp/mapping_control.log 2>&1
 source /opt/ros/humble/setup.bash
 source ~/ranger_ws/install/setup.bash
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
-export FASTDDS_BUILTIN_TRANSPORTS=UDPv4 ROS_LOCALHOST_ONLY=1
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/opt/ros/humble/lib:${IGN_GAZEBO_SYSTEM_PLUGIN_PATH:-}
 
 echo "=== 清场 ==="
@@ -22,6 +22,7 @@ for i in $(seq 1 30); do
 done
 echo "仿真就绪"
 
+ros2 run ranger_mini_v3_gazebo cmd_vel_to_joints.py > /tmp/cmdvel.log 2>&1 &
 echo "=== 起 mapping 建图 ==="
 setsid ros2 launch ranger_mini_v3_nav2 slam.launch.py rviz:=false \
     > /tmp/slam_mapping.log 2>&1 &
