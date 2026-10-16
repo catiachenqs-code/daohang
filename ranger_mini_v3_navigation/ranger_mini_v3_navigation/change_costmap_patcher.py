@@ -94,6 +94,13 @@ class ChangeCostmapPatcher(Node):
                 f"({reason}, conf={conf:.2f})")
             self.current_tier = tier
             if tier == "heavy" and region:
+                # 重档时清空已有补丁标记——前几个事件在轻档时被标记了，
+                # 但极端场景下任何标记都可能堵路（2026-10-16 三轮实验数据驱动）
+                n_cleared = len(self.tracker.piles)
+                if n_cleared > 0:
+                    self.tracker.piles.clear()
+                    self.get_logger().info(
+                        f"重档清空 {n_cleared} 个已有补丁标记（纯激光避障模式）")
                 self.rebuild_waypoints = self.assessor.region_waypoints()
                 self.get_logger().info(
                     f"重档触发：重建区域 {region}，"
