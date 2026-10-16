@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ranger_mini_v3_navigation</name>
+  <version>0.1.0</version>
+  <description>
+    Change-injection experiment infrastructure for the Ranger Mini V3
+    laboratory world: scenario runner (programmatic spawn/delete of rebar
+    piles), change event logger, and evaluation scenarios. Sits on top of
+    ranger_mini_v3_gazebo without modifying it.
+  </description>
+  <maintainer email="nav@todo.todo">navigation team</maintainer>
+  <license>BSD</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <!-- CLI tools used at runtime (not libraries): ros_gz_sim create, ign/gz service -->
+  <exec_depend>ros_gz_sim</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

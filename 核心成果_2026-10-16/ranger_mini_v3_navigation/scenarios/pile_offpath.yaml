@@ -1,0 +1,24 @@
+# 非挡路对照组（2026-10-10 评审建议新增）：
+# 料堆堆在远离所有巡逻路径的角落——静态规划器本来就不会规划经过那里。
+# 设计意图：若这组 SR/SPL 不掉，则证明"变化必须带相关性判断"——
+# 不是所有环境变化都值得更新地图/重规划，语义层因此有存在必要。
+# 角落选址依据：patrol_a 四目标的规划走廊在房间中部+门洞(5.7,3.4)，
+# NW 角 (2.0,5.0) 与 NE 角 (10.9,5.0) 距最近目标/路径 >1.3m（含膨胀半径余量）。
+scenario:
+  id: pile_offpath_001
+  description: "非挡路对照：+2 料堆堆在巡逻路径之外的远角"
+  world: laboratory
+  hold_after_last: 60.0
+events:
+  - t: 20.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_offpath_nw
+    pose: [2.0, 5.0, 0.0, 0.0, 0.0, 0.7853982]
+    tag: material_pile
+  - t: 20.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_offpath_ne
+    pose: [10.9, 5.0, 0.0, 0.0, 0.0, 0.7853982]
+    tag: material_pile

@@ -1,0 +1,23 @@
+# 轻度变化：运行中新增 1 处料堆、挪走 1 处
+# 位置为按 laboratory.sdf 墙体/已有料堆挑的空位估值——首次运行请目检
+# （z 参考值按 mesh 包围盒实测：平放 z=0.0（网格底面即在 z≈0），
+#   竖放 roll=π/2 时 z=0.288（y 半宽）；旧值 0.27/0.316 会悬空，已废弃）
+scenario:
+  id: pile_light_001
+  description: "轻度变化：+1 处料堆，1 处挪位"
+  world: laboratory
+  hold_after_last: 60.0
+events:
+  - t: 20.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_extra_1
+    pose: [8.0, 2.6, 0.0, 0.0, 0.0, 0.0]
+    tag: material_pile
+
+  - t: 60.0
+    action: move            # 内部实现为 delete + spawn，不依赖 set_pose 服务
+    name: pile_extra_1
+    model: rebar_mesh_5x5
+    pose: [9.6, 4.3, 0.0, 0.0, 0.0, 0.785398]
+    tag: material_pile

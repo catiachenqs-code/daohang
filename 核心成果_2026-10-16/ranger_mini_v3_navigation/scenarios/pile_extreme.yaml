@@ -1,0 +1,66 @@
+# 极端变化：10 个事件，触发重档（ChangeAssessor heavy_event_threshold=8）
+# 设计意图：验证三档联动架构在大量变化下的表现——assessor 应判定为重档
+scenario:
+  id: pile_extreme_001
+  description: "极端变化：+8 spawn + 1 delete + 1 move，触发三档联动重档"
+  world: laboratory
+  hold_after_last: 90.0
+events:
+  - t: 15.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_e1
+    pose: [8.2, 1.4, 0.0, 0.0, 0.0, 0.0]
+    tag: material_pile
+  - t: 20.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_e2
+    pose: [9.8, 4.5, 0.288, 1.5707963, 0.0, 0.0]
+    tag: material_pile
+  - t: 25.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_e3
+    pose: [6.6, 4.0, 0.0, 0.0, 0.0, 0.523599]
+    tag: material_pile
+  - t: 30.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_e4
+    pose: [3.0, 4.5, 0.0, 0.0, 0.0, 0.0]
+    tag: material_pile
+  - t: 35.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_e5
+    pose: [7.5, 2.5, 0.0, 0.0, 0.0, 0.7853982]
+    tag: material_pile
+  - t: 40.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_e6
+    pose: [4.5, 2.0, 0.0, 0.0, 0.0, 0.0]
+    tag: material_pile
+  - t: 45.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_e7
+    pose: [10.2, 2.8, 0.0, 0.0, 0.0, 0.0]
+    tag: material_pile
+  - t: 50.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_e8
+    pose: [3.5, 3.0, 0.288, 1.5707963, 0.0, 0.0]
+    tag: material_pile
+  - t: 60.0
+    action: delete
+    name: rebar_flat
+    tag: material_pile
+  - t: 70.0
+    action: move
+    name: pile_e1
+    model: rebar_mesh_5x5
+    pose: [6.5, 3.5, 0.0, 0.0, 0.0, 0.0]
+    tag: material_pile

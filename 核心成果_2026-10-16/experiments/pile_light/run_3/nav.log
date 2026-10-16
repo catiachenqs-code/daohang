@@ -1,0 +1,1323 @@
+[INFO] [launch]: All log files can be found below /home/<user>/.ros/log/2026-10-10-16-56-02-780929-<host>-45787
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [45790]
+[INFO] [amcl-2]: process started with pid [45792]
+[INFO] [lifecycle_manager-3]: process started with pid [45794]
+[INFO] [controller_server-4]: process started with pid [45796]
+[INFO] [smoother_server-5]: process started with pid [45798]
+[INFO] [planner_server-6]: process started with pid [45800]
+[INFO] [behavior_server-7]: process started with pid [45802]
+[INFO] [bt_navigator-8]: process started with pid [45804]
+[INFO] [waypoint_follower-9]: process started with pid [45806]
+[INFO] [velocity_smoother-10]: process started with pid [45808]
+[INFO] [lifecycle_manager-11]: process started with pid [45810]
+[INFO] [cmd_vel_to_joints.py-12]: process started with pid [45812]
+[waypoint_follower-9] [INFO] [1791622562.946225029] [waypoint_follower]: 
+[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-9] [INFO] [1791622562.947197379] [waypoint_follower]: Creating
+[lifecycle_manager-3] [INFO] [1791622562.963249582] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-3] [INFO] [1791622562.966237024] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[velocity_smoother-10] [INFO] [1791622562.979283031] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1791622562.997404063] [controller_server]: 
+[controller_server-4] 	controller_server lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-7] [INFO] [1791622563.007736872] [behavior_server]: 
+[behavior_server-7] 	behavior_server lifecycle node launched. 
+[behavior_server-7] 	Waiting on external lifecycle transitions to activate
+[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1791622563.012795732] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1791622563.013212096] [amcl]: Creating
+[planner_server-6] [INFO] [1791622563.026488825] [planner_server]: 
+[planner_server-6] 	planner_server lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1791622563.028219872] [planner_server]: Creating
+[lifecycle_manager-11] [INFO] [1791622563.030875651] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-11] [INFO] [1791622563.032906466] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-4] [INFO] [1791622563.031158250] [controller_server]: Creating controller server
+[bt_navigator-8] [INFO] [1791622563.034281255] [bt_navigator]: 
+[bt_navigator-8] 	bt_navigator lifecycle node launched. 
+[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1791622563.034482456] [bt_navigator]: Creating
+[smoother_server-5] [INFO] [1791622563.035724541] [smoother_server]: 
+[smoother_server-5] 	smoother_server lifecycle node launched. 
+[smoother_server-5] 	Waiting on external lifecycle transitions to activate
+[smoother_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-5] [INFO] [1791622563.038982970] [smoother_server]: Creating smoother server
+[map_server-1] [INFO] [1791622563.145971368] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1791622563.155286381] [map_server]: Creating
+[planner_server-6] [INFO] [1791622563.231488091] [global_costmap.global_costmap]: 
+[planner_server-6] 	global_costmap lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1791622563.231934565] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-4] [INFO] [1791622563.301463327] [local_costmap.local_costmap]: 
+[controller_server-4] 	local_costmap lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1791622563.307037057] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-3] [INFO] [1791622563.515130303] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1791622563.515224306] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1791622563.516444800] [map_server]: Configuring
+[map_server-1] [INFO] [1791622563.516524450] [map_io]: Loading yaml file: /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.yaml
+[map_server-1] [INFO] [1791622563.516741795] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1791622563.516745408] [map_io]: origin[0]: 1.13
+[map_server-1] [INFO] [1791622563.516747477] [map_io]: origin[1]: 0.917
+[map_server-1] [INFO] [1791622563.516749233] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1791622563.516751016] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1791622563.516752751] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1791622563.516754871] [map_io]: mode: trinary
+[map_server-1] [INFO] [1791622563.516757442] [map_io]: negate: 0
+[map_server-1] [INFO] [1791622563.516958567] [map_io]: Loading image_file: /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.pgm
+[map_server-1] [INFO] [1791622563.517957363] [map_io]: Read map /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.pgm: 202 X 93 map @ 0.05 m/cell
+[lifecycle_manager-3] [INFO] [1791622563.530797480] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1791622563.532390582] [amcl]: Configuring
+[amcl-2] [INFO] [1791622563.532485419] [amcl]: initTransforms
+[amcl-2] [INFO] [1791622563.563336392] [amcl]: initPubSub
+[amcl-2] [INFO] [1791622563.568117311] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1791622563.583075169] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1791622563.588220613] [map_server]: Activating
+[map_server-1] [INFO] [1791622563.588457427] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1791622563.588756898] [amcl]: Received a 202 X 93 map @ 0.050 m/pix
+[lifecycle_manager-3] [INFO] [1791622563.647192268] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1791622563.647255793] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1791622563.648824464] [amcl]: Activating
+[amcl-2] [INFO] [1791622563.648869681] [amcl]: Creating bond (amcl) to lifecycle manager.
+[lifecycle_manager-3] [INFO] [1791622563.691998745] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1791622563.692826515] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1791622563.692839476] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[amcl-2] [INFO] [1791622563.762165377] [amcl]: createLaserObject
+[cmd_vel_to_joints.py-12] [INFO] [1791622563.777952606] [cmd_vel_to_joints]: cmd_vel_to_joints ready (→ steering_position_controller + GZ 轮子 cmd_vel)
+[lifecycle_manager-11] [INFO] [1791622563.878881529] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1791622563.878934846] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-4] [INFO] [1791622563.879316109] [controller_server]: Configuring controller interface
+[controller_server-4] [INFO] [1791622563.880541788] [controller_server]: getting goal checker plugins..
+[controller_server-4] [INFO] [1791622563.885413101] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-4] [INFO] [1791622563.885579750] [local_costmap.local_costmap]: Configuring
+[controller_server-4] [INFO] [1791622563.906066101] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-4] [INFO] [1791622563.910765410] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-4] [INFO] [1791622563.921751920] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-4] [INFO] [1791622563.921845542] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-4] [INFO] [1791622563.924511271] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-4] [INFO] [1791622563.956999661] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-4] [INFO] [1791622563.958255769] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-4] [INFO] [1791622563.963643677] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-4] [INFO] [1791622563.964217177] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1791622563.980771607] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-11] [INFO] [1791622564.008363273] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-5] [INFO] [1791622564.008842106] [smoother_server]: Configuring smoother server
+[smoother_server-5] [INFO] [1791622564.033700514] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-5] [INFO] [1791622564.038421459] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-11] [INFO] [1791622564.053298838] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-6] [INFO] [1791622564.053664058] [planner_server]: Configuring
+[planner_server-6] [INFO] [1791622564.053735856] [global_costmap.global_costmap]: Configuring
+[planner_server-6] [INFO] [1791622564.074075733] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-6] [INFO] [1791622564.080618008] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-6] [INFO] [1791622564.085688998] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-6] [INFO] [1791622564.085750304] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-6] [INFO] [1791622564.088515536] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-6] [INFO] [1791622564.105482277] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-6] [INFO] [1791622564.105561212] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-6] [INFO] [1791622564.109737596] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-6] [INFO] [1791622564.139713197] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 202 X 93 at 0.050000 m/pix
+[planner_server-6] [INFO] [1791622564.139844771] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-6] [INFO] [1791622564.139868105] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1791622564.141992797] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-11] [INFO] [1791622564.170815150] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-7] [INFO] [1791622564.171454368] [behavior_server]: Configuring
+[behavior_server-7] [INFO] [1791622564.194062454] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-7] [INFO] [1791622564.194707121] [behavior_server]: Configuring spin
+[behavior_server-7] [INFO] [1791622564.218214931] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-7] [INFO] [1791622564.219032521] [behavior_server]: Configuring backup
+[behavior_server-7] [INFO] [1791622564.234723376] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-7] [INFO] [1791622564.235422412] [behavior_server]: Configuring drive_on_heading
+[behavior_server-7] [INFO] [1791622564.248392146] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-7] [INFO] [1791622564.248924199] [behavior_server]: Configuring wait
+[lifecycle_manager-11] [INFO] [1791622564.260577711] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1791622564.260883439] [bt_navigator]: Configuring
+[lifecycle_manager-11] [INFO] [1791622564.430567113] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1791622564.431161806] [waypoint_follower]: Configuring
+[waypoint_follower-9] [INFO] [1791622564.458806056] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-9] [INFO] [1791622564.460518993] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-11] [INFO] [1791622564.462185350] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1791622564.462613453] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1791622564.473379554] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-4] [INFO] [1791622564.473813719] [controller_server]: Activating
+[controller_server-4] [INFO] [1791622564.473855882] [local_costmap.local_costmap]: Activating
+[controller_server-4] [INFO] [1791622564.473866800] [local_costmap.local_costmap]: Checking transform
+[controller_server-4] [INFO] [1791622564.473976193] [local_costmap.local_costmap]: start
+[controller_server-4] [INFO] [1791622564.676451960] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1791622564.676560221] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791622564.702465986] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791622564.702563733] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-5] [INFO] [1791622564.703283235] [smoother_server]: Activating
+[smoother_server-5] [INFO] [1791622564.703391794] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791622564.725918120] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791622564.725969728] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-6] [INFO] [1791622564.726662085] [planner_server]: Activating
+[planner_server-6] [INFO] [1791622564.726705561] [global_costmap.global_costmap]: Activating
+[planner_server-6] [INFO] [1791622564.726714632] [global_costmap.global_costmap]: Checking transform
+[planner_server-6] [INFO] [1791622564.726737058] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791622565.226838480] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1791622565.619595839] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1791622565.726885688] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791622566.226838934] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791622566.726885320] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791622567.226847243] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1791622567.635806376] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1791622567.726831234] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791622568.226826036] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791622568.726843436] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791622569.226910351] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791622569.726872638] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1791622569.737226050] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[amcl-2] [INFO] [1791622570.155937925] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791622570.156138806] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 7.720000 but the latest data is at time 7.700000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791622570.156157142] [amcl]: Setting pose (7.720000): 2.300 2.400 1.571
+[planner_server-6] [INFO] [1791622570.226842923] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1791622570.727068388] [global_costmap.global_costmap]: start
+[planner_server-6] [INFO] [1791622570.929884146] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1791622570.931834004] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791622571.045203711] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791622571.045256267] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1791622571.045807887] [behavior_server]: Activating
+[behavior_server-7] [INFO] [1791622571.045839377] [behavior_server]: Activating spin
+[behavior_server-7] [INFO] [1791622571.045849795] [behavior_server]: Activating backup
+[behavior_server-7] [INFO] [1791622571.045855514] [behavior_server]: Activating drive_on_heading
+[behavior_server-7] [INFO] [1791622571.045861034] [behavior_server]: Activating wait
+[behavior_server-7] [INFO] [1791622571.045870956] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791622571.154567192] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-11] [INFO] [1791622571.154617062] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1791622571.155165399] [bt_navigator]: Activating
+[amcl-2] [INFO] [1791622571.157589855] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1791622571.157664126] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 8.725000 but the latest data is at time 8.720000, when looking up transform from frame [base_link] to frame [odom])
+[amcl-2] [INFO] [1791622571.157673255] [amcl]: Setting pose (8.725000): 2.300 2.400 1.571
+[bt_navigator-8] [INFO] [1791622571.357660443] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791622571.470122883] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-11] [INFO] [1791622571.470184660] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1791622571.470812026] [waypoint_follower]: Activating
+[waypoint_follower-9] [INFO] [1791622571.470853213] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791622571.582412637] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-11] [INFO] [1791622571.583534127] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1791622571.584918166] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1791622571.585003092] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1791622571.710227601] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-11] [INFO] [1791622571.710282875] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1791622571.710289591] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-8] [INFO] [1791622582.484506772] [bt_navigator]: Begin navigating from current location (2.31, 2.41) to (3.50, 3.20)
+[controller_server-4] [INFO] [1791622582.506029641] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622582.506135432] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+[controller_server-4] [INFO] [1791622583.549776184] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622584.021607030] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622584.114780345] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622584.200720099] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622584.301680445] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622584.600782129] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622584.600833482] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622585.599751288] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622586.418440899] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622586.533406986] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622586.634644772] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622586.634715733] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622586.721924255] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622586.821520211] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622586.901339955] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622587.201231212] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622587.301223174] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622587.401398446] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622587.500695674] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622587.649759763] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622588.000872074] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622588.111935800] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622588.201367522] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622588.300861623] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622588.401850401] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622588.511255363] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622588.611209837] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622588.713274671] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622588.713368289] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622588.812148551] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622588.901331956] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622589.000730069] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622589.100918450] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622589.211013146] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622589.301442588] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622589.411302531] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622589.500963666] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622589.601004239] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622589.701809170] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622589.749799841] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622589.801213924] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622589.900908355] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622590.001102202] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622590.111035380] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622590.201178175] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622590.301152826] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622590.401712641] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622590.700871068] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622590.749779185] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622590.801146123] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791622590.838282129] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1791622590.845247796] [bt_navigator]: Begin navigating from current location (3.30, 3.12) to (8.00, 4.40)
+[controller_server-4] [INFO] [1791622590.866378725] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622591.916611152] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622592.966634304] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622593.933659950] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622593.984440020] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622595.033780543] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622596.033788548] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622597.083767964] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622598.083802256] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622599.133795761] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622600.183802934] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622601.183805762] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622602.233775511] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622603.233790189] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622604.283820287] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622605.333776264] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622606.333778689] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622607.383753593] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622608.384022170] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622609.433764847] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622610.433756077] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622611.483797340] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622612.533770947] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622613.533762504] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622614.583781496] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622615.585799114] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622616.635802534] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622617.635835450] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622618.185904861] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622618.186018820] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622618.198018081] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622618.199361975] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622618.379773626] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622618.692184485] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622619.729893732] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622620.729953388] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622621.779878550] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622622.779904410] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622623.829913331] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622624.879970745] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622625.650563401] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791622625.687825678] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1791622625.695948943] [bt_navigator]: Begin navigating from current location (7.79, 4.33) to (9.80, 1.30)
+[controller_server-4] [INFO] [1791622625.716713170] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622626.766937450] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622627.568278104] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622627.816921655] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622628.568060974] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622628.667909022] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622628.768501135] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622628.816885531] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622629.866937056] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622630.866927980] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622631.916875157] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622632.966965250] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622633.339386524] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622633.989488205] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622634.989505066] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622635.140653162] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622636.039541912] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622636.239636956] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622636.239791697] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622636.256495641] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622636.257193840] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622636.438891658] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622636.840304614] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622636.940178651] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622637.052620936] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622637.052683906] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622637.160818959] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622637.240414055] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622637.350355323] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622637.450800482] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622637.560856460] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622637.661014209] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622637.740371085] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622637.851052885] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622637.941018751] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622638.051098073] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622638.089013583] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622638.151523071] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622638.241422274] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622638.340264262] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622638.439983471] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622638.550538064] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622638.650438814] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622638.740382456] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622638.840081053] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622638.950724013] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622639.050335426] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622639.150443117] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622639.150528416] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622639.240125220] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622639.340383030] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622639.440863356] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622639.550622825] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622639.650445903] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622639.740259314] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622639.840419137] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622639.950464971] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622640.040340164] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622640.150537487] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622640.150608931] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622640.250776321] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622640.350287374] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622640.450420828] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622640.540488089] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622640.640203309] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622640.740404507] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622640.850700968] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622640.950531089] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622641.050688972] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622641.150502228] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622641.189014560] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622641.250955513] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622641.340311412] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622641.440662125] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622641.540941409] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622641.640187591] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622641.740478662] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622641.840199596] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622641.940070725] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622642.040148633] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622642.150919630] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622642.188979865] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622642.240252527] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622642.340465812] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622642.440680838] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622642.550394226] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622642.640285805] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622642.741871073] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622642.840159266] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622642.940834162] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622643.239026048] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622644.239056876] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622645.288983551] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622646.288977294] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622646.893767308] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622647.943823859] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622648.943829103] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622649.993803968] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622650.993862274] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622652.043785828] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622653.043778374] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622654.093835813] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622655.093795774] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622656.143769761] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622656.794830327] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622657.095035934] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622657.193812457] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622657.494964430] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622657.605695221] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622657.705168690] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622657.794776020] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622657.895223474] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622657.995275949] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622658.095698180] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622658.205132345] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622658.205187735] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622658.315732012] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622658.405443704] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622658.505236234] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622658.605465891] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622658.705401888] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622658.805131608] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622658.908431488] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622659.005146623] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622659.105095685] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [ERROR] [1791622659.105213177] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622659.105278417] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622659.131312649] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1791622659.132302698] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-4] [INFO] [1791622659.201574656] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622659.403035806] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622659.804419931] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622659.904081424] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622660.014308251] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622660.104079824] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622660.204377110] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622660.253192322] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622661.303131841] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622661.704124549] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622661.804398735] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622661.915131836] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622662.004588672] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622662.104879065] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622662.304396334] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622662.304452234] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622662.404609932] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622662.504117440] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622662.604010398] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622662.804025789] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622662.904193179] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622663.004416221] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622663.104322873] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622663.204225880] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622663.304105140] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622663.353241532] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622663.404700553] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622663.504142180] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622663.604213944] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622663.704208277] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622663.804326506] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622664.004234901] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622664.104194949] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622664.204145920] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622664.314467631] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622664.353145038] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622664.405010896] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622664.504521654] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622665.403174774] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622666.453179052] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622667.453161676] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622668.503191992] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622669.353304833] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622669.353494558] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622669.371132759] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622669.371644852] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622669.531792054] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622669.532072375] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622669.783146149] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622669.883153439] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622669.983018986] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622670.083256642] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622670.193368296] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622670.293433451] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622670.393397723] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622670.532157609] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622670.583530274] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622670.683472877] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622670.783152791] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622670.893335735] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622670.983249168] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622671.383402946] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622671.483182957] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622671.582158550] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622671.683213755] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622671.783201255] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622671.883144851] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622671.983082655] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622672.083910511] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622672.183382856] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622672.283472542] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622672.383282308] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622672.483247449] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622672.632163994] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622672.683554895] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622672.783248566] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622672.883267134] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622672.983377883] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622673.083283926] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622673.283235926] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622673.632183504] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622673.983110975] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622674.682243947] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622675.682212396] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622675.883299171] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622675.983187491] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622676.083104493] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622676.193334562] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622676.293340272] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622676.393140152] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622676.483150275] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622676.583244706] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622676.683034320] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622676.732176824] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622676.783465404] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622676.883126380] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622676.983280311] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622677.183286207] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622677.383393218] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622677.483077755] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622677.583117411] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622677.782214645] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622678.293346887] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622678.383301177] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622678.483189742] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622678.583146852] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622678.693184853] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622678.783154728] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622678.783227387] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622678.893256515] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622678.993227414] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622679.083137886] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622679.193424119] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622679.293198536] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622678.966815706] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622679.156556177] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [ERROR] [1791622679.156657975] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622679.156816977] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1791622679.185838886] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1791622679.186145589] [behavior_server]: Turning 1.57 for spin behavior.
+[planner_server-6] [WARN] [1791622681.750931221] [global_costmap.global_costmap]: Sensor origin at (9.55, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622681.950971885] [global_costmap.global_costmap]: Sensor origin at (9.57, 0.89) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622682.150921044] [global_costmap.global_costmap]: Sensor origin at (9.61, 0.88) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622682.351030464] [global_costmap.global_costmap]: Sensor origin at (9.64, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622682.551123643] [global_costmap.global_costmap]: Sensor origin at (9.67, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622682.750988995] [global_costmap.global_costmap]: Sensor origin at (9.70, 0.88) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622682.950971457] [global_costmap.global_costmap]: Sensor origin at (9.73, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[behavior_server-7] [INFO] [1791622684.786387963] [behavior_server]: spin completed successfully
+[controller_server-4] [INFO] [1791622684.834823256] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622685.885021370] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622686.935048301] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622687.935022486] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622688.985030594] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622689.985012330] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622691.035050210] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622692.035055808] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622693.085012795] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622694.085283743] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622694.885039613] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622694.885142839] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622694.904667763] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622694.905379534] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622695.105791080] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622695.186680409] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622696.153632907] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622697.205896319] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622698.205884207] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622699.255952973] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622700.255910025] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622700.956906065] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622701.305893018] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622702.357071761] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622702.357124257] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622702.456933677] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622702.556988071] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622702.857021979] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622703.257112146] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1791622703.350966765] [global_costmap.global_costmap]: Sensor origin at (9.51, 0.92) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622703.355940245] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622703.550933081] [global_costmap.global_costmap]: Sensor origin at (9.47, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [WARN] [1791622703.657267922] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1791622703.750968764] [global_costmap.global_costmap]: Sensor origin at (9.46, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [WARN] [1791622703.756914620] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622703.856944967] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1791622703.951059877] [global_costmap.global_costmap]: Sensor origin at (9.42, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [WARN] [1791622703.956962705] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622704.057135374] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1791622704.150947670] [global_costmap.global_costmap]: Sensor origin at (9.40, 0.92) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [WARN] [1791622704.167386527] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622704.267356752] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622704.405895074] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622704.477419290] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622704.567225824] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622704.677448003] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622704.767549035] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622704.867148899] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622704.967284257] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622705.167105415] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [ERROR] [1791622705.167193639] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622705.167243327] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1791622705.195055032] [behavior_server]: Running wait
+[behavior_server-7] [INFO] [1791622710.195614819] [behavior_server]: wait completed successfully
+[controller_server-4] [INFO] [1791622710.244845080] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622711.295060864] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622711.902352398] [global_costmap.global_costmap]: Sensor origin at (9.36, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622712.102591732] [global_costmap.global_costmap]: Sensor origin at (9.37, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622712.296400401] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622713.346432305] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622714.396406354] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622715.396376948] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622715.702390192] [global_costmap.global_costmap]: Sensor origin at (9.40, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622715.902430656] [global_costmap.global_costmap]: Sensor origin at (9.44, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622716.102372766] [global_costmap.global_costmap]: Sensor origin at (9.52, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622716.302363445] [global_costmap.global_costmap]: Sensor origin at (9.54, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622716.446418717] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622716.502302104] [global_costmap.global_costmap]: Sensor origin at (9.60, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622716.702280453] [global_costmap.global_costmap]: Sensor origin at (9.62, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622716.902555641] [global_costmap.global_costmap]: Sensor origin at (9.63, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622717.102324704] [global_costmap.global_costmap]: Sensor origin at (9.67, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622717.302282985] [global_costmap.global_costmap]: Sensor origin at (9.68, 0.88) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622717.446436045] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622717.502321994] [global_costmap.global_costmap]: Sensor origin at (9.68, 0.87) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622717.702385707] [global_costmap.global_costmap]: Sensor origin at (9.67, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622717.902283896] [global_costmap.global_costmap]: Sensor origin at (9.67, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622718.102256249] [global_costmap.global_costmap]: Sensor origin at (9.66, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622718.302302065] [global_costmap.global_costmap]: Sensor origin at (9.63, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622718.496395893] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622718.502449571] [global_costmap.global_costmap]: Sensor origin at (9.62, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622718.702373567] [global_costmap.global_costmap]: Sensor origin at (9.60, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622718.903095585] [global_costmap.global_costmap]: Sensor origin at (9.60, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622719.102372227] [global_costmap.global_costmap]: Sensor origin at (9.60, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622719.302279038] [global_costmap.global_costmap]: Sensor origin at (9.60, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622719.496409490] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622719.502329062] [global_costmap.global_costmap]: Sensor origin at (9.58, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622719.702317498] [global_costmap.global_costmap]: Sensor origin at (9.54, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [ERROR] [1791622719.846484050] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622719.846625983] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622719.865994960] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622719.866598806] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-6] [WARN] [1791622719.902312128] [global_costmap.global_costmap]: Sensor origin at (9.51, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [WARN] [1791622720.056913342] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1791622720.102314080] [global_costmap.global_costmap]: Sensor origin at (9.49, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622720.302297963] [global_costmap.global_costmap]: Sensor origin at (9.43, 0.87) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622720.502408264] [global_costmap.global_costmap]: Sensor origin at (9.41, 0.87) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622720.570499694] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622720.702297348] [global_costmap.global_costmap]: Sensor origin at (9.39, 0.87) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622720.902305836] [global_costmap.global_costmap]: Sensor origin at (9.39, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622721.102402301] [global_costmap.global_costmap]: Sensor origin at (9.41, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622721.302347397] [global_costmap.global_costmap]: Sensor origin at (9.44, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622721.502347048] [global_costmap.global_costmap]: Sensor origin at (9.46, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622721.557024309] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622721.702340797] [global_costmap.global_costmap]: Sensor origin at (9.47, 0.83) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622721.902418972] [global_costmap.global_costmap]: Sensor origin at (9.48, 0.83) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622722.102316580] [global_costmap.global_costmap]: Sensor origin at (9.45, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622722.302557826] [global_costmap.global_costmap]: Sensor origin at (9.48, 0.83) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622722.502343981] [global_costmap.global_costmap]: Sensor origin at (9.51, 0.82) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622722.607100922] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622722.702362717] [global_costmap.global_costmap]: Sensor origin at (9.56, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622722.902304092] [global_costmap.global_costmap]: Sensor origin at (9.58, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622723.102312936] [global_costmap.global_costmap]: Sensor origin at (9.59, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622723.302312662] [global_costmap.global_costmap]: Sensor origin at (9.60, 0.83) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622723.502313931] [global_costmap.global_costmap]: Sensor origin at (9.61, 0.83) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622723.607054113] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622723.702319914] [global_costmap.global_costmap]: Sensor origin at (9.61, 0.84) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622723.902351437] [global_costmap.global_costmap]: Sensor origin at (9.61, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622724.102333069] [global_costmap.global_costmap]: Sensor origin at (9.61, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622724.302384887] [global_costmap.global_costmap]: Sensor origin at (9.61, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622724.502418202] [global_costmap.global_costmap]: Sensor origin at (9.61, 0.85) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622724.657050490] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1791622724.702372589] [global_costmap.global_costmap]: Sensor origin at (9.60, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622724.910067313] [global_costmap.global_costmap]: Sensor origin at (9.60, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622725.102300277] [global_costmap.global_costmap]: Sensor origin at (9.60, 0.86) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622725.302281651] [global_costmap.global_costmap]: Sensor origin at (9.61, 0.87) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622725.502322365] [global_costmap.global_costmap]: Sensor origin at (9.63, 0.89) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [INFO] [1791622725.707054328] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622726.707048258] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622727.757017472] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622728.757010782] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622728.958599900] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622729.276433549] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622729.368937655] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622729.458945467] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622729.758742075] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1791622729.791022853] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1791622729.807098606] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622729.860645716] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622729.958521044] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622730.081808932] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1791622730.102380602] [global_costmap.global_costmap]: Sensor origin at (9.85, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[controller_server-4] [ERROR] [1791622730.157066379] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622730.157168635] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1791622730.176859549] [behavior_server]: Running backup
+[behavior_server-7] [INFO] [1791622730.177081225] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[planner_server-6] [WARN] [1791622730.302394430] [global_costmap.global_costmap]: Sensor origin at (9.83, 0.88) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622730.502374182] [global_costmap.global_costmap]: Sensor origin at (9.84, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622730.702321307] [global_costmap.global_costmap]: Sensor origin at (9.84, 0.90) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[planner_server-6] [WARN] [1791622730.902359118] [global_costmap.global_costmap]: Sensor origin at (9.84, 0.91) is out of map bounds (1.13, 0.92) to (11.21, 5.54). The costmap cannot raytrace for it.
+[behavior_server-7] [INFO] [1791622737.277355272] [behavior_server]: backup completed successfully
+[controller_server-4] [INFO] [1791622737.316391891] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622738.366600020] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622739.416850602] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622740.416625519] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622741.466595668] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622742.466600143] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622743.078467647] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622744.128530109] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622745.128584012] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622746.178481590] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622746.928594198] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622746.928732481] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622746.947852958] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622746.948518052] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622747.039443026] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622747.198712984] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622748.198691883] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622749.248744313] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622750.248786162] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622751.298812283] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622752.348766390] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1791622752.960312529] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1791622753.348724603] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622754.398876652] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622755.402158927] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622756.448770341] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622757.048790091] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622757.048967295] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622757.067945619] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1791622757.068419801] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-4] [INFO] [1791622757.288479470] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622758.338696999] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622759.388697568] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622760.388709629] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622761.438704196] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622762.438681124] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622763.488703407] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622764.488723827] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622765.538700435] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622766.538708925] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622767.338756424] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622767.338940956] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622767.357937685] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622767.358663651] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622767.460372971] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622767.610467620] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622767.662172422] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622767.761691135] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622767.861691891] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622768.062561768] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622768.161666997] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622768.261602541] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622768.361613965] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622768.461873327] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622768.581868788] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622768.581928711] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622768.661520359] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622768.771761156] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622768.861819680] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622768.961800024] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622769.061516016] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622769.161540920] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622769.361469796] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622769.461828275] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622769.561566908] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622769.610469393] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622769.661842569] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622769.761430767] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622769.861575942] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622769.961378237] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622770.161367219] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622770.261952348] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622770.361549619] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622770.471701870] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622770.582041564] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622770.660497586] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622770.762598497] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622770.871717199] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622770.971668075] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622771.171663169] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622771.271786469] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622771.361444303] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622771.471777298] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622771.571636191] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622771.671817221] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622771.671883312] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622771.782480841] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622771.871751860] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622771.971736456] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622772.064613873] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622772.171684314] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622772.271676610] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622772.361382716] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622772.571818851] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622772.672216773] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622772.710559497] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622772.772267161] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622773.071643142] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622773.171550792] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622773.271562382] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622773.371733247] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622773.561441437] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622773.661803603] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622773.761616146] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622773.761678355] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622773.971636135] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622774.062013134] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622774.161715184] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622774.261707290] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622774.371656088] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622774.461607159] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622774.561633324] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622774.662130170] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622774.771742797] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622774.771809507] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622775.261756659] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622775.217084165] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622775.317377998] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622775.417367495] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622775.617061965] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622775.766342626] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622775.817843294] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622775.917351261] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622776.017202493] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622776.317246940] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622776.816142224] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622777.016436020] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622777.016554501] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1791622777.034105437] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1791622777.034257619] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-7] [INFO] [1791622782.634636661] [behavior_server]: spin completed successfully
+[controller_server-4] [INFO] [1791622782.683835222] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622782.734919290] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622782.935243041] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622783.039066011] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622783.134955983] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622783.235483825] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622783.335077770] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622783.445226471] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622783.555423649] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622783.645258470] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622783.745431253] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622783.745500954] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622783.845224182] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622783.945315012] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622784.045519576] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622784.145405083] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622784.245705888] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622784.366890283] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622784.455412169] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622784.555917599] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622784.655706297] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622784.755474745] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622784.755517169] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622784.866137602] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622784.955539082] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622785.055692993] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622785.145959576] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622785.255468653] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622785.355763544] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622785.457926268] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622785.545190725] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622785.645183666] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622785.765907750] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622785.766007214] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622785.866704386] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622785.956043469] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622786.055706622] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622786.255597246] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622786.365659241] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622786.486131607] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622786.657531785] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622786.758055164] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622786.786234200] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622786.857956566] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622786.957657705] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622787.067899348] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622787.157846139] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1791622787.220393627] [nav2_costmap_2d]: Robot is out of bounds of the costmap!
+[controller_server-4] [WARN] [1791622787.257903052] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622787.357607326] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1791622787.419943583] [nav2_costmap_2d]: Robot is out of bounds of the costmap!
+[controller_server-4] [WARN] [1791622787.458096712] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622787.547486453] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622787.657847794] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622787.757730488] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622787.857797787] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622787.857840931] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622787.957508431] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622788.057758347] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622788.147530547] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622788.247767521] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622788.357774631] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622788.447478295] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622788.557796355] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622788.647602149] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622788.757726596] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622788.847527507] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622788.847605131] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622788.937394271] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622789.047657668] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622789.137518981] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622789.237347886] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622789.347511531] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622789.447589520] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622789.547560971] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622789.647588324] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622789.747519298] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622789.847885101] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622789.887516959] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622789.949389599] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.058024853] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.147636914] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.247557905] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.347584444] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.447706681] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.548753860] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.658028852] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.757797176] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.857678230] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622790.947837777] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622790.947883984] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622791.057738294] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622791.148065671] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622791.258342676] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622791.357761199] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622791.468277093] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622791.567877603] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622791.657724711] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622791.757608446] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622791.857837600] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622791.957964494] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622791.958011984] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622792.047619844] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622792.157800296] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622792.247964333] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622792.357800186] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622792.467949965] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622792.558058314] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622792.668066904] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622792.757993889] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622792.858007443] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622792.967607588] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622792.967648817] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622793.057825725] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622793.157725871] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622793.257926643] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622793.357835828] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622793.468067240] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622793.557601367] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622793.657521054] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622793.767828926] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622793.867979543] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622793.978144847] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622793.986239805] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622794.078166890] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622794.287893144] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622794.397821451] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622794.508075395] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622794.607850292] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622794.708930238] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622794.807692956] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622794.898492974] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622794.998079210] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622795.036378447] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622795.098206869] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622795.197882642] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622795.309913976] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622795.407879487] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622795.508322743] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622795.628168610] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622795.708115619] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622795.797933358] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622795.897646198] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622796.007744091] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622796.107861959] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622796.107903644] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622796.198272915] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622796.297783089] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622796.397918960] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622796.507774459] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622796.608315128] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622796.707922070] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622796.817857480] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622796.918635460] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622797.007730114] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622797.107986601] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622797.108168967] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622797.218505805] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622797.317979144] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622797.408106957] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622797.518627408] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622797.620179121] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622797.718034522] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622797.828583563] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622797.928200782] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622798.136303906] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622799.136297745] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622800.186226605] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622800.836440308] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622800.836643538] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622800.853483346] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622800.854205205] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622801.025599396] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622801.238039026] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622801.238105674] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622801.337171622] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622801.436750857] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622801.538240223] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622801.637358650] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622801.726850270] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622801.926818763] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622802.027079648] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622802.237091328] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622802.237144855] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622802.336864215] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622802.427102116] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622802.526603673] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622802.626874949] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622802.726766361] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622802.827023562] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622802.926946087] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622803.275745189] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622803.626667974] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622803.726737913] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622803.826655956] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [ERROR] [1791622804.153938555] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-8] [INFO] [1791622804.154293056] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-8] [INFO] [1791622804.154563769] [bt_navigator]: Goal canceled
+[controller_server-4] [INFO] [1791622804.175717239] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-4] [INFO] [1791622804.175793939] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-8] [INFO] [1791622804.210188979] [bt_navigator]: Begin navigating from current location (9.70, 1.08) to (2.60, 2.20)
+[controller_server-4] [INFO] [1791622804.232396490] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622805.282692865] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622806.332660051] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622807.234185081] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622807.333912812] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622807.334008511] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622808.356555866] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622809.406585230] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622810.406653860] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622811.456679264] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622812.456550711] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622813.506564530] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622814.407569786] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622814.556604717] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622814.908485594] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622815.007856683] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622815.107737756] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622815.418550495] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622815.508718405] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622815.556876336] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622815.608531163] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622815.707754378] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622815.907843638] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622816.007915407] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622816.107726754] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622816.408029756] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622816.556582835] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622816.608149040] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622816.708138659] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622817.108019006] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622817.508416627] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622817.606586784] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622818.307857459] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622818.408039473] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622818.656559869] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622818.907682148] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622819.207872648] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622819.411116357] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622819.508137445] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622819.656572149] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622820.706846287] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622821.706594558] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622822.310869413] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622822.431982823] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622822.518145986] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622822.708144776] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622822.756519950] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622822.819737907] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622823.007848923] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622823.308475035] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622823.407797584] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622823.756564729] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622824.806559808] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622825.856556024] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622826.856627562] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622827.906537578] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622828.906600705] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622829.807793116] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622829.907838348] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622829.956607248] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622830.956546477] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622832.006537884] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622833.006538501] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622834.056582888] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622835.106587029] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622836.106573420] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622836.707736292] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622836.807952557] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622837.156556175] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622838.156548842] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622839.206663274] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622839.865666574] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [ERROR] [1791622840.064342062] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622840.064451639] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622840.082447345] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622840.084053933] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622840.145351526] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622840.234340694] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622841.235618929] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622842.284280419] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622843.334306702] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622844.334217565] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622845.384265082] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622846.384260739] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622847.434231867] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622848.434238128] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622849.484272862] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622850.134284495] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622850.135480694] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1791622850.152561755] [behavior_server]: Running wait
+[behavior_server-7] [INFO] [1791622855.152812122] [behavior_server]: wait completed successfully
+[controller_server-4] [INFO] [1791622855.202920030] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622856.253471382] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622856.464859359] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622856.554538083] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622856.654960591] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622856.754508807] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622857.254545371] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622857.254635754] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622858.054498400] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622858.303495219] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622859.353464690] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622859.654564447] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622859.754583018] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622860.154881402] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622860.254474372] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622860.354549483] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622860.354621390] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622860.454525863] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622860.554721856] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622860.654553776] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622860.764580701] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622860.864839516] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622860.954402797] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622861.054737231] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622861.164748995] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622861.254625245] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622861.364811250] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622861.403522928] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622861.454665510] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622861.554510652] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622861.654344909] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622861.754552391] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622861.854585069] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622861.954558345] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622862.054822665] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622862.154462523] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622862.254889431] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622862.354670044] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622862.403507498] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622862.554631143] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622862.654764532] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622862.754704556] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622862.854497239] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622862.954574475] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622863.254500825] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622863.354807034] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622863.453621224] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622863.554264444] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622863.754512959] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622863.854494776] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622864.054676475] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622864.254435005] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622864.354580647] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622864.503491261] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622865.254656332] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [ERROR] [1791622865.254844925] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622865.254971835] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622865.282309460] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622865.283014663] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622865.354553169] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622865.483193084] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622866.533244104] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622867.284263219] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622867.384395254] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622867.484182424] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622867.533264236] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622868.284552475] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622868.583243368] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622869.633238580] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622870.633207272] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622871.683219468] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622872.710412234] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622873.710400576] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1791622874.760416292] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1791622874.910594711] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622874.910889600] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1791622874.929652766] [behavior_server]: Running backup
+[behavior_server-7] [INFO] [1791622882.630104771] [behavior_server]: backup completed successfully
+[controller_server-4] [INFO] [1791622882.679936817] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1791622882.741368689] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622882.841435566] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622882.941533984] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622883.052060604] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622883.141401244] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622883.241615483] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622883.351903618] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622883.441414128] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622883.531553580] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622883.631134021] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622883.731387334] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622883.731431005] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622884.031247058] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622884.131315699] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622884.241963288] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622884.431433369] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622884.531170901] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622884.731150126] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622884.780514209] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622884.831792413] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622884.931143297] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622885.031563687] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622885.131375161] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622885.331267878] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622885.431131838] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622885.631380077] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622885.732247738] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622885.780217382] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622885.831826494] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622885.941372791] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622886.031391319] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622886.131114046] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622886.331310594] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622886.431714129] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622886.531178352] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622886.731658077] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622886.830217994] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622886.931820481] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622887.041551484] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622887.131294135] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622887.241359975] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622887.341471293] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622887.441336175] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622887.541279310] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622887.641661803] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622887.741427229] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622887.842387797] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622887.842445072] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622887.941387973] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622888.031343453] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622888.141299361] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622888.231328228] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622888.331831518] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622888.451688068] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622888.541287862] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622888.631217133] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622888.751824602] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622888.851583234] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622888.851624951] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622888.941479056] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622889.041436860] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622889.151925385] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622889.261645849] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622889.361964179] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622889.461836279] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622889.561882634] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622889.651568996] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1791622889.761593956] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1791622889.773206017] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622889.880231034] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622890.381719999] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622890.481811236] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622890.681680225] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622890.791540996] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622890.891755080] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622890.930327415] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622891.002565300] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622891.102827279] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622891.201570291] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622891.301436165] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622891.412587996] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622891.511924733] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622891.602099389] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622891.722163136] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1791622891.930242504] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1791622892.131557745] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622892.331225705] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622892.442367261] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622892.541518483] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622892.641421760] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1791622892.732048775] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [ERROR] [1791622892.780477489] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1791622892.780765111] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1791622892.799464110] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1791622892.800072381] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1791622892.931219318] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1791622892.970129206] [bt_navigator]: Goal succeeded

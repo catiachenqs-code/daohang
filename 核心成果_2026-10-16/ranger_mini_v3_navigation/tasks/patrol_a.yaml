@@ -1,0 +1,20 @@
+# 巡逻任务集 A：4 个目标往返，故意穿过剧本的变化区域（x≈8~10 东侧）。
+# 坐标依据 laboratory.sdf：房间内部 x∈(1.5,11.0) y∈(0.4,5.2)，
+# 出生点 (2.3,2.4)，隔断墙 x=5.7（y≈1.8/4.9 两段），北墙 y=5.5。
+# g2/g3 与剧本料堆位置（8.0~9.8）贴近是刻意设计——变化前后的可通行性
+# 差异正是要测的东西；首次联调请先在 baseline 下目检每个目标可达。
+tasks:
+  run_id: patrol_a_001
+  goal_frame: map
+  goal_tolerance: 0.15
+  default_timeout: 180.0
+  items:
+    - id: g1_west_mid
+      pose: [3.5, 3.2, 0.0]
+    - id: g2_ne_change_zone
+      pose: [8.0, 4.4, 1.5707963]
+    - id: g3_se_corner
+      pose: [9.8, 1.3, 3.1415926]
+    - id: g4_home
+      pose: [2.6, 2.2, 0.0]
+      timeout: 150.0

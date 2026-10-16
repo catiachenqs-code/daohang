@@ -1,0 +1,43 @@
+# slam_toolbox 在线异步建图配置（Humble）。
+# 接口约定全部来自交接 README 第 5 节与仿真脚本实测：
+#   /scan   —— scan_republisher.py 已改 frame 为 rslidar、滤到 0.1~20m、
+#               时间戳严格递增（slam_toolbox 用的就是这条，别用 /scan_raw）
+#   /odom   —— ground_truth_odom.py 发布 odom->base_link（真值）
+#   map->odom 由本节点发布——导航栈里只有这一个发布者
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: true
+
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_use_nonmonotonic_steps: false
+
+    base_frame: base_link
+    odom_frame: odom
+    map_frame: map
+    scan_topic: /scan
+    mode: mapping
+
+    # 雷达有效距离按 20m 减 2m 安全余量；分辨率对齐实验室场景（约 10x5m）
+    resolution: 0.05
+    max_laser_range: 18.0
+    minimum_time_interval: 0.5
+    throttle_scans: 1
+
+    # 起步阶段低速遥控（<=0.3 m/s），触发阈值放低保证闭环约束足够密
+    linear_update: 0.15
+    angular_update: 0.20
+    map_update_interval: 3.0
+    transform_publish_period: 0.05   # map->odom @20Hz
+
+    # 实验室单房间、轨迹会绕圈——开闭环检测
+    loop_search_space_resolution: 0.05
+    loop_search_space_smoothing_distance: 0.05
+    loop_search_maximum_distance: 4.0
+    loop_match_minimum_chain_size: 8
+    loop_match_maximum_submaps: 8
+
+    debug_logging: false

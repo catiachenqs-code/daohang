@@ -99,8 +99,21 @@ class ChangeCostmapPatcher(Node):
                     f"重档触发：重建区域 {region}，"
                     f"生成 {len(self.rebuild_waypoints)} 个巡逻航点")
 
-        # 语义分档：判断该不该补标记（所有档位都用轻档做即时响应）
-        cat, conf2, segs, strat = self.classifier.classify(ev)
+        # 自适应补丁阈值：重档时收紧（只标真正挡路的，防止 costmap 拥堵）
+        # 2026-10-16 实验发现：extreme 条件下 10 事件全标 → SR 0.88→0.75 反伤
+        # 修复：重档用 0.5m 阈值（默认 0.9m），只标距路径最近的要害事件
+        effective_classifier = self.classifier
+        if self.current_tier == "heavy":
+            if not hasattr(self, '_tight_classifier'):
+                from .change_classifier import ChangeClassifier
+                self._tight_classifier = ChangeClassifier(
+                    self.classifier.patrol,
+                    door_gaps=self.classifier.door_gaps,
+                    block_r=0.5)  # 收紧：0.9m → 0.5m
+            effective_classifier = self._tight_classifier
+
+        # 语义分档：判断该不该补标记
+        cat, conf2, segs, strat = effective_classifier.classify(ev)
         name = ev.get("name", "?")
         if cat == "off_path":
             self.get_logger().info(

@@ -1,0 +1,41 @@
+# 重度变化：3 处新增 + 既有料堆 rebar_flat 被吊走 + 1 处挪位
+# 注意：删除 rebar_flat 后其下的静态支撑 flat_rebar_supports 仍在——
+# 这本身就是"料堆与固定结构应区别对待"的活例子，事件 tag 已区分。
+scenario:
+  id: pile_heavy_001
+  description: "重度变化：+3 处、-1 处既有、1 处挪位"
+  world: laboratory
+  hold_after_last: 90.0
+events:
+  - t: 15.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_h1
+    pose: [8.2, 1.4, 0.0, 0.0, 0.0, 0.0]
+    tag: material_pile
+
+  - t: 30.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_h2
+    pose: [9.8, 4.5, 0.288, 1.5707963, 0.0, 0.0]   # 竖放：z=y半宽 0.288
+    tag: material_pile
+
+  - t: 50.0
+    action: delete
+    name: rebar_flat          # 上游世界里的既有平放料堆 (4.0, 1.85)
+    tag: material_pile
+
+  - t: 70.0
+    action: move
+    name: pile_h1
+    model: rebar_mesh_5x5
+    pose: [6.6, 4.0, 0.0, 0.0, 0.0, 0.523599]
+    tag: material_pile
+
+  - t: 90.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_h3
+    pose: [2.6, 1.2, 0.0, 0.0, 0.0, 0.0]
+    tag: material_pile        # 挡在机器人出生点(2.3,2.4)常走路径上
