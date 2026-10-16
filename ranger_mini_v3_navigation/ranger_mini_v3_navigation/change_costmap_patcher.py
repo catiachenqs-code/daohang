@@ -27,6 +27,7 @@ from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py import point_cloud2
 from std_msgs.msg import Header, String
 
+from .change_assessor import ChangeAssessor
 from .change_classifier import make_classifier
 from .change_patch_logic import PileTracker, pile_cloud_points
 
@@ -56,6 +57,10 @@ class ChangeCostmapPatcher(Node):
         self.tracker = PileTracker(
             tuple(self.get_parameter("enabled_tags").value))
         self.classifier = make_classifier(_TASK_GOALS, door_gaps=_DOOR_GAPS)
+        # 三档联动：ChangeAssessor 根据事件数量和面积自动选择档位
+        self.assessor = ChangeAssessor(heavy_event_threshold=8)
+        self.current_tier = "light"  # 初始为轻档
+        self.rebuild_waypoints = []  # 重档时的重建航点
         self.radius = float(self.get_parameter("pile_radius").value)
         self.ring = int(self.get_parameter("ring_points").value)
         self.z = float(self.get_parameter("z_height").value)
@@ -79,8 +84,23 @@ class ChangeCostmapPatcher(Node):
         except ValueError:
             self.get_logger().warning(f"事件 JSON 非法: {msg.data[:80]}")
             return
-        # 语义分档：先判断该不该补标记（2026-10-13 A/B 实验的核心教训）
-        cat, conf, segs, strat = self.classifier.classify(ev)
+
+        # 三档联动：先让 assessor 更新事件表并判定档位
+        self.assessor.add_event(ev)
+        tier, conf, reason, region = self.assessor.assess()
+        if tier != self.current_tier:
+            self.get_logger().info(
+                f"🔄 档位切换: {self.current_tier} → {tier} "
+                f"({reason}, conf={conf:.2f})")
+            self.current_tier = tier
+            if tier == "heavy" and region:
+                self.rebuild_waypoints = self.assessor.region_waypoints()
+                self.get_logger().info(
+                    f"重档触发：重建区域 {region}，"
+                    f"生成 {len(self.rebuild_waypoints)} 个巡逻航点")
+
+        # 语义分档：判断该不该补标记（所有档位都用轻档做即时响应）
+        cat, conf2, segs, strat = self.classifier.classify(ev)
         name = ev.get("name", "?")
         if cat == "off_path":
             self.get_logger().info(
