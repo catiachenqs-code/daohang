@@ -99,21 +99,20 @@ class ChangeCostmapPatcher(Node):
                     f"重档触发：重建区域 {region}，"
                     f"生成 {len(self.rebuild_waypoints)} 个巡逻航点")
 
-        # 自适应补丁阈值：重档时收紧（只标真正挡路的，防止 costmap 拥堵）
-        # 2026-10-16 实验发现：extreme 条件下 10 事件全标 → SR 0.88→0.75 反伤
-        # 修复：重档用 0.5m 阈值（默认 0.9m），只标距路径最近的要害事件
-        effective_classifier = self.classifier
+        # 三档联动补丁策略（2026-10-16 两轮实验数据驱动）：
+        # light → 补标记（帮助全局规划器绕行）
+        # mid → 补标记（同 light，lifelong 在后台更新底图）
+        # heavy → 不补标记（纯激光避障 SR=0.88 > 补标记 SR=0.75/0.50）
+        #   极端场景下事件密集，任何标记都可能堵死唯一通路——
+        #   让激光 obstacle_layer 全权处理（和 doorblock 的 patch_slow 同理）
         if self.current_tier == "heavy":
-            if not hasattr(self, '_tight_classifier'):
-                from .change_classifier import ChangeClassifier
-                self._tight_classifier = ChangeClassifier(
-                    self.classifier.patrol,
-                    door_gaps=self.classifier.door_gaps,
-                    block_r=0.5)  # 收紧：0.9m → 0.5m
-            effective_classifier = self._tight_classifier
+            self.get_logger().info(
+                f"重档跳过补丁 {ev.get('name', '?')}: "
+                f"事件密集，纯激光避障（防止 costmap 拥堵堵路）")
+            return
 
         # 语义分档：判断该不该补标记
-        cat, conf2, segs, strat = effective_classifier.classify(ev)
+        cat, conf2, segs, strat = self.classifier.classify(ev)
         name = ev.get("name", "?")
         if cat == "off_path":
             self.get_logger().info(
