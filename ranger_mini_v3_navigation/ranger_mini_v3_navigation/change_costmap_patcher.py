@@ -94,13 +94,11 @@ class ChangeCostmapPatcher(Node):
                 f"({reason}, conf={conf:.2f})")
             self.current_tier = tier
             if tier == "heavy" and region:
-                # 重档时清空已有补丁标记——前几个事件在轻档时被标记了，
-                # 但极端场景下任何标记都可能堵路（2026-10-16 三轮实验数据驱动）
-                n_cleared = len(self.tracker.piles)
-                if n_cleared > 0:
-                    self.tracker.piles.clear()
-                    self.get_logger().info(
-                        f"重档清空 {n_cleared} 个已有补丁标记（纯激光避障模式）")
+                # 重档时稀疏标记（v5）：每堆只留 3 个点（中心+2稀疏），不完全清除
+                # 致命格从 30→3/堆，膨胀圈比例大增 → 规划器看到"贵"而不是"堵"
+                # 2026-10-16 v3/v4 全清零反而更差（0.38/0.50），保留稀疏标记是折中
+                self.ring = 2
+                self.get_logger().info(f"重档稀疏标记：圆环点数 16→2（每堆 3 点）")
                 self.rebuild_waypoints = self.assessor.region_waypoints()
                 self.get_logger().info(
                     f"重档触发：重建区域 {region}，"
@@ -112,11 +110,11 @@ class ChangeCostmapPatcher(Node):
         # heavy → 不补标记（纯激光避障 SR=0.88 > 补标记 SR=0.75/0.50）
         #   极端场景下事件密集，任何标记都可能堵死唯一通路——
         #   让激光 obstacle_layer 全权处理（和 doorblock 的 patch_slow 同理）
+        # 重档：稀疏标记（v5，不是跳过）——中心+2稀疏点，膨胀层变软
         if self.current_tier == "heavy":
+            self.ring = 2  # 确保稀疏模式
             self.get_logger().info(
-                f"重档跳过补丁 {ev.get('name', '?')}: "
-                f"事件密集，纯激光避障（防止 costmap 拥堵堵路）")
-            return
+                f"重档稀疏补丁 {ev.get('name', '?')}: 3 点/堆（软膨胀策略）")
 
         # 语义分档：判断该不该补标记
         cat, conf2, segs, strat = self.classifier.classify(ev)
