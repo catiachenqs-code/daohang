@@ -1,13 +1,13 @@
-"""语义分档器：变化事件 → 空间关系分类 → 策略选择（纯逻辑，可单测）。
+"""空间相关性分档器：变化事件 → 空间关系分类 → 策略选择（纯逻辑，可单测）。
 
 分类依据（2026-10-13 A/B 实验的三条件结论）：
   - block_path    ：事件挡在某任务路径上，但有替代路线 → 补标记（costmap patch）
-  - block_corridor：事件挡在唯一通路上（门洞），补标记会封路 → 绕行/慢速策略
-  - off_path      ：事件不影响任何任务路径 → 忽略（省算力，避免 light 条件的反伤）
+  - block_corridor：事件挡在唯一通路上（门洞），补标记会封路 → 抑制标记
+  - off_path      ：事件不影响任何任务路径 → 不标记（清除同名旧补丁）
 
 策略映射：
   block_path    → costmap 标记（ObstacleLayer patch）
-  block_corridor → costmap 标记 + 规划器降速/宽膨胀（不封死，给挤过机会）
+  block_corridor → 抑制：不标记，也不降速（降速是另一个 semantic_slow 臂）
   off_path      → 不标记
 
 原型用直线路径近似（与 analyze_matrix.py 同口径）；

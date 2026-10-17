@@ -14,6 +14,7 @@ cp "$D/ranger_mini_v3_navigation/ranger_mini_v3_navigation/"*.py "$SRC_NAV/range
 cp "$D/ranger_mini_v3_navigation/setup.py" "$D/ranger_mini_v3_navigation/setup.cfg" "$D/ranger_mini_v3_navigation/package.xml" "$SRC_NAV/"   # 入口点/依赖变了必须同步清单
 cp "$D/ranger_mini_v3_navigation/scenarios/"*.yaml "$SRC_NAV/scenarios/" 2>/dev/null
 cp "$D/ranger_mini_v3_navigation/tasks/"*.yaml "$SRC_NAV/tasks/" 2>/dev/null
+cp "$D/ranger_mini_v3_navigation/launch/"*.py "$SRC_NAV/launch/" 2>/dev/null
 cp "$D/ranger_mini_v3_nav2/config/"*.yaml "$SRC_NAV2/config/"
 cp "$D/ranger_mini_v3_nav2/launch/"*.py "$SRC_NAV2/launch/"
 
@@ -32,10 +33,16 @@ echo "=== 4) 内容级验证 ==="
 source ~/ranger_ws/install/setup.bash
 python3 - <<'EOF'
 import ranger_mini_v3_navigation.eval_runner as m
+import ranger_mini_v3_navigation.cmd_vel_speed_limiter as lim
+import ranger_mini_v3_navigation.perception_error_injector as inj
+from ranger_mini_v3_navigation.fingerprint import code_version
 ok1 = hasattr(m.EvalRunner, '_send_goal')
 ok2 = hasattr(m.EvalRunner, '_spin_until_wall')
 print("EvalRunner.has _send_goal:", ok1)
 print("EvalRunner.has _spin_until_wall:", ok2)
+print("limiter:", hasattr(lim, 'CmdVelSpeedLimiter'),
+      "injector:", hasattr(inj, 'PerceptionErrorInjector'))
+print("fingerprint:", code_version()["sha256_12"], code_version()["git"])
 zr = None
 for line in open('/home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/config/nav2_params.yaml'):
     if 'z_rand' in line:

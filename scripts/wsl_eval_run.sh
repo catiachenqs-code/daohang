@@ -89,11 +89,29 @@ else
     sleep 8    # AMCL 收敛
 fi
 
-# W2 轻档补丁（第 4 参 = patcher 时启动；A/B 对照的关键开关）
+# W2 轻档补丁（第 4 参 = 实验臂；none/缺省 = 不启动 patcher）
+#   none      无补丁（对照）
+#   blind     盲补：所有 material_pile 事件都标
+#   suppress  仅语义抑制：off_path 不标 / corridor 不标（旧 semantic）
+#   slow      语义抑制 + corridor 降速（/navigation/speed_scale -> 限幅节点）
+# 兼容旧调用：patcher == suppress
+ARM="${4:-none}"
 PATCHER_PID=""
-if [ "$4" = "patcher" ]; then
-    echo "[$(date +%H:%M:%S)] 2.5) 轻档补丁节点 ON（change_costmap_patcher）"
-    setsid ros2 run ranger_mini_v3_navigation change_costmap_patcher \
+STRAT=""
+case "$ARM" in
+    none|"") STRAT="" ;;
+    patcher|suppress|semantic) STRAT="semantic" ;;
+    blind) STRAT="blind" ;;
+    slow|semantic_slow) STRAT="semantic_slow" ;;
+    *) echo "UNKNOWN_ARM: $ARM"; exit 2 ;;
+esac
+if [ -n "$STRAT" ]; then
+    echo "[$(date +%H:%M:%S)] 2.5) patcher ON arm=$ARM strategy=$STRAT"
+    setsid ros2 run ranger_mini_v3_navigation change_costmap_patcher --ros-args \
+        -p strategy:="$STRAT" \
+        -p enable_tiering:=false \
+        -p publish_empty:=true \
+        -p corridor_speed_scale:=0.5 \
         > /tmp/patcher.log 2>&1 &
     PATCHER_PID=$!
     sleep 2

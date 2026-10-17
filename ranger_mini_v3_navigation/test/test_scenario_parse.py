@@ -10,7 +10,8 @@ import pytest
 from ranger_mini_v3_navigation import scenario_utils as su
 
 SCENARIO_DIR = Path(__file__).resolve().parents[1] / "scenarios"
-SHIPPED = ["baseline_static.yaml", "pile_light.yaml", "pile_heavy.yaml"]
+SHIPPED = ["baseline_static.yaml", "pile_offpath.yaml", "pile_light.yaml",
+           "pile_heavy.yaml", "pile_doorblock.yaml", "pile_extreme.yaml"]
 
 
 @pytest.mark.parametrize("name", SHIPPED)

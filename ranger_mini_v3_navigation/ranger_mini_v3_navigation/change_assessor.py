@@ -38,17 +38,24 @@ class ChangeAssessor:
         self.x_max, self.y_max = self.room_bounds[1]
 
     def add_event(self, ev):
-        """注册一个变化事件（spawn/move，delete 减少）。"""
+        """注册一个变化事件（spawn/move，delete 减少）。
+
+        2026-10-17 修订：move 必须**替换**同名事件而不是追加。
+        旧实现会把一次挪位记成两条事件，导致事件数虚增、外接矩形被旧位置
+        拉大，重档阈值被错误触发。
+        """
         action = ev.get("action", "")
+        name = ev.get("name", "?")
         if action in ("spawn", "move"):
             pose = ev.get("pose") or [0.0, 0.0]
+            # 同名先删旧记录：spawn 幂等、move 更新位置。
+            self.events = [e for e in self.events if e["name"] != name]
             self.events.append({
-                "name": ev.get("name", "?"),
+                "name": name,
                 "x": float(pose[0]), "y": float(pose[1]),
                 "action": action,
             })
         elif action == "delete":
-            name = ev.get("name", "")
             self.events = [e for e in self.events if e["name"] != name]
 
     def assess(self):

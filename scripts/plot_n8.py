@@ -32,6 +32,15 @@ def load(cdir):
     return recs
 
 
+def run_count(cdir):
+    """完成的 run 目录数（有 jsonl 才算，避免空目录/半截轮）。"""
+    n = 0
+    for rdir in glob.glob(os.path.join(EXP, cdir, "run_*")):
+        if glob.glob(os.path.join(rdir, "*.jsonl")):
+            n += 1
+    return n
+
+
 def main():
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     width = 0.26
@@ -49,19 +58,20 @@ def main():
                               / len(recs))
                 else:
                     ys.append(sum(spl_of(r) for r in recs) / len(recs))
-                ns.append(len({r["task_id"] for r in recs}) and
-                          len(glob.glob(os.path.join(EXP, pat.format(c=pile),
-                                                     "run_*"))) // 4)
+                # 2026-10-17 修复：旧实现写的是 run 目录数 // 4，图上出现
+                # n2/n0/n1；这里如实报“完成的 run 数”。
+                ns.append(run_count(pat.format(c=pile)))
             bars = ax.bar(xs, ys, width, label=nm, color=color)
             for x, y, n in zip(xs, ys, ns):
-                ax.text(x, y + 0.01, f"n{n}", ha="center", fontsize=7)
+                ax.text(x, y + 0.01, f"n={n}", ha="center", fontsize=7)
         ax.set_xticks(range(len(PILES)))
         ax.set_xticklabels([p[1] for p in PILES], fontsize=9)
         ax.set_ylabel(ylab)
         ax.set_ylim(0, 1.12)
         ax.grid(axis="y", alpha=0.3)
     axes[0].legend(loc="lower left", fontsize=9)
-    fig.suptitle("语义分档三方对照（n=8 加浓批跑，2026-10-14）", fontsize=12)
+    fig.suptitle("语义分档三方对照（语义/无补丁 n=8；盲补侧 n=3/5/3）",
+                 fontsize=12)
     fig.tight_layout()
     out = os.path.join(EXP, "fig_n8_语义分档三方对照.png")
     fig.savefig(out, dpi=150)

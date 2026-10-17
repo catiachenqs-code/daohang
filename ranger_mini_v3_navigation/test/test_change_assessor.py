@@ -55,3 +55,13 @@ def test_heavy_by_area():
     tier, conf, reason, region = a.assess()
     assert tier == "heavy"
     assert region is not None
+
+
+def test_move_replaces_not_appends():
+    """move 必须更新同名事件，不能把一次挪位记成两条（2026-10-17 修订）。"""
+    a = ChangeAssessor(heavy_event_threshold=8)
+    a.add_event(ev("p1", 8.0, 1.4, action="spawn"))
+    a.add_event(ev("p1", 6.6, 4.0, action="move"))
+    assert len(a.events) == 1
+    assert (a.events[0]["x"], a.events[0]["y"]) == (6.6, 4.0)
+    assert a.events[0]["action"] == "move"

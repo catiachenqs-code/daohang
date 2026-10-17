@@ -23,6 +23,7 @@ class ChangeEventLogger(Node):
     def __init__(self):
         super().__init__("change_event_logger")
         self.declare_parameter("event_topic", "/navigation/change_event")
+        self.declare_parameter("gt_topic", "")
         self.declare_parameter(
             "output_dir",
             str(Path.home() / "ranger_nav_change_logs"))
@@ -36,8 +37,16 @@ class ChangeEventLogger(Node):
         self._fh_path = None
 
         self.create_subscription(
-            String, self.get_parameter("event_topic").value, self._on_event, 10)
-        self.get_logger().info(f"change event logger -> {self.output_dir}")
+            String, self.get_parameter("event_topic").value,
+            lambda msg: self._on_event(msg, "perceived"), 10)
+        gt_topic = str(self.get_parameter("gt_topic").value)
+        if gt_topic:
+            self.create_subscription(
+                String, gt_topic,
+                lambda msg: self._on_event(msg, "gt"), 10)
+        self.get_logger().info(
+            f"change event logger -> {self.output_dir} "
+            f"(event={self.get_parameter('event_topic').value}, gt={gt_topic or '-'})")
 
     # ------------------------------------------------------------------ io
     def _ensure_file(self, scenario_id):
@@ -53,7 +62,7 @@ class ChangeEventLogger(Node):
         self.records = []
         self.get_logger().info(f"新剧本会话 -> {self._fh_path.name}")
 
-    def _on_event(self, msg):
+    def _on_event(self, msg, source="perceived"):
         try:
             ev = json.loads(msg.data)
         except json.JSONDecodeError:
@@ -61,6 +70,7 @@ class ChangeEventLogger(Node):
             return
         self._ensure_file(str(ev.get("scenario", "unknown")))
         ev["wall_time"] = time.time()
+        ev["source"] = source
         self.records.append(ev)
         self._fh.write(json.dumps(ev, ensure_ascii=False) + "\n")
         self._fh.flush()
@@ -70,14 +80,17 @@ class ChangeEventLogger(Node):
             return
         n_ok = sum(1 for r in self.records if r.get("result") == "ok")
         by_action = {}
+        by_source = {}
         for r in self.records:
             by_action[r.get("action", "?")] = by_action.get(r.get("action", "?"), 0) + 1
+            by_source[r.get("source", "?")] = by_source.get(r.get("source", "?"), 0) + 1
         summary = {
             "scenario": self.scenario_id,
             "n_events": len(self.records),
             "n_ok": n_ok,
             "n_failed": len(self.records) - n_ok,
             "by_action": by_action,
+            "by_source": by_source,
             "t_first_planned": self.records[0].get("planned_t"),
             "t_last_exec": self.records[-1].get("exec_t"),
             "log_file": self._fh_path.name if self._fh_path else None,

@@ -18,10 +18,8 @@
 
 所有时间均用仿真时间（/clock），real factor 慢不影响指标口径。
 """
-import hashlib
 import json
 import math
-import subprocess
 import time
 from pathlib import Path
 
@@ -36,31 +34,16 @@ from rclpy.node import Node
 from rosgraph_msgs.msg import Clock
 
 from . import eval_metrics as em
+from .fingerprint import code_version as _package_code_version
 
 
 def _code_version():
-    """数据溯源：正在运行的源文件内容哈希 + 所在 git 仓库描述。
+    """数据溯源：整包内容哈希 + git 状态（2026-10-17 由单文件 sha 升级）。
 
     WSL 里实际加载的是 install/ 拷贝（改主本不重建不生效，2026-10-10 踩坑），
-    所以哈希必须算运行时文件本身——它是"这份数据由哪版代码产出"的最终事实。
+    所以指纹必须算运行时文件本身——它是“这份数据由哪版代码产出”的最终事实。
     """
-    try:
-        sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
-    except OSError:
-        sha = "unknown"
-    git = ""
-    for repo in (Path.cwd(), Path("/mnt/d/导航"), Path("D:/导航"),
-                 Path(__file__).resolve().parents[2]):
-        try:
-            out = subprocess.run(
-                ["git", "-C", str(repo), "describe", "--always", "--dirty"],
-                capture_output=True, text=True, timeout=5)
-            if out.returncode == 0:
-                git = out.stdout.strip()
-                break
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-    return {"sha256_12": sha, "file": str(Path(__file__)), "git": git}
+    return _package_code_version(source_file=__file__)
 
 
 def _xy(msg):

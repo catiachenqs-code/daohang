@@ -1,40 +1,53 @@
 #!/usr/bin/env python3
-"""轻档变化更新节点（W2）：消费变化事件 → 语义分档 → 在线补丁 costmap。
+"""轻档变化更新节点：消费变化事件 → 语义/盲补策略 → 在线补丁 costmap。
 
-设计契约（与 NavPatch 划界一致，2026-10-11 开工；2026-10-13 加语义分档）：
-  - 只动在线障碍层（ObstacleLayer 增量层），**永不碰静态地图**；
-  - **语义分档**（2026-10-13 A/B 实验驱动）：不是所有变化都该补标记——
-    block_path → 补标记（规划器绕行）
-    block_corridor → 补标记 + 收窄膨胀（给挤过机会，不封死）
-    off_path → 忽略（省算力，避免 light 条件的反伤）
-  - delete → 停发标记（ObstacleLayer 下一帧重算时自然清除）。
+2026-10-17 修订（review fix）：
+  - 状态机改为“清除语义”：delete / off_path / block_corridor 都会撤销同名
+    旧补丁，不再出现“挪走后旧位置还标着”的幽灵；
+  - 新增 ``strategy`` 参数，一条代码路径支持四臂对照：
+      semantic      分类器（默认）：off_path 不标、block_path 标、corridor 抑制
+      blind         盲补：所有 material_pile spawn/move 都标（复现旧 baseline）
+      semantic_slow 分类器 + corridor 事件时发布 /navigation/speed_scale 降速
+  - 新增 ``enable_tiering``：四臂对照建议关掉，避免重档稀疏标记混入；
+  - ``patch_slow`` 这个名字保留为兼容参数，但日志/文档统一叫
+    “corridor suppression”（抑制），只有 semantic_slow 才真的降速。
 
 数据流：
   /navigation/change_event (String JSON)
-    → ChangeClassifier 语义分档（纯逻辑在 change_classifier，可测）
-    → PileTracker 状态机（纯逻辑在 change_patch_logic，可测）
-    → 2Hz 汇总发布 /change_patches (PointCloud2, map 系)
-    → nav2 两张 costmap 里的 obstacle_layer_patch 消费
+    → ChangeClassifier（仅 semantic*）
+    → PatchState（纯逻辑在 change_patch_logic，可测）
+    → 2Hz 发布 /change_patches (PointCloud2, map 系)
+    → Nav2 两张 costmap 的 obstacle_layer_patch 消费
+  semantic_slow 额外发布 /navigation/speed_scale (Float32) 给 cmd_vel 限幅节点。
 
 A/B 开关：本节点不启动 = 增量层无源 = costmap 与 baseline 完全一致。
 """
 import json
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, QoSHistoryPolicy, QoSReliabilityPolicy
 from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py import point_cloud2
-from std_msgs.msg import Header, String
+from std_msgs.msg import Float32, Header, String
 
 from .change_assessor import ChangeAssessor
 from .change_classifier import make_classifier
-from .change_patch_logic import PileTracker, pile_cloud_points
+from .change_patch_logic import PatchState, pile_cloud_points
 
 # patrol_a 的 4 个目标（与 tasks/patrol_a.yaml 同步）
 _TASK_GOALS = [(3.5, 3.2), (8.0, 4.4), (9.8, 1.3), (2.6, 2.2)]
 # 门洞（唯一东西通路）
 _DOOR_GAPS = [(5.7, 3.4, 1.0)]
+_STRATEGIES = ("semantic", "blind", "semantic_slow")
+
+
+def _as_bool(value):
+    """launch 传入的 bool 可能是字符串，不能直接 bool('false')。"""
+    if isinstance(value, str):
+        return value.strip().lower() in ("true", "1", "yes", "on")
+    return bool(value)
 
 
 class ChangeCostmapPatcher(Node):
@@ -42,41 +55,98 @@ class ChangeCostmapPatcher(Node):
     def __init__(self):
         super().__init__("change_costmap_patcher")
         # 栈内全仿真时钟：本节点不设 use_sim_time 的话，点云时间戳是墙钟
-        # （与 TF 缓冲差几个数量级）→ STVL 变换查询静默丢弃全部观测
-        #（2026-10-12 冒烟实锤：发布在流、costmap 不动）
+        # （与 TF 缓冲差几个数量级）→ 变换查询静默丢弃全部观测
         self.set_parameters([rclpy.parameter.Parameter(
             "use_sim_time", rclpy.Parameter.Type.BOOL, True)])
         self.declare_parameter("event_topic", "/navigation/change_event")
         self.declare_parameter("patch_topic", "/change_patches")
+        self.declare_parameter("speed_topic", "/navigation/speed_scale")
         self.declare_parameter("publish_hz", 2.0)
         self.declare_parameter("pile_radius", 0.29)     # rebar_mesh 半宽实测
         self.declare_parameter("ring_points", 16)
         self.declare_parameter("z_height", 0.20)
         self.declare_parameter("enabled_tags", ["material_pile"])
+        self.declare_parameter("strategy", "semantic")
+        self.declare_parameter("enable_tiering", True)  # 保留 HEAD v5 行为；四臂显式 false
+        self.declare_parameter("corridor_speed_scale", 0.5)
+        self.declare_parameter("corridor_hold_s", 0.0)   # 0 = 保持到进程结束
+        self.declare_parameter("publish_empty", True)
 
-        self.tracker = PileTracker(
+        self.strategy = str(self.get_parameter("strategy").value)
+        if self.strategy not in _STRATEGIES:
+            self.get_logger().warning(
+                f"未知 strategy={self.strategy!r}，回退 semantic")
+            self.strategy = "semantic"
+        self.enable_tiering = _as_bool(
+            self.get_parameter("enable_tiering").value)
+        self.speed_enabled = (self.strategy == "semantic_slow")
+        self.corridor_speed = float(
+            self.get_parameter("corridor_speed_scale").value)
+        self.corridor_hold_s = float(
+            self.get_parameter("corridor_hold_s").value)
+        self.publish_empty = _as_bool(
+            self.get_parameter("publish_empty").value)
+        self._speed_scale = 1.0
+        self._corridor_until = None
+
+        self.state = PatchState(
             tuple(self.get_parameter("enabled_tags").value))
         self.classifier = make_classifier(_TASK_GOALS, door_gaps=_DOOR_GAPS)
-        # 三档联动：ChangeAssessor 根据事件数量和面积自动选择档位
+        # 三档：默认关闭；打开时只影响重档稀疏标记，不改变“标不标”的决策。
         self.assessor = ChangeAssessor(heavy_event_threshold=8)
-        self.current_tier = "light"  # 初始为轻档
-        self.rebuild_waypoints = []  # 重档时的重建航点
+        self.current_tier = "light"
+        self.rebuild_waypoints = []
         self.radius = float(self.get_parameter("pile_radius").value)
-        self.ring = int(self.get_parameter("ring_points").value)
+        self._base_ring = int(self.get_parameter("ring_points").value)
+        self.ring = self._base_ring
         self.z = float(self.get_parameter("z_height").value)
 
-        # RELIABLE 发布：向下兼容 RELIABLE/BEST_EFFORT 两种订阅端——
-        # BEST_EFFORT 发布遇 RELIABLE 订阅（STVL 可能如此）= QoS 不匹配零投递
-        from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy
+        # RELIABLE 发布：向下兼容 RELIABLE/BEST_EFFORT 两种订阅端
         self.pub = self.create_publisher(
             PointCloud2, self.get_parameter("patch_topic").value,
             QoSProfile(depth=5, reliability=QoSReliabilityPolicy.RELIABLE,
                        history=QoSHistoryPolicy.KEEP_LAST))
+        self.speed_pub = self.create_publisher(
+            Float32, self.get_parameter("speed_topic").value, 10)
         self.create_subscription(
             String, self.get_parameter("event_topic").value,
             self._on_event, 10)
         hz = float(self.get_parameter("publish_hz").value)
         self.create_timer(1.0 / hz, self._publish)
+        self.get_logger().info(
+            f"patcher strategy={self.strategy} tiering={self.enable_tiering} "
+            f"speed_limit={self.speed_enabled}")
+
+    # ------------------------------------------------------------ event
+    def _blind_category(self, ev):
+        """盲补臂：material_pile 的 spawn/move 全部标记；结构/delete 清除。"""
+        if ev.get("action") == "delete":
+            return "delete"
+        tag = ev.get("tag", "material_pile")
+        if tag not in self.state.enabled_tags:
+            return "off_path"
+        return "block_path"
+
+    def _set_speed(self, scale, reason=""):
+        self._speed_scale = float(scale)
+        if self.corridor_hold_s > 0:
+            self._corridor_until = self.get_clock().now().nanoseconds * 1e-9 \
+                + self.corridor_hold_s
+        else:
+            self._corridor_until = None
+        self.speed_pub.publish(Float32(data=self._speed_scale))
+        self.get_logger().info(
+            f"speed_scale={self._speed_scale:.2f} ({reason})")
+
+    def _maybe_reset_speed(self):
+        if self._corridor_until is None:
+            return
+        now = self.get_clock().now().nanoseconds * 1e-9
+        if now >= self._corridor_until:
+            self._speed_scale = 1.0
+            self._corridor_until = None
+            self.speed_pub.publish(Float32(data=1.0))
+            self.get_logger().info("speed_scale 回 1.0（corridor hold 结束）")
 
     def _on_event(self, msg):
         try:
@@ -85,71 +155,77 @@ class ChangeCostmapPatcher(Node):
             self.get_logger().warning(f"事件 JSON 非法: {msg.data[:80]}")
             return
 
-        # 三档联动：先让 assessor 更新事件表并判定档位
-        self.assessor.add_event(ev)
-        tier, conf, reason, region = self.assessor.assess()
-        if tier != self.current_tier:
-            self.get_logger().info(
-                f"🔄 档位切换: {self.current_tier} → {tier} "
-                f"({reason}, conf={conf:.2f})")
-            self.current_tier = tier
-            if tier == "heavy" and region:
-                # 重档时稀疏标记（v5）：每堆只留 3 个点（中心+2稀疏），不完全清除
-                # 致命格从 30→3/堆，膨胀圈比例大增 → 规划器看到"贵"而不是"堵"
-                # 2026-10-16 v3/v4 全清零反而更差（0.38/0.50），保留稀疏标记是折中
-                self.ring = 2
-                self.get_logger().info(f"重档稀疏标记：圆环点数 16→2（每堆 3 点）")
-                self.rebuild_waypoints = self.assessor.region_waypoints()
+        # ---- 三档（可选）：只影响重档的稀疏标记 ----
+        if self.enable_tiering:
+            self.assessor.add_event(ev)
+            tier, conf, reason, region = self.assessor.assess()
+            if tier != self.current_tier:
                 self.get_logger().info(
-                    f"重档触发：重建区域 {region}，"
-                    f"生成 {len(self.rebuild_waypoints)} 个巡逻航点")
+                    f"档位切换: {self.current_tier} → {tier} "
+                    f"({reason}, conf={conf:.2f})")
+                self.current_tier = tier
+                self.ring = 2 if tier == "heavy" else self._base_ring
+                if tier == "heavy" and region:
+                    self.rebuild_waypoints = self.assessor.region_waypoints()
+                    self.get_logger().info(
+                        f"重档 {region}: 稀疏标记 ring={self.ring}，"
+                        f"生成 {len(self.rebuild_waypoints)} 个重建航点")
 
-        # 三档联动补丁策略（2026-10-16 两轮实验数据驱动）：
-        # light → 补标记（帮助全局规划器绕行）
-        # mid → 补标记（同 light，lifelong 在后台更新底图）
-        # heavy → 不补标记（纯激光避障 SR=0.88 > 补标记 SR=0.75/0.50）
-        #   极端场景下事件密集，任何标记都可能堵死唯一通路——
-        #   让激光 obstacle_layer 全权处理（和 doorblock 的 patch_slow 同理）
-        # 重档：稀疏标记（v5，不是跳过）——中心+2稀疏点，膨胀层变软
-        if self.current_tier == "heavy":
-            self.ring = 2  # 确保稀疏模式
-            self.get_logger().info(
-                f"重档稀疏补丁 {ev.get('name', '?')}: 3 点/堆（软膨胀策略）")
+        # ---- 分类：盲补 vs 语义 ----
+        if self.strategy == "blind":
+            cat = self._blind_category(ev)
+            conf = 1.0
+            segs = []
+            strat = "patch"
+        else:
+            cat, conf, segs, strat = self.classifier.classify(ev)
 
-        # 语义分档：判断该不该补标记
-        cat, conf2, segs, strat = self.classifier.classify(ev)
-        name = ev.get("name", "?")
-        if cat == "off_path":
-            self.get_logger().info(
-                f"跳过 {name}: off_path（不影响任务路径，策略={strat}）")
-            return
+        name = str(ev.get("name", "?"))
+
+        # ---- corridor：抑制（semantic）或抑制+降速（semantic_slow） ----
         if cat == "block_corridor":
-            # patch_slow：门洞被封时**不在全局图上标记致命障碍**——
-            # 那会封死唯一通路（2026-10-13 闭环实验证实：盲补 doorblock -0.30）。
-            # 改为不标记，让激光 obstacle_layer 的局部避障处理（机器人减速挤过）。
-            self.get_logger().info(
-                f"patch_slow {name}: block_corridor（门洞事件，"
-                f"不标全局图，靠激光局部避障+减速挤过）")
+            if self.speed_enabled:
+                self._set_speed(self.corridor_speed,
+                                f"corridor {name} -> suppress+slow")
+            else:
+                self.get_logger().info(
+                    f"corridor suppression {name}: 不标全局图"
+                    f"（strategy={self.strategy}）")
+        elif cat == "block_path" and self.speed_enabled:
+            # 路径上但可绕行：不降速，避免把“能绕”也拖慢
+            self._maybe_reset_speed()
+
+        # ---- 状态机：无论什么分类都要进状态（清除语义） ----
+        name, action, changed = self.state.apply(ev, cat)
+        if action in ("ignored_schema", "ignored_action"):
+            self.get_logger().warning(f"{name}: {action}")
             return
-        # block_path：正常补标记（规划器提前绕行）
-        self.get_logger().info(
-            f"分类 {name}: {cat} (conf={conf:.2f}, 段={segs}, 策略={strat})")
-        name, action = self.tracker.apply(ev)
-        if name is not None:
-            cur = self.tracker.piles.get(name, {})
+        if action.startswith("cleared_") or action == "delete":
+            if changed:
+                self.get_logger().info(
+                    f"撤销 {name}: {action}（活跃补丁 {self.state.active}）")
+            elif action == "delete":
+                self.get_logger().info(f"删除 {name}: 未被标记，无需撤销")
+        elif action in ("spawn", "move"):
+            cur = self.state.piles.get(name, {})
             self.get_logger().info(
                 f"补丁 {action} {name} -> ({cur.get('x', '-')}, "
-                f"{cur.get('y', '-')}) 活跃堆数 {len(self.tracker.piles)}")
+                f"{cur.get('y', '-')}) 活跃补丁 {self.state.active} "
+                f"(cat={cat}, conf={conf:.2f}, segs={segs})")
 
+    # ------------------------------------------------------------ publish
     def _publish(self):
-        if not self.tracker.piles:
-            return
-        pts = pile_cloud_points(self.tracker.piles, self.radius, self.ring,
+        self._maybe_reset_speed()
+        pts = pile_cloud_points(self.state.piles, self.radius, self.ring,
                                 self.z)
+        if not pts and not self.publish_empty:
+            return
         h = Header()
         h.frame_id = "map"
         h.stamp = self.get_clock().now().to_msg()
         self.pub.publish(point_cloud2.create_cloud_xyz32(h, pts))
+        # 持续发布 scale：限幅节点有 timeout，不能只发一次
+        self.speed_pub.publish(Float32(data=self._speed_scale))
 
 
 def main(args=None):
@@ -157,7 +233,7 @@ def main(args=None):
     node = ChangeCostmapPatcher()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         node.destroy_node()
