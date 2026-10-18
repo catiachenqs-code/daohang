@@ -74,7 +74,7 @@ class ChangeClassifier:
           category    : "block_path" | "block_corridor" | "off_path"
           confidence  : 0.0~1.0
           segments    : 受影响的路径段索引列表
-          strategy    : "patch" | "patch_slow" | "ignore"
+          strategy    : "patch" | "suppress" | "ignore"
         """
         tag = event.get("tag", "material_pile")
         action = event.get("action", "")
@@ -92,7 +92,7 @@ class ChangeClassifier:
         # 窄通道判定优先（门洞被封 = 唯一通路被堵）
         if self._in_corridor(x, y):
             segs = self._blocked_task_ids(x, y)
-            return ("block_corridor", 0.85, segs, "patch_slow")
+            return ("block_corridor", 0.85, segs, "suppress")
 
         # 路径阻挡判定
         segs = self._blocked_task_ids(x, y)

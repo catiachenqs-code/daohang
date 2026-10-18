@@ -9,8 +9,8 @@
       blind         盲补：所有 material_pile spawn/move 都标（复现旧 baseline）
       semantic_slow 分类器 + corridor 事件时发布 /navigation/speed_scale 降速
   - 新增 ``enable_tiering``：四臂对照建议关掉，避免重档稀疏标记混入；
-  - ``patch_slow`` 这个名字保留为兼容参数，但日志/文档统一叫
-    “corridor suppression”（抑制），只有 semantic_slow 才真的降速。
+  - 旧 ``patch_slow`` 已废弃；只有 ``semantic_slow`` 会发布
+    ``/navigation/speed_scale``。名字保留在历史日志里，不再作为参数值。
 
 数据流：
   /navigation/change_event (String JSON)

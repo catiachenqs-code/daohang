@@ -48,11 +48,11 @@ def test_block_path():
 
 
 def test_block_corridor():
-    """门洞内的事件 → block_corridor / patch_slow。"""
+    """门洞内的事件 → block_corridor / suppress。"""
     c = ChangeClassifier(PATROL, door_gaps=[DOOR])
     cat, conf, segs, strat = c.classify(ev(5.7, 3.35))
     assert cat == "block_corridor"
-    assert strat == "patch_slow"
+    assert strat == "suppress"
     assert len(segs) > 0  # 门洞挡多段
 
 
@@ -89,4 +89,4 @@ def test_corridor_priority():
     cat, _, _, strat = c.classify(ev(6.5, 3.4))
     # (6.5, 3.4) 距门洞中心 0.8m < half_width 1.0 → corridor
     assert cat == "block_corridor"
-    assert strat == "patch_slow"
+    assert strat == "suppress"
