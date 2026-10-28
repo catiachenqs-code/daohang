@@ -8,11 +8,12 @@
 exec > /tmp/heavy_smoke.log 2>&1
 OUT=${1:-/mnt/d/导航/experiments/2026-10-28_重档闭环/pile_extreme_rebuild}
 mkdir -p "$OUT"
-SCEN_YAML=$(ros2 pkg prefix ranger_mini_v3_navigation 2>/dev/null)/share/ranger_mini_v3_navigation/scenarios/pile_extreme.yaml
-TASK_YAML=$(ros2 pkg prefix ranger_mini_v3_navigation 2>/dev/null)/share/ranger_mini_v3_navigation/tasks/patrol_a.yaml
 
 source /opt/ros/humble/setup.bash
 source ~/ranger_ws/install/setup.bash
+# 注意：路径解析必须在 source 之后——全新 bash 的 PATH 没有 ros2
+SCEN_YAML=$(ros2 pkg prefix ranger_mini_v3_navigation)/share/ranger_mini_v3_navigation/scenarios/pile_extreme.yaml
+TASK_YAML=$(ros2 pkg prefix ranger_mini_v3_navigation)/share/ranger_mini_v3_navigation/tasks/patrol_a.yaml
 export FASTDDS_BUILTIN_TRANSPORTS=UDPv4 ROS_LOCALHOST_ONLY=1
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
 export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/opt/ros/humble/lib:${IGN_GAZEBO_SYSTEM_PLUGIN_PATH:-}
@@ -119,7 +120,8 @@ echo "=== 7) 收尾归档 ==="
 pkill -f "[r]ebuild_wpts_capture" 2>/dev/null
 pkill -f "[c]hange_costmap_patcher" 2>/dev/null
 cp /tmp/heavy_smoke.log /tmp/patcher.log /tmp/wpts_capture.log \
-   /tmp/rescan_update.log /tmp/rescan_timings.log /tmp/rebuild_wpts.txt \
+   /tmp/rescan_update.log /tmp/rescan_timings.log /tmp/map_reload.log \
+   /tmp/rebuild_wpts.txt \
    /tmp/scenario_extreme.log /tmp/patrol_rescan.log /tmp/slam_rescan.log \
    /tmp/nav.log "$OUT/" 2>/dev/null
 cp /home/<user>/lab_heavy_rebuild.pgm /home/<user>/lab_heavy_rebuild.yaml "$OUT/" 2>/dev/null

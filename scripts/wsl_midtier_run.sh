@@ -9,11 +9,12 @@ exec > /tmp/midtier_run.log 2>&1
 ARM=$1; OUT=${2:-/mnt/d/导航/experiments/2026-10-28_中档闭环/pile_mid_fresh}
 [ "$ARM" = "fresh" ] || { echo "用法: $0 fresh [out]（stale 臂用 wsl_eval_run.sh）"; exit 1; }
 mkdir -p "$OUT"
-SCEN_YAML=$(ros2 pkg prefix ranger_mini_v3_navigation 2>/dev/null)/share/ranger_mini_v3_navigation/scenarios/pile_mid.yaml
-TASK_YAML=$(ros2 pkg prefix ranger_mini_v3_navigation 2>/dev/null)/share/ranger_mini_v3_navigation/tasks/patrol_a.yaml
 
 source /opt/ros/humble/setup.bash
 source ~/ranger_ws/install/setup.bash
+# 注意：SCEN/TASK 路径解析必须在 source 之后——全新 bash 的 PATH 没有 ros2
+SCEN_YAML=$(ros2 pkg prefix ranger_mini_v3_navigation)/share/ranger_mini_v3_navigation/scenarios/pile_mid.yaml
+TASK_YAML=$(ros2 pkg prefix ranger_mini_v3_navigation)/share/ranger_mini_v3_navigation/tasks/patrol_a.yaml
 export FASTDDS_BUILTIN_TRANSPORTS=UDPv4 ROS_LOCALHOST_ONLY=1
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
 export IGN_GAZEBO_SYSTEM_PLUGIN_PATH=/opt/ros/humble/lib:${IGN_GAZEBO_SYSTEM_PLUGIN_PATH:-}
@@ -120,7 +121,7 @@ PYEOF
 
 echo "=== 8) 归档 ==="
 cp /tmp/midtier_run.log /tmp/rescan_update.log /tmp/rescan_timings.log \
-   /tmp/scenario_mid.log /tmp/patrol_rescan.log /tmp/slam_rescan.log \
-   /tmp/nav.log "$OUT/" 2>/dev/null
+   /tmp/map_reload.log /tmp/scenario_mid.log /tmp/patrol_rescan.log \
+   /tmp/slam_rescan.log /tmp/nav.log "$OUT/" 2>/dev/null
 cp /home/<user>/lab_mid_fresh.pgm /home/<user>/lab_mid_fresh.yaml "$OUT/" 2>/dev/null
 echo "MIDTIER_FRESH_DONE"

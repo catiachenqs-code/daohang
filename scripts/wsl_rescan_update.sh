@@ -44,6 +44,7 @@ fi
 
 echo "=== R1) AMCL 暂停（让出 map→odom） ==="
 bash "$RELOAD" amcl-pause
+tail -2 /tmp/map_reload.log
 step "amcl-pause"
 
 echo "=== R2) 配置 lifelong 加载底图并启动 ==="
@@ -121,13 +122,16 @@ step "区域扫描"
 
 echo "=== R5) 存图 + 停 SLAM ==="
 bash "$RELOAD" save "$SAVE_PREFIX" | tail -1
+tail -1 /tmp/map_reload.log
 pkill -f async_slam_toolbox; sleep 3
 echo "SLAM 已停（map→odom 交还 AMCL）"
 step "存图+停SLAM"
 
 echo "=== R6) 热换图 + AMCL 恢复 ==="
 bash "$RELOAD" hot-load "$SAVE_PREFIX" | tail -2
+tail -2 /tmp/map_reload.log
 bash "$RELOAD" amcl-resume-gt | tail -2
+tail -2 /tmp/map_reload.log
 sleep 8   # AMCL 收敛
 bash "$RELOAD" amcl-state
 step "热换图+恢复"
