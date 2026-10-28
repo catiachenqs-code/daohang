@@ -65,3 +65,51 @@ def test_move_replaces_not_appends():
     assert len(a.events) == 1
     assert (a.events[0]["x"], a.events[0]["y"]) == (6.6, 4.0)
     assert a.events[0]["action"] == "move"
+
+
+# ---------------- region_waypoints（2026-10-28 补：此前零覆盖） ----------------
+
+def test_waypoints_empty_without_events():
+    """无事件 → 无航点（重档未触发时不该有扫描任务）。"""
+    a = ChangeAssessor()
+    assert a.region_waypoints() == []
+
+
+def test_waypoints_grid_serpentine_exact():
+    """单事件：网格点位置、间距、蛇形顺序逐点断言。
+
+    事件 (9.0, 2.6)，房间内框 x[1.5,11.0] y[0.4,5.2]，margin=2.0
+    → 区域 x[7.0,11.0] y[0.6,4.6]；spacing=2 → x∈{8.0,10.0}, y∈{1.6,3.6}。
+    第 0 行左→右，第 1 行右→左（蛇形折返，少走回头路）。
+    """
+    a = ChangeAssessor()
+    a.add_event(ev("p", 9.0, 2.6))
+    wpts = a.region_waypoints(spacing=2.0)
+    assert wpts == [(8.0, 1.6), (10.0, 1.6), (10.0, 3.6), (8.0, 3.6)]
+
+
+def test_waypoints_clamped_to_room():
+    """事件贴角：航点不许越出房间内框。
+
+    注意只能断言内框本身——区域边界经 margin+clamp 取整后，航点可能
+    距内框不足 spacing/2（如 x=10.1 距 11.0 仅 0.9），这是网格取整的
+    既有行为，不是 bug；执行器侧的安全过滤负责避开已知障碍。
+    """
+    a = ChangeAssessor()
+    a.add_event(ev("p", 10.8, 5.0))
+    wpts = a.region_waypoints(spacing=2.0)
+    assert wpts  # 至少一个点
+    (rx_min, ry_min), (rx_max, ry_max) = a.room_bounds
+    for x, y in wpts:
+        assert rx_min < x < rx_max
+        assert ry_min < y < ry_max
+
+
+def test_waypoints_spacing_scales_count():
+    """spacing 减半 → 网格密度×4（区域重建时长与精度的调节旋钮）。"""
+    a = ChangeAssessor()
+    a.add_event(ev("p", 9.0, 2.6))
+    n2 = len(a.region_waypoints(spacing=2.0))
+    n1 = len(a.region_waypoints(spacing=1.0))
+    assert n2 == 4
+    assert n1 > n2 * 3   # 1.0 间距应显著更密（边界取整，不苛求正好 4 倍）

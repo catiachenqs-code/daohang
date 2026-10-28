@@ -19,6 +19,8 @@
     → 2Hz 发布 /change_patches (PointCloud2, map 系)
     → Nav2 两张 costmap 的 obstacle_layer_patch 消费
   semantic_slow 额外发布 /navigation/speed_scale (Float32) 给 cmd_vel 限幅节点。
+  重档触发时（enable_tiering）额外发布 /navigation/rebuild_waypoints
+  (PoseArray, map 系) 给重建执行器——无订阅者时零影响。
 
 A/B 开关：本节点不启动 = 增量层无源 = costmap 与 baseline 完全一致。
 """
@@ -28,6 +30,7 @@ import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, QoSHistoryPolicy, QoSReliabilityPolicy
+from geometry_msgs.msg import Pose, PoseArray
 from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py import point_cloud2
 from std_msgs.msg import Float32, Header, String
@@ -60,6 +63,7 @@ class ChangeCostmapPatcher(Node):
             "use_sim_time", rclpy.Parameter.Type.BOOL, True)])
         self.declare_parameter("event_topic", "/navigation/change_event")
         self.declare_parameter("patch_topic", "/change_patches")
+        self.declare_parameter("rebuild_topic", "/navigation/rebuild_waypoints")
         self.declare_parameter("speed_topic", "/navigation/speed_scale")
         self.declare_parameter("publish_hz", 2.0)
         self.declare_parameter("pile_radius", 0.29)     # rebar_mesh 半宽实测
@@ -108,6 +112,12 @@ class ChangeCostmapPatcher(Node):
                        history=QoSHistoryPolicy.KEEP_LAST))
         self.speed_pub = self.create_publisher(
             Float32, self.get_parameter("speed_topic").value, 10)
+        # 重档航点 PoseArray：与 /change_patches 同款 2Hz 持续发布模式，
+        # 晚启动的执行器也能收到（2026-10-28 接执行器）
+        self.rebuild_pub = self.create_publisher(
+            PoseArray, self.get_parameter("rebuild_topic").value,
+            QoSProfile(depth=5, reliability=QoSReliabilityPolicy.RELIABLE,
+                       history=QoSHistoryPolicy.KEEP_LAST))
         self.create_subscription(
             String, self.get_parameter("event_topic").value,
             self._on_event, 10)
@@ -169,7 +179,9 @@ class ChangeCostmapPatcher(Node):
                     self.rebuild_waypoints = self.assessor.region_waypoints()
                     self.get_logger().info(
                         f"重档 {region}: 稀疏标记 ring={self.ring}，"
-                        f"生成 {len(self.rebuild_waypoints)} 个重建航点")
+                        f"生成 {len(self.rebuild_waypoints)} 个重建航点，"
+                        f"发布 {self.get_parameter('rebuild_topic').value}")
+                    self._publish_rebuild()
 
         # ---- 分类：盲补 vs 语义 ----
         if self.strategy == "blind":
@@ -214,8 +226,23 @@ class ChangeCostmapPatcher(Node):
                 f"(cat={cat}, conf={conf:.2f}, segs={segs})")
 
     # ------------------------------------------------------------ publish
+    def _publish_rebuild(self):
+        """重档重建航点 → PoseArray（map 系，无朝向语义，orientation.w=1）。"""
+        pa = PoseArray()
+        pa.header.frame_id = "map"
+        pa.header.stamp = self.get_clock().now().to_msg()
+        for x, y in self.rebuild_waypoints:
+            p = Pose()
+            p.position.x = float(x)
+            p.position.y = float(y)
+            p.orientation.w = 1.0
+            pa.poses.append(p)
+        self.rebuild_pub.publish(pa)
+
     def _publish(self):
         self._maybe_reset_speed()
+        if self.rebuild_waypoints:
+            self._publish_rebuild()
         pts = pile_cloud_points(self.state.piles, self.radius, self.ring,
                                 self.z)
         if not pts and not self.publish_empty:

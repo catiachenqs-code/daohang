@@ -1,0 +1,19 @@
+# 中档 lifelong 冒烟专用（2026-10-28）：单个竖放料堆真实 spawn 进 Gazebo，
+# 验证 slam_toolbox lifelong 能把"新出现的障碍"吸收进底图。
+# 位姿选 (5.9, 2.4)：开阔地、离巡逻直线航迹约 1m——激光 10-20m 量程内必然可见，
+# 又不会挡住 P 控制巡逻器的直线段（放门洞会撞/卡，见 2026-10-28 冒烟重写说明）。
+# 竖放（roll=π/2, z=0.288）而不是平放：竖放网格高 0.576m，任何激光高度平面
+# 都必然扫到，消除"平放 17mm 高、激光平面可能扫空"的疑点（与上游世界
+# rebar_vertical (2.8,4.75) 同款位姿约定）。
+scenario:
+  id: pile_lifelong_scan_001
+  description: "中档冒烟-出现方向：1 个竖放料堆 spawn 在巡逻可见的开阔地"
+  world: laboratory
+  hold_after_last: 5.0
+events:
+  - t: 5.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_scan_1
+    pose: [5.9, 2.4, 0.288, 1.5707963, 0.0, 0.0]
+    tag: material_pile

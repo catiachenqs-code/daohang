@@ -1,0 +1,50 @@
+# 中档场景（2026-10-28）：5 个活跃 spawn 聚在东区作业带，验证 mid 档
+# （ChangeAssessor 事件数 4~7 且影响面积 ≤30%；本场景 bbox+1m ≈ 10.2/45.6
+# = 22%，不误触重档面积线）。
+# 聚簇约束是刻意的：事件散布全房会让外接矩形+边距超过 30% 面积 → 误判
+# 重档。语义 = "一批新料运进同一作业区"，与 extreme（满场 10 事件）形成
+# 档位梯度。堆中心间距均 ≥0.75m（料堆宽 0.576m，防 spawn 重叠碰撞）。
+# 位置贴 patrol_a 的 g2(8.0,4.4)→g3(9.8,1.3) 直线段：m2 距线 ~0.07m
+# （挡路），m3/m4/m5 距 0.3~0.6m（贴路），m1 距 0.8m（边缘）——旧图规划
+# 会直插堆群，新图应提前绕行；东西两侧均有 ≥1.2m 绕行走廊。
+# 全部竖放（roll=π/2, z=0.288）：激光平面必然可见（同 pile_heavy 的 h2）。
+scenario:
+  id: pile_mid_001
+  description: "中档变化：5 个竖放料堆聚簇出现在东区作业带"
+  world: laboratory
+  hold_after_last: 90.0
+events:
+  - t: 15.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_m1
+    pose: [8.5, 1.9, 0.288, 1.5707963, 0.0, 0.0]
+    tag: material_pile
+
+  - t: 25.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_m2
+    pose: [9.3, 2.3, 0.288, 1.5707963, 0.0, 0.0]
+    tag: material_pile
+
+  - t: 35.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_m3
+    pose: [8.6, 2.7, 0.288, 1.5707963, 0.0, 0.0]
+    tag: material_pile
+
+  - t: 45.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_m4
+    pose: [9.4, 3.1, 0.288, 1.5707963, 0.0, 0.0]
+    tag: material_pile
+
+  - t: 55.0
+    action: spawn
+    model: rebar_mesh_5x5
+    name: pile_m5
+    pose: [8.8, 3.5, 0.288, 1.5707963, 0.0, 0.0]
+    tag: material_pile

@@ -1,0 +1,12 @@
+# 中档 lifelong 冒烟专用（2026-10-28）：删除 pile_lifelong_scan.yaml 生成的
+# 同名料堆，验证 lifelong 对"障碍消失"的擦除行为（结果只记录不判死——
+# slam_toolbox lifelong 对删除残影的处理本来是未知项，冒烟目的就是量出它）。
+scenario:
+  id: pile_lifelong_scan_del_001
+  description: "中档冒烟-消失方向：删除同名料堆"
+  world: laboratory
+  hold_after_last: 5.0
+events:
+  - t: 5.0
+    action: delete
+    name: pile_scan_1

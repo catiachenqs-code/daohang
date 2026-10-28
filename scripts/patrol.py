@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""航点巡逻驱动器 v2：订阅真值里程计，P 控制发 /cmd_vel 依次走航点。
+"""航点巡逻驱动器 v3：订阅里程计，P 控制发 /cmd_vel 依次走航点。
 
+v3 改动（2026-10-28）：
+  - /odom 兜底：同时订阅 /ground_truth/odom 与 /odom（仿真里两者恒等），
+    谁有消息用谁——2026-10-14 中档冒烟第 2/3 轮死于真值话题数据面断流，
+    双订阅消掉这一失败模式；心跳与断流探针带来源标注
 v2 改动：
   - 心跳日志（含位姿/目标/指令），无论走到哪一步每5s必打一行
   - 旋转卡死诊断：持续大航向差时打印 ROTATION_STUCK（方向符号问题的活证据）
   - 全部 print 立即 flush；从 Linux 家目录运行（避开 /mnt 9p 抖动）
 """
 import math
+import sys
 import time
 
 import rclpy
@@ -24,6 +29,34 @@ WPTS = [
     (10.4, 2.0), (9.5, 3.0),
     (2.3, 2.4),
 ]
+
+
+def parse_waypoints(argv):
+    """--waypoints "x1,y1;x2,y2;..."（中/重档扫描航点，2026-10-28）。
+
+    解析失败返回 None（退回默认全房 WPTS），不让拼写错误静默吞掉航点——
+    解析出空列表时 raise，因为"零航点扫描"必然是调用侧 bug。
+    """
+    if "--waypoints" not in argv:
+        return None
+    i = argv.index("--waypoints")
+    if i + 1 >= len(argv):
+        raise SystemExit("--waypoints 需要一个参数")
+    wpts = []
+    try:
+        for pair in argv[i + 1].split(";"):
+            xs, ys = pair.split(",")
+            wpts.append((float(xs), float(ys)))
+    except ValueError as e:
+        raise SystemExit(f"--waypoints 格式非法（应为 x,y;x,y）：{e}")
+    if not wpts:
+        raise SystemExit("--waypoints 解析出 0 个航点")
+    return wpts
+
+
+CLI_WPTS = parse_waypoints(sys.argv[1:])
+if CLI_WPTS:
+    WPTS = CLI_WPTS   # 模块级重绑定：闭包读全局名，天然生效
 
 V = 0.18
 W_ANG = 0.35
@@ -47,11 +80,16 @@ def main():
         "done": False,
     }
 
-    def on_odom(m):
+    def on_odom(m, src):
         p = m.pose.pose
         st["pose"] = (p.position.x, p.position.y, yaw_of(p.orientation))
+        st["src"] = src
+        st["last_msg"] = time.monotonic()
 
-    node.create_subscription(Odometry, "/ground_truth/odom", on_odom, 10)
+    node.create_subscription(Odometry, "/ground_truth/odom",
+                             lambda m: on_odom(m, "gt"), 10)
+    node.create_subscription(Odometry, "/odom",
+                             lambda m: on_odom(m, "odom"), 10)
 
     def heartbeat(tag):
         now = time.monotonic()
@@ -60,8 +98,12 @@ def main():
             p = st["pose"]
             ps = f"({p[0]:.2f},{p[1]:.2f},{p[2]:+.2f})" if p else "无"
             tgt = WPTS[min(st["i"], len(WPTS) - 1)]
-            print(f"[hb] {tag} 位姿{ps} WP{st['i']}{tgt} 已发{st['pub_cnt']}",
+            src = st.get("src", "-")
+            print(f"[hb] {tag} 位姿{ps}({src}) WP{st['i']}{tgt} 已发{st['pub_cnt']}",
                   flush=True)
+            if p and now - st.get("last_msg", now) > 5.0:
+                print(f"[probe] 里程计断流 {now - st['last_msg']:.1f}s"
+                      f"（最后来源 {src}）", flush=True)
 
     def tick():
         if st["done"]:
@@ -80,6 +122,8 @@ def main():
         if st["i"] >= len(WPTS):
             pub.publish(Twist())
             print("[patrol] PATROL_DONE", flush=True)
+            if CLI_WPTS:
+                print("[patrol] REBUILD_DONE", flush=True)
             st["done"] = True
             rclpy.shutdown()
             return
