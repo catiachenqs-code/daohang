@@ -1,0 +1,11 @@
+# M2 验证专用单目标任务（2026-11-11）：地图回写 + AMCL 编舞验证后，
+# 用一个常规目标证明"热换图 + 暂停/恢复后导航链路完好"。
+tasks:
+  run_id: m2_probe_001
+  goal_frame: map
+  goal_tolerance: 0.15
+  default_timeout: 120.0
+  items:
+    - id: g1_west_mid
+      pose: [3.5, 3.2, 0.0]
+      timeout: 120.0

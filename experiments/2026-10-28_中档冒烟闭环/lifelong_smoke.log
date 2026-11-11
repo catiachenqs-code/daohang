@@ -1,0 +1,28 @@
+=== 1) 清场 ===
+=== 2) 起仿真（无头） ===
+仿真就绪
+CMDVEL_UP
+=== 3) 起 lifelong 建图（从零，不加载底图，保持冒烟自包含） ===
+LIFELONG_UP
+=== 4) 巡逻1：建底图 ===
+巡逻完成(patrol1.log)
+/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 73:   937 Killed                  setsid python3 -u ~/patrol.py > /tmp/$1 2>&1
+=== 5) 真实注入料堆（scenario_runner，Gazebo 实体级） ===
+SPAWN_RUNNER_LOG_UNCLEAR(看scen_spawn.log，地图断言仍是最终裁判)
+=== 6) 巡逻2：吸收变化 ===
+巡逻完成(patrol2.log)
+=== 7) 存图 + 出现方向断言（判死项） ===
+[INFO] [1793191944.415108764] [map_saver]: Destroying
+/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 87:  1257 Killed                  setsid python3 -u ~/patrol.py > /tmp/$1 2>&1
+图幅202x92 occ=608 free=16544 unk=1432
+正对照: 隔断墙(5.7,1.8)=205 空地(4.0,3.0)=254 | 料堆(5.9,2.4) 3x3占据=0/9
+覆盖探针: patrol2 心跳 119 条，料堆2.5m内 105 条
+PROBE_FAIL: 探针未自证(wall=205 floor=254 cover=105) —— 按守则第零节，先怀疑测量再怀疑吸收
+=== 8) 真实删除料堆 ===
+删除指令已发
+=== 9) 巡逻3 + 消失方向记录（只记录不判死） ===
+巡逻完成(patrol3.log)
+[INFO] [1793192796.129355993] [map_saver]: Destroying
+/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 143:  1969 Killed                  setsid python3 -u ~/patrol.py > /tmp/$1 2>&1
+MAP_DELETE_RESULT: 已消图（该格回到自由/未知）
+=== 10) 归档（防 wsl --shutdown 丢 /tmp） ===

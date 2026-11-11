@@ -1,0 +1,178 @@
+[INFO] [launch]: All log files can be found below /home/<user>/.ros/log/2026-10-28-20-36-30-162036-<host>-592
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [simulation_supervisor.py-1]: process started with pid [595]
+[INFO] [launch.user]: Gazebo ready; starting laboratory nodes.
+[simulation_supervisor.py-1] SIMULATION_GUARD_READY
+[INFO] [robot_state_publisher-2]: process started with pid [618]
+[INFO] [xacro-3]: process started with pid [620]
+[INFO] [parameter_bridge-4]: process started with pid [622]
+[INFO] [parameter_bridge-5]: process started with pid [624]
+[INFO] [scan_republisher.py-6]: process started with pid [626]
+[INFO] [ground_truth_odom.py-7]: process started with pid [628]
+[parameter_bridge-4] [INFO] [1793190993.130654498] [clock_bridge]: Creating GZ->ROS Bridge: [/world/laboratory/clock (gz.msgs.Clock) -> /world/laboratory/clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[INFO] [xacro-3]: process has finished cleanly [pid 620]
+[INFO] [ros2-8]: process started with pid [676]
+[robot_state_publisher-2] [WARN] [1793190993.168351695] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1793190993.168543342] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1793190993.168691219] [robot_state_publisher]: got segment d435_link
+[robot_state_publisher-2] [INFO] [1793190993.168700564] [robot_state_publisher]: got segment fl_steering_link
+[robot_state_publisher-2] [INFO] [1793190993.168704912] [robot_state_publisher]: got segment fl_wheel_link
+[robot_state_publisher-2] [INFO] [1793190993.168708960] [robot_state_publisher]: got segment fr_steering_link
+[robot_state_publisher-2] [INFO] [1793190993.168712477] [robot_state_publisher]: got segment fr_wheel_link
+[robot_state_publisher-2] [INFO] [1793190993.168715785] [robot_state_publisher]: got segment mid360_mast
+[robot_state_publisher-2] [INFO] [1793190993.168719507] [robot_state_publisher]: got segment rl_steering_link
+[robot_state_publisher-2] [INFO] [1793190993.168722812] [robot_state_publisher]: got segment rl_wheel_link
+[robot_state_publisher-2] [INFO] [1793190993.168726226] [robot_state_publisher]: got segment rr_steering_link
+[robot_state_publisher-2] [INFO] [1793190993.168730044] [robot_state_publisher]: got segment rr_wheel_link
+[robot_state_publisher-2] [INFO] [1793190993.168733518] [robot_state_publisher]: got segment rslidar
+[robot_state_publisher-2] [INFO] [1793190993.168736965] [robot_state_publisher]: got segment tool_camera_link
+[robot_state_publisher-2] [INFO] [1793190993.168740426] [robot_state_publisher]: got segment tool_camera_optical_frame
+[robot_state_publisher-2] [INFO] [1793190993.168744246] [robot_state_publisher]: got segment tool_camera_sensor_link
+[robot_state_publisher-2] [INFO] [1793190993.168747951] [robot_state_publisher]: got segment tying_tool_link
+[robot_state_publisher-2] [INFO] [1793190993.168751565] [robot_state_publisher]: got segment tying_tool_tcp
+[robot_state_publisher-2] [INFO] [1793190993.168754896] [robot_state_publisher]: got segment tying_tool_tip
+[robot_state_publisher-2] [INFO] [1793190993.168758196] [robot_state_publisher]: got segment xMateCR7_base
+[robot_state_publisher-2] [INFO] [1793190993.168761841] [robot_state_publisher]: got segment xMateCR7_link1
+[robot_state_publisher-2] [INFO] [1793190993.168765028] [robot_state_publisher]: got segment xMateCR7_link2
+[robot_state_publisher-2] [INFO] [1793190993.168768380] [robot_state_publisher]: got segment xMateCR7_link3
+[robot_state_publisher-2] [INFO] [1793190993.168771504] [robot_state_publisher]: got segment xMateCR7_link4
+[robot_state_publisher-2] [INFO] [1793190993.168774760] [robot_state_publisher]: got segment xMateCR7_link5
+[robot_state_publisher-2] [INFO] [1793190993.168777957] [robot_state_publisher]: got segment xMateCR7_link6
+[scan_republisher.py-6] [INFO] [1793190993.515406768] [scan_republisher]: Republishing /scan_raw → /scan (frame_id → rslidar + monotonic timestamps)
+[ground_truth_odom.py-7] [INFO] [1793190993.601545880] [ground_truth_odom]: Stable Gazebo odometry: /ground_truth/odom -> /odom + TF
+[ros2-8] [INFO] [1793190993.635562218] [ros_gz_sim]: Requested creation of entity.
+[ros2-8] [INFO] [1793190993.635900782] [ros_gz_sim]: OK creation of entity.
+[INFO] [ros2-8]: process has finished cleanly [pid 676]
+[INFO] [spawner-9]: process started with pid [718]
+[parameter_bridge-5] [INFO] [1793190994.134537345] [sensor_bridge]: Creating GZ->ROS Bridge: [/world/laboratory/model/ranger_mini_v3/link/base_link/sensor/rslidar/scan (gz.msgs.LaserScan) -> /scan_raw (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.137771327] [sensor_bridge]: Creating GZ->ROS Bridge: [/world/laboratory/model/ranger_mini_v3/link/base_link/sensor/d435_color/image (gz.msgs.Image) -> /color/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.138887494] [sensor_bridge]: Creating GZ->ROS Bridge: [/world/laboratory/model/ranger_mini_v3/link/base_link/sensor/d435_color/camera_info (gz.msgs.CameraInfo) -> /color/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.139940226] [sensor_bridge]: Creating GZ->ROS Bridge: [/world/laboratory/model/ranger_mini_v3/link/base_link/sensor/d435_depth/depth_image (gz.msgs.Image) -> /depth/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.140987230] [sensor_bridge]: Creating GZ->ROS Bridge: [/world/laboratory/model/ranger_mini_v3/link/base_link/sensor/d435_depth/camera_info (gz.msgs.CameraInfo) -> /depth/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.143362544] [sensor_bridge]: Creating GZ->ROS Bridge: [/tool_camera/color/image_raw (gz.msgs.Image) -> /tool_camera/color/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.145197350] [sensor_bridge]: Creating GZ->ROS Bridge: [/tool_camera/color/camera_info (gz.msgs.CameraInfo) -> /tool_camera/color/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.145731412] [sensor_bridge]: Creating GZ->ROS Bridge: [/tool_camera/depth/image_raw (gz.msgs.Image) -> /tool_camera/depth/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.148442431] [sensor_bridge]: Creating GZ->ROS Bridge: [/tool_camera/depth/camera_info (gz.msgs.CameraInfo) -> /tool_camera/depth/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.149769696] [sensor_bridge]: Creating GZ->ROS Bridge: [/model/ranger_mini_v3/odometry (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.154633150] [sensor_bridge]: Creating ROS->GZ Bridge: [/model/ranger_mini_v3/joint/fl_wheel_joint/cmd_vel (std_msgs/msg/Float64) -> /model/ranger_mini_v3/joint/fl_wheel_joint/cmd_vel (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.156515749] [sensor_bridge]: Creating ROS->GZ Bridge: [/model/ranger_mini_v3/joint/fr_wheel_joint/cmd_vel (std_msgs/msg/Float64) -> /model/ranger_mini_v3/joint/fr_wheel_joint/cmd_vel (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.157824935] [sensor_bridge]: Creating ROS->GZ Bridge: [/model/ranger_mini_v3/joint/rl_wheel_joint/cmd_vel (std_msgs/msg/Float64) -> /model/ranger_mini_v3/joint/rl_wheel_joint/cmd_vel (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1793190994.158830072] [sensor_bridge]: Creating ROS->GZ Bridge: [/model/ranger_mini_v3/joint/rr_wheel_joint/cmd_vel (std_msgs/msg/Float64) -> /model/ranger_mini_v3/joint/rr_wheel_joint/cmd_vel (gz.msgs.Double)] (Lazy 0)
+[simulation_supervisor.py-1] [1;33mWarning [parser_urdf.cc:1217][0m Attribute value string not set
+[spawner-9] [INFO] [1793190994.340416845] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[simulation_supervisor.py-1] [INFO] [1793190994.436446019] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_state_publisher
+[simulation_supervisor.py-1] [INFO] [1793190994.436524977] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_description
+[simulation_supervisor.py-1] [INFO] [1793190994.840617263] [gz_ros2_control]: connected to service!! robot_state_publisher asking for robot_description
+[simulation_supervisor.py-1] [INFO] [1793190994.843330995] [gz_ros2_control]: Received URDF from param server
+[simulation_supervisor.py-1] [INFO] [1793190994.859405386] [gz_ros2_control]: The position_proportional_gain has been set to: 0.1
+[simulation_supervisor.py-1] [INFO] [1793190994.860152249] [gz_ros2_control]: Loading joint: fl_steering_joint
+[simulation_supervisor.py-1] [INFO] [1793190994.860203191] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.860213955] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860221927] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.860228843] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.860234476] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860281516] [gz_ros2_control]: Loading joint: fr_steering_joint
+[simulation_supervisor.py-1] [INFO] [1793190994.860290203] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.860641109] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860778875] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.860801061] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.860806467] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860853351] [gz_ros2_control]: Loading joint: rl_steering_joint
+[simulation_supervisor.py-1] [INFO] [1793190994.860860248] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.860865189] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860870186] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.860874180] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.860878382] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860903427] [gz_ros2_control]: Loading joint: rr_steering_joint
+[simulation_supervisor.py-1] [INFO] [1793190994.860908456] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.860912517] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860916390] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.860920425] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.860924382] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860944098] [gz_ros2_control]: Loading joint: fl_wheel_joint
+[simulation_supervisor.py-1] [INFO] [1793190994.860950385] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.860954820] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860968602] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.860972571] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.860984216] [gz_ros2_control]: Loading joint: fr_wheel_joint
+[simulation_supervisor.py-1] [INFO] [1793190994.860989284] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.860993082] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.860996897] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.861001080] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.861013378] [gz_ros2_control]: Loading joint: rl_wheel_joint
+[simulation_supervisor.py-1] [INFO] [1793190994.861063554] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.861071205] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.861077077] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.861081557] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.861534611] [gz_ros2_control]: Loading joint: rr_wheel_joint
+[simulation_supervisor.py-1] [INFO] [1793190994.861726666] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.861742648] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.861752270] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.861761209] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.861814299] [gz_ros2_control]: Loading joint: joint1
+[simulation_supervisor.py-1] [INFO] [1793190994.861825939] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.861834915] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.861859413] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.861867244] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.861875142] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862341254] [gz_ros2_control]: Loading joint: joint2
+[simulation_supervisor.py-1] [INFO] [1793190994.862384909] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.862396460] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862517661] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.862531854] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.862543113] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862663362] [gz_ros2_control]: Loading joint: joint3
+[simulation_supervisor.py-1] [INFO] [1793190994.862688524] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.862694530] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862699781] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.862704414] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.862759858] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862790903] [gz_ros2_control]: Loading joint: joint4
+[simulation_supervisor.py-1] [INFO] [1793190994.862796769] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.862801847] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862806853] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.862812013] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.862816637] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862840655] [gz_ros2_control]: Loading joint: joint5
+[simulation_supervisor.py-1] [INFO] [1793190994.862846228] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.862852147] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862860486] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.862865735] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.862870921] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862913363] [gz_ros2_control]: Loading joint: joint6
+[simulation_supervisor.py-1] [INFO] [1793190994.862918615] [gz_ros2_control]: 	State:
+[simulation_supervisor.py-1] [INFO] [1793190994.862923346] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.862927980] [gz_ros2_control]: 		 velocity
+[simulation_supervisor.py-1] [INFO] [1793190994.862932343] [gz_ros2_control]: 	Command:
+[simulation_supervisor.py-1] [INFO] [1793190994.862937104] [gz_ros2_control]: 		 position
+[simulation_supervisor.py-1] [INFO] [1793190994.863140998] [resource_manager]: Initialize hardware 'GazeboSimSystem' 
+[simulation_supervisor.py-1] [INFO] [1793190994.863245150] [resource_manager]: Successful initialization of hardware 'GazeboSimSystem'
+[simulation_supervisor.py-1] [INFO] [1793190994.863303231] [resource_manager]: 'configure' hardware 'GazeboSimSystem' 
+[simulation_supervisor.py-1] [INFO] [1793190994.863307866] [gz_ros2_control]: System Successfully configured!
+[simulation_supervisor.py-1] [INFO] [1793190994.863318296] [resource_manager]: Successful 'configure' of hardware 'GazeboSimSystem'
+[simulation_supervisor.py-1] [INFO] [1793190994.863327444] [resource_manager]: 'activate' hardware 'GazeboSimSystem' 
+[simulation_supervisor.py-1] [INFO] [1793190994.863336289] [resource_manager]: Successful 'activate' of hardware 'GazeboSimSystem'
+[simulation_supervisor.py-1] [INFO] [1793190994.863342375] [gz_ros2_control]: Loading controller_manager
+[simulation_supervisor.py-1] [INFO] [1793190995.102838815] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-9] [INFO] [1793190995.136506827] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[simulation_supervisor.py-1] [INFO] [1793190995.139024934] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[simulation_supervisor.py-1] [INFO] [1793190995.139412802] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-9] [INFO] [1793190995.168472391] [spawner_joint_state_broadcaster]: [96mSetting controller param "params_file" to "['/home/<user>/ranger_ws/install/ranger_mini_v3_gazebo/share/ranger_mini_v3_gazebo/config/gazebo_controllers.yaml']" for [1msteering_position_controller[0m
+[simulation_supervisor.py-1] [INFO] [1793190995.174603301] [controller_manager]: Loading controller 'steering_position_controller'
+[spawner-9] [INFO] [1793190995.204042570] [spawner_joint_state_broadcaster]: [94mLoaded [1msteering_position_controller[0m
+[simulation_supervisor.py-1] [INFO] [1793190995.204518963] [controller_manager]: Configuring controller 'steering_position_controller'
+[simulation_supervisor.py-1] [INFO] [1793190995.206203725] [steering_position_controller]: configure successful
+[spawner-9] [INFO] [1793190995.216871733] [spawner_joint_state_broadcaster]: [96mSetting controller param "params_file" to "['/home/<user>/ranger_ws/install/ranger_mini_v3_gazebo/share/ranger_mini_v3_gazebo/config/gazebo_controllers.yaml']" for [1marm_group_controller[0m
+[simulation_supervisor.py-1] [INFO] [1793190995.222586794] [controller_manager]: Loading controller 'arm_group_controller'
+[spawner-9] [INFO] [1793190995.260399026] [spawner_joint_state_broadcaster]: [94mLoaded [1marm_group_controller[0m
+[simulation_supervisor.py-1] [INFO] [1793190995.260965823] [controller_manager]: Configuring controller 'arm_group_controller'
+[simulation_supervisor.py-1] [INFO] [1793190995.261250657] [arm_group_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[simulation_supervisor.py-1] [INFO] [1793190995.261330631] [arm_group_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[simulation_supervisor.py-1] [INFO] [1793190995.261381796] [arm_group_controller]: Using 'splines' interpolation method.
+[simulation_supervisor.py-1] [INFO] [1793190995.263445181] [arm_group_controller]: Controller state will be published at 50.00 Hz.
+[simulation_supervisor.py-1] [INFO] [1793190995.266752780] [arm_group_controller]: Action status changes will be monitored at 20.00 Hz.
+[simulation_supervisor.py-1] [WARN] [1793190995.797276995] [gz_ros2_control]:  Desired controller update period (0.02 s) is slower than the gazebo simulation period (0.005 s).
+[simulation_supervisor.py-1] [INFO] [1793190997.435880981] [steering_position_controller]: activate successful
+[spawner-9] [INFO] [1793191000.714588750] [spawner_joint_state_broadcaster]: [92mConfigured and activated all the parsed controllers list : ['joint_state_broadcaster', 'steering_position_controller', 'arm_group_controller']![0m
+[INFO] [spawner-9]: process has finished cleanly [pid 718]
+[parameter_bridge-5] [INFO] [1793191015.588317442] [sensor_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
