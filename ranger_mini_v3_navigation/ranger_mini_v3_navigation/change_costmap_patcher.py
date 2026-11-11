@@ -57,10 +57,10 @@ class ChangeCostmapPatcher(Node):
 
     def __init__(self):
         super().__init__("change_costmap_patcher")
-        # 栈内全仿真时钟：本节点不设 use_sim_time 的话，点云时间戳是墙钟
-        # （与 TF 缓冲差几个数量级）→ 变换查询静默丢弃全部观测
-        self.set_parameters([rclpy.parameter.Parameter(
-            "use_sim_time", rclpy.Parameter.Type.BOOL, True)])
+        # 时钟域决定点云时间戳与 TF 缓冲是否同域：不设 use_sim_time 的
+        # 话点云是墙钟时间戳（与仿真 TF 缓冲差几个数量级）→ 变换查询静默
+        # 丢弃全部观测。仿真默认 true；实车（无 /clock）从 launch 传 false。
+        self.declare_parameter("use_sim_time", True)
         self.declare_parameter("event_topic", "/navigation/change_event")
         self.declare_parameter("patch_topic", "/change_patches")
         self.declare_parameter("rebuild_topic", "/navigation/rebuild_waypoints")
@@ -75,6 +75,11 @@ class ChangeCostmapPatcher(Node):
         self.declare_parameter("corridor_speed_scale", 0.5)
         self.declare_parameter("corridor_hold_s", 0.0)   # 0 = 保持到进程结束
         self.declare_parameter("publish_empty", True)
+        # 实车移植（2026-10-28）：任务航点/门洞/出生点参数化，默认=仿真
+        # lab 世界坐标（仿真 launch 不传 → 行为不变）；实车按实测场地传。
+        self.declare_parameter("task_goals", [list(g) for g in _TASK_GOALS])
+        self.declare_parameter("door_gaps", [list(g) for g in _DOOR_GAPS])
+        self.declare_parameter("spawn_point", [2.3, 2.4])
 
         self.strategy = str(self.get_parameter("strategy").value)
         if self.strategy not in _STRATEGIES:
@@ -95,7 +100,11 @@ class ChangeCostmapPatcher(Node):
 
         self.state = PatchState(
             tuple(self.get_parameter("enabled_tags").value))
-        self.classifier = make_classifier(_TASK_GOALS, door_gaps=_DOOR_GAPS)
+        self.classifier = make_classifier(
+            [tuple(map(float, g)) for g in self.get_parameter("task_goals").value],
+            door_gaps=[tuple(map(float, g))
+                       for g in self.get_parameter("door_gaps").value],
+            spawn=tuple(map(float, self.get_parameter("spawn_point").value)))
         # 三档：默认关闭；打开时只影响重档稀疏标记，不改变“标不标”的决策。
         self.assessor = ChangeAssessor(heavy_event_threshold=8)
         self.current_tier = "light"

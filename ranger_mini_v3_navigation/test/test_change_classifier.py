@@ -82,6 +82,17 @@ def test_make_classifier():
     assert 0 in segs
 
 
+def test_make_classifier_custom_spawn():
+    """实车移植：spawn 参数可传实车出发位（缺省仍是仿真出生点）。"""
+    c = make_classifier(GOALS, door_gaps=[DOOR], spawn=(0.0, 0.0))
+    assert c.patrol[0] == (0.0, 0.0)
+    assert len(c.patrol) == 5
+    # 实车出生点附近的事件挡段 0（spawn→g1 段）
+    cat, _, segs, _ = c.classify(ev(0.1, 0.1))
+    assert 0 in segs
+    assert cat == "block_path"
+
+
 def test_corridor_priority():
     """门洞内的事件即使不挡路径段也应归 corridor（窄通道优先）。"""
     c = ChangeClassifier(PATROL, door_gaps=[DOOR])

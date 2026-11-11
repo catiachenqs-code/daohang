@@ -102,8 +102,11 @@ class ChangeClassifier:
         return ("off_path", 0.75, [], "ignore")
 
 
-def make_classifier(task_goals, door_gaps=None):
-    """工厂：从任务目标列表构造分类器（自动加出生点为路径起点）。"""
-    spawn = (2.3, 2.4)  # 上游仿真的出生点
-    patrol = [spawn] + [(float(g[0]), float(g[1])) for g in task_goals]
+def make_classifier(task_goals, door_gaps=None, spawn=(2.3, 2.4)):
+    """工厂：从任务目标列表构造分类器（自动加出生点为路径起点）。
+
+    spawn 默认是上游仿真的出生点；实车换场地时由 patcher 的
+    spawn_point 参数传入实车出发位（起点错 → 路径段错 → block_path 误判）。
+    """
+    patrol = [tuple(spawn)] + [(float(g[0]), float(g[1])) for g in task_goals]
     return ChangeClassifier(patrol, door_gaps=door_gaps)
