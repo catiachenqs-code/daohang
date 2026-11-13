@@ -1,19 +1,28 @@
 #!/bin/bash
-# 夜批状态探针（2026-11-12）：守则四——复杂命令走脚本文件，防 wsl 中继吃 $/引号
+# 夜批 v2 状态探针（2026-11-13 起，看门狗专用）：
+# 守则四——复杂命令一律走脚本文件（内联 wsl 命令的 $ 与引号会被中继吃掉）。
 D=/mnt/d/导航
-echo "== 夜批进程 =="
-pgrep -af "night_1111" | grep -v "pgrep" || echo "(无 night_1111 匹配)"
-echo "== 冒烟/巡逻进程 =="
-pgrep -c gazebo
-pgrep -cf "patrol.py" || echo "patrol=0"
-echo "== patrol1 最新心跳与新鲜度 =="
-tail -2 /tmp/patrol1.log 2>/dev/null
-stat -c "%n mtime: %y" /tmp/patrol1.log /tmp/night_1111.log 2>/dev/null
-echo "== night log 尾 3 行 =="
-tail -3 /tmp/night_1111.log 2>/dev/null
-echo "== state.txt =="
-cat "$D/experiments/2026-11-11_夜批/state.txt" 2>/dev/null || echo "(空)"
-echo "== smoke log 尾 2 行 =="
-tail -2 /tmp/lifelong_smoke.log 2>/dev/null
+echo "== 夜批v2进程 =="
+pgrep -af "night2_1112" | grep -v pgrep || echo "(无)"
+echo "== four_arm 各臂完成轮（console.log 含 EVAL_RUN_DONE） =="
+for arm in none blind slow suppress; do
+    n=0
+    for c in "$D/experiments/four_arm/$arm"/run_*/console.log; do
+        [ -f "$c" ] && grep -q EVAL_RUN_DONE "$c" && n=$((n+1))
+    done
+    echo "  $arm: $n/8"
+done
+echo "== 最新 four_arm summary mtime =="
+ls -t "$D/experiments/four_arm"/*/run_*/*.summary.yaml 2>/dev/null | head -1 | xargs -r stat -c "%y" 2>/dev/null | cut -c1-19
+echo "== state2.txt =="
+cat "$D/experiments/2026-11-11_夜批/state2.txt" 2>/dev/null || echo "(空)"
+echo "== night2 log 尾 3 行与 mtime =="
+tail -3 /tmp/night2_1112.log 2>/dev/null
+stat -c "night2_1112.log mtime: %y" /tmp/night2_1112.log 2>/dev/null | cut -c1-30
+echo "== 工作进程粗探 =="
+pgrep -cf "gazebo" || true
+pgrep -cf "patrol.py" || true
+echo "== 旧夜批 state（历史） =="
+tail -2 "$D/experiments/2026-11-11_夜批/state.txt" 2>/dev/null
 echo "== 当前时间 =="
 date "+%F %T"
