@@ -1,2 +1,5 @@
-[FATAL] [1793191945.264972385] [scenario_runner]: scenario_file 参数必填（剧本 YAML 路径）
-[ros2run]: Process exited with failure 2
+[INFO] [1794436587.340187905] [scenario_runner]: models 目录: /home/<user>/ranger_ws/install/ranger_mini_v3_gazebo/share/ranger_mini_v3_gazebo/models
+[INFO] [1794436592.356406915] [scenario_runner]: 剧本 pile_lifelong_scan_del_001: 1 个事件, world=laboratory, hold_after_last=5.0s (sim)
+[INFO] [1794436592.357807162] [scenario_runner]: 时间锚点 t0=789.3s，事件按剧本 t + t0 触发
+[INFO] [1794436597.755840917] [scenario_runner]: EVENT {"scenario": "pile_lifelong_scan_del_001", "seq": 1, "planned_t": 5.0, "exec_t": 794.35, "action": "delete", "name": "pile_scan_1", "model": "rebar_mesh_5x5", "pose": null, "tag": "material_pile", "result": "ok", "detail": "rc=0 out=data: true"}
+[INFO] [1794436602.856518072] [scenario_runner]: 剧本执行完毕（成功 1/1），保持 5.0s 后退出。

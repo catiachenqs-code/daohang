@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_navigation/lib/ranger_mini_v3_navigation/change_costmap_patcher", line 33, in <module>
+    sys.exit(load_entry_point('ranger-mini-v3-navigation==0.1.0', 'console_scripts', 'change_costmap_patcher')())
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_navigation/lib/python3.10/site-packages/ranger_mini_v3_navigation/change_costmap_patcher.py", line 269, in main
+    node = ChangeCostmapPatcher()
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_navigation/lib/python3.10/site-packages/ranger_mini_v3_navigation/change_costmap_patcher.py", line 63, in __init__
+    self.declare_parameter("use_sim_time", True)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 367, in declare_parameter
+    return self.declare_parameters('', [args], ignore_override)[0]
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 489, in declare_parameters
+    raise ParameterAlreadyDeclaredException(parameters_already_declared)
+rclpy.exceptions.ParameterAlreadyDeclaredException: ('Parameter(s) already declared', ['use_sim_time'])
+[ros2run]: Process exited with failure 1

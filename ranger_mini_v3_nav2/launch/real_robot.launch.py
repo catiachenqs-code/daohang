@@ -136,8 +136,9 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('patcher')),
         parameters=[{
             'use_sim_time': False,
-            'task_goals': [list(g) for g in REAL_TASK_GOALS],
-            'door_gaps': [list(g) for g in REAL_DOOR_GAPS],
+            # ROS 2 参数不支持嵌套数组：一维扁平（2026-11-13 修复）
+            'task_goals': [float(v) for g in REAL_TASK_GOALS for v in g],
+            'door_gaps': [float(v) for g in REAL_DOOR_GAPS for v in g],
             'spawn_point': list(REAL_SPAWN),
         }],
     )

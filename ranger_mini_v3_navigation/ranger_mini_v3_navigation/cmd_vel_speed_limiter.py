@@ -30,7 +30,11 @@ class CmdVelSpeedLimiter(Node):
         # use_sim_time 决定 _now() 的时钟域：仿真 true（跟 /clock）；
         # 实车无 /clock 必须从 launch 传 false，否则 now() 恒为 0，
         # 超时回退逻辑（scale 失联回 1.0）永远不触发。
-        self.declare_parameter("use_sim_time", True)
+        # 注意：rclpy 对 use_sim_time 有内置自动声明——直接 declare 会抛
+        # ParameterAlreadyDeclaredException、节点启动即死。必须 has_parameter
+        # 守卫（2026-11-13 学费：毒掉四臂 5 轮 SR=0 数据）。
+        if not self.has_parameter("use_sim_time"):
+            self.declare_parameter("use_sim_time", True)
         self.declare_parameter("input_topic", "/cmd_vel")
         self.declare_parameter("output_topic", "/cmd_vel_scaled")
         self.declare_parameter("scale_topic", "/navigation/speed_scale")

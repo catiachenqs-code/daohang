@@ -6,23 +6,28 @@ CMDVEL_UP
 LIFELONG_UP
 === 4) 巡逻1：建底图 ===
 巡逻完成(patrol1.log)
-/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 73:   937 Killed                  setsid python3 -u ~/patrol.py > /tmp/$1 2>&1
+=== 4.5) 序列化干净底图（中/重档更新相复用，持久化到 maps_snapshot） ===
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+AttributeError: 'SerializePoseGraph_Request' object has no attribute 'format'
+/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 101:   788 Killed                  setsid python3 -u ~/patrol.py > /tmp/$1 2>&1
+底图已持久化 maps_snapshot/lab_lifelong_base.posegraph
 === 5) 真实注入料堆（scenario_runner，Gazebo 实体级） ===
-SPAWN_RUNNER_LOG_UNCLEAR(看scen_spawn.log，地图断言仍是最终裁判)
+SPAWN_RUNNER_DONE
 === 6) 巡逻2：吸收变化 ===
 巡逻完成(patrol2.log)
 === 7) 存图 + 出现方向断言（判死项） ===
-[INFO] [1793191944.415108764] [map_saver]: Destroying
-/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 87:  1257 Killed                  setsid python3 -u ~/patrol.py > /tmp/$1 2>&1
-图幅202x92 occ=608 free=16544 unk=1432
-正对照: 隔断墙(5.7,1.8)=205 空地(4.0,3.0)=254 | 料堆(5.9,2.4) 3x3占据=0/9
-覆盖探针: patrol2 心跳 119 条，料堆2.5m内 105 条
-PROBE_FAIL: 探针未自证(wall=205 floor=254 cover=105) —— 按守则第零节，先怀疑测量再怀疑吸收
+[INFO] [1794436586.823032000] [map_saver]: Destroying
+/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 122:  1275 Killed                  setsid python3 -u ~/patrol.py > /tmp/$1 2>&1
+图幅202x93 occ=631 free=16329 unk=1826
+正对照: 西墙(1.3,3.0)5x5=6 隔断南段(5.7,2.1)5x5=9 空地(4.0,3.0)5x5=0 | 料堆(5.9,2.4) 3x3占据=0/9
+覆盖探针: patrol2 心跳 65 条，料堆2.5m内 34 条
+ABSORB_SPAWN_FAIL: 料堆3x3占据=0/9（探针与覆盖均正常，判定吸收失败）
 === 8) 真实删除料堆 ===
 删除指令已发
 === 9) 巡逻3 + 消失方向记录（只记录不判死） ===
 巡逻完成(patrol3.log)
-[INFO] [1793192796.129355993] [map_saver]: Destroying
-/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 143:  1969 Killed                  setsid python3 -u ~/patrol.py > /tmp/$1 2>&1
+[INFO] [1794437046.573375569] [map_saver]: Destroying
+/mnt/d/导航/scripts/wsl_lifelong_smoke.sh: line 184:  2207 Killed                  setsid python3 -u ~/patrol.py > /tmp/$1 2>&1
 MAP_DELETE_RESULT: 已消图（该格回到自由/未知）
 === 10) 归档（防 wsl --shutdown 丢 /tmp） ===

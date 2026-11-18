@@ -60,7 +60,11 @@ class ChangeCostmapPatcher(Node):
         # 时钟域决定点云时间戳与 TF 缓冲是否同域：不设 use_sim_time 的
         # 话点云是墙钟时间戳（与仿真 TF 缓冲差几个数量级）→ 变换查询静默
         # 丢弃全部观测。仿真默认 true；实车（无 /clock）从 launch 传 false。
-        self.declare_parameter("use_sim_time", True)
+        # 注意：rclpy 对 use_sim_time 有内置自动声明——直接 declare 会抛
+        # ParameterAlreadyDeclaredException、节点启动即死。必须 has_parameter
+        # 守卫（2026-11-13 学费，与 limiter 同源）。
+        if not self.has_parameter("use_sim_time"):
+            self.declare_parameter("use_sim_time", True)
         self.declare_parameter("event_topic", "/navigation/change_event")
         self.declare_parameter("patch_topic", "/change_patches")
         self.declare_parameter("rebuild_topic", "/navigation/rebuild_waypoints")
@@ -77,8 +81,13 @@ class ChangeCostmapPatcher(Node):
         self.declare_parameter("publish_empty", True)
         # 实车移植（2026-10-28）：任务航点/门洞/出生点参数化，默认=仿真
         # lab 世界坐标（仿真 launch 不传 → 行为不变）；实车按实测场地传。
-        self.declare_parameter("task_goals", [list(g) for g in _TASK_GOALS])
-        self.declare_parameter("door_gaps", [list(g) for g in _DOOR_GAPS])
+        # 格式注意（2026-11-13 修复）：ROS 2 参数不支持嵌套数组，必须用
+        # 一维扁平数组——task_goals=[x1,y1,x2,y2,...]，door_gaps=[x,y,半宽,...]。
+        # 旧的嵌套写法会让节点启动即死（TypeError），此前毒掉四臂数据。
+        self.declare_parameter(
+            "task_goals", [float(v) for g in _TASK_GOALS for v in g])
+        self.declare_parameter(
+            "door_gaps", [float(v) for g in _DOOR_GAPS for v in g])
         self.declare_parameter("spawn_point", [2.3, 2.4])
 
         self.strategy = str(self.get_parameter("strategy").value)
@@ -100,10 +109,13 @@ class ChangeCostmapPatcher(Node):
 
         self.state = PatchState(
             tuple(self.get_parameter("enabled_tags").value))
+        # 一维扁平数组 → 元组（成对 task_goals / 成组 door_gaps）
+        _fg = [float(v) for v in self.get_parameter("task_goals").value]
+        _fd = [float(v) for v in self.get_parameter("door_gaps").value]
         self.classifier = make_classifier(
-            [tuple(map(float, g)) for g in self.get_parameter("task_goals").value],
-            door_gaps=[tuple(map(float, g))
-                       for g in self.get_parameter("door_gaps").value],
+            [(_fg[i], _fg[i + 1]) for i in range(0, len(_fg) - 1, 2)],
+            door_gaps=[(_fd[i], _fd[i + 1], _fd[i + 2])
+                       for i in range(0, len(_fd) - 2, 3)],
             spawn=tuple(map(float, self.get_parameter("spawn_point").value)))
         # 三档：默认关闭；打开时只影响重档稀疏标记，不改变“标不标”的决策。
         self.assessor = ChangeAssessor(heavy_event_threshold=8)
