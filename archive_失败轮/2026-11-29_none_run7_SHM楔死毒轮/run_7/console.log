@@ -1,0 +1,17 @@
+[15:23:17] AMCL + bt_navigator 均 active，发初值
+[15:23:17] 1) 读真值 → /initialpose
+真值: (2.300, 2.400)
+INITPOSE_SENT x2
+[15:23:22] 2) 场景注入: /mnt/d/导航/ranger_mini_v3_navigation/scenarios/pile_doorblock.yaml
+[15:23:32] 3) eval_runner: /mnt/d/导航/ranger_mini_v3_navigation/tasks/patrol_a.yaml -> /mnt/d/导航/experiments/four_arm/none/run_7
+[INFO] [1795937013.516751715] [eval_runner]: 评测任务集 patrol_a_001: 4 个目标, goal_tolerance=0.15m, 默认超时 180.0s (sim)
+[INFO] [1795937013.522170842] [eval_runner]: TASK g1_west_mid -> [3.5, 3.2, 0.0] (timeout 180.0s)
+[INFO] [1795937015.535336100] [eval_runner]: TASK g1_west_mid timeout makespan=None drift_final=None
+[INFO] [1795937015.535817824] [eval_runner]: TASK g2_ne_change_zone -> [8.0, 4.4, 1.5707963] (timeout 180.0s)
+[INFO] [1795937054.402168245] [eval_runner]: TASK g2_ne_change_zone status_6 makespan=31.88499999999999 drift_final=0.0
+[INFO] [1795937054.402797153] [eval_runner]: TASK g3_se_corner -> [9.8, 1.3, 3.1415926] (timeout 180.0s)
+[INFO] [1795937360.152256052] [eval_runner]: TASK g3_se_corner timeout makespan=180.005 drift_final=0.0
+[INFO] [1795937360.152777016] [eval_runner]: TASK g4_home -> [2.6, 2.2, 0.0] (timeout 150.0s)
+[INFO] [1795937360.164291709] [eval_runner]: TASK g4_home status_6 makespan=0.05999999999994543 drift_final=0.0
+[INFO] [1795937364.828677590] [eval_runner]: 评测完成: SR=0.0 (0/4) -> 20261129_072333_patrol_a_001.summary.yaml
+EVAL_RUN_DONE
