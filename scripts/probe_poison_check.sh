@@ -1,11 +1,13 @@
 #!/bin/bash
 # 毒轮体检（2026-11-13）：limiter 崩了的话，今天完成的轮次是否 SR=0 中毒
+# 2026-11-29：日期改为动态当天（原写死 11-13，跨天即假阴性）
 D=/mnt/d/导航/experiments/four_arm
-echo "== 今天完成轮次的 SR（按 mtime 11-13） =="
+TODAY=$(date +%F)
+echo "== 今天完成轮次的 SR（按 mtime $TODAY） =="
 for f in "$D"/*/run_*/*.summary.yaml; do
     [ -f "$f" ] || continue
     mt=$(stat -c %y "$f" | cut -c1-10)
-    [ "$mt" = "2026-11-13" ] || continue
+    [ "$mt" = "$TODAY" ] || continue
     sr=$(grep -m1 "success_rate" "$f" | awk '{print $2}')
     echo "$f  SR=$sr"
 done
