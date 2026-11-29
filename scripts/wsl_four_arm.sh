@@ -137,7 +137,7 @@ run_one() {  # $1=arm $2=run_no
         > "$out/bag_recorder.log" 2>&1 &
     local BAG_PID=$!
 
-    timeout 1500 bash $D/scripts/wsl_eval_run.sh "$TASK" "$out" "$SCEN" "$arm"
+    timeout -k 5 1500 bash $D/scripts/wsl_eval_run.sh "$TASK" "$out" "$SCEN" "$arm"
     local rc=$?
     kill -INT $BAG_PID 2>/dev/null; sleep 3
     kill -9 $BAG_PID 2>/dev/null
