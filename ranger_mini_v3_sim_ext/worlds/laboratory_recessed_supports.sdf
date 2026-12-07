@@ -1,0 +1,159 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <world name="laboratory">
+    <physics name="5ms" type="ignored">
+      <max_step_size>0.005</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin name="gz::sim::systems::Physics" filename="libignition-gazebo6-physics-system.so"/>
+    <plugin name="gz::sim::systems::UserCommands" filename="libignition-gazebo6-user-commands-system.so"/>
+    <plugin name="gz::sim::systems::SceneBroadcaster" filename="libignition-gazebo6-scene-broadcaster-system.so"/>
+    <plugin name="gz::sim::systems::Contact" filename="libignition-gazebo6-contact-system.so"/>
+    <plugin name="gz::sim::systems::Sensors" filename="libignition-gazebo6-sensors-system.so"/>
+    <plugin name="gz::sim::systems::Imu" filename="libignition-gazebo6-imu-system.so"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -1</direction>
+      <attenuation><range>1000</range></attenuation>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+          <material>
+            <ambient>0.48 0.48 0.48 1</ambient>
+            <diffuse>0.62 0.62 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="marking_north_safety_line">
+      <static>true</static>
+      <link name="line">
+        <visual name="visual">
+          <pose>6.25 5.5 0.006 0 0 0</pose>
+          <geometry><box><size>9.9 0.12 0.012</size></box></geometry>
+          <material>
+            <ambient>0.85 0.8 0.1 1</ambient>
+            <diffuse>0.9 0.85 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_north_center">
+      <static>true</static>
+      <pose>6.25 5.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>7.5 0.20 1.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>7.5 0.20 1.0</size></box></geometry>
+          <material><ambient>0.54 0.57 0.60 1</ambient><diffuse>0.68 0.71 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_west">
+      <static>true</static>
+      <pose>1.2 3.4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.20 4.2 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.20 4.2 1.0</size></box></geometry>
+          <material><ambient>0.54 0.57 0.60 1</ambient><diffuse>0.68 0.71 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static>
+      <pose>11.3 3.4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.20 4.2 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.20 4.2 1.0</size></box></geometry>
+          <material><ambient>0.54 0.57 0.60 1</ambient><diffuse>0.68 0.71 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_partition_south">
+      <static>true</static>
+      <pose>5.7 1.8 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.20 1.0 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.20 1.0 1.0</size></box></geometry>
+          <material><ambient>0.48 0.52 0.56 1</ambient><diffuse>0.62 0.66 0.70 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_partition_north">
+      <static>true</static>
+      <pose>5.7 4.9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.20 1.2 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.20 1.2 1.0</size></box></geometry>
+          <material><ambient>0.48 0.52 0.56 1</ambient><diffuse>0.62 0.66 0.70 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://rebar_mesh_5x5</uri>
+      <name>rebar_vertical</name>
+      <pose>2.8 4.75 0.316 1.5707963267948966 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://rebar_mesh_5x5</uri>
+      <name>rebar_flat</name>
+      <pose>4.0 1.85 0.52 0 0 0</pose>
+    </include>
+
+    <!-- 角墩缩进场景（技术路线 M2 防撞专项）：
+         角墩中心缩进至 +-0.14 m，边长 0.12 m（外沿 +-0.20 m），
+         而上方 rebar_flat 半宽 +-0.288 m，四边悬挑约 8.8 cm，2D 激光看不到悬空边缘，
+         专门检验 3D 点云障碍层、禁入区与 collision_monitor 是否真正防撞。 -->
+    <model name="flat_rebar_supports">
+      <static>true</static>
+      <pose>4.0 1.85 0 0 0 0</pose>
+      <link name="support_sw">
+        <pose>-0.14 -0.14 0.25 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.12 0.12 0.50</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.12 0.12 0.50</size></box></geometry>
+          <material><ambient>0.48 0.34 0.20 1</ambient><diffuse>0.60 0.43 0.25 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="support_se">
+        <pose>0.14 -0.14 0.25 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.12 0.12 0.50</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.12 0.12 0.50</size></box></geometry>
+          <material><ambient>0.48 0.34 0.20 1</ambient><diffuse>0.60 0.43 0.25 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="support_nw">
+        <pose>-0.14 0.14 0.25 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.12 0.12 0.50</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.12 0.12 0.50</size></box></geometry>
+          <material><ambient>0.48 0.34 0.20 1</ambient><diffuse>0.60 0.43 0.25 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="support_ne">
+        <pose>0.14 0.14 0.25 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>0.12 0.12 0.50</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.12 0.12 0.50</size></box></geometry>
+          <material><ambient>0.48 0.34 0.20 1</ambient><diffuse>0.60 0.43 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

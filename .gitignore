@@ -21,3 +21,28 @@ experiments/four_arm_smoke/
 .dsh-office-*
 # Office 打开时的 owner 临时文件
 ~$*
+# 大体积归档包（超过 GitHub 单文件限制）
+*.zip
+# 本地 AI 网关与代理配置（含敏感配置与批处理）
+config.yaml
+provider_config.migrated.json
+AI聚合网关-说明.md
+启动AI聚合网关.bat
+停止AI聚合网关.bat
+migrate-ai-proxy-to-zcode.js
+package.json
+package-lock.json
+node_modules/
+# 本地工具与临时构建目录
+.workbuddy-ai/
+.zcode/
+.docx_build/
+# 大创与招募贴材料（不上传仓库）
+*大创*
+*招募贴*
+开题*
+答辩PPT*
+*原理讲解*
+报名_选题说明*
+申报_研究内容*
+计划_2027项目*

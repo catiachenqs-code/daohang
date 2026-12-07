@@ -1,0 +1,19 @@
+[INFO] [1796612322.112817707] [targetperception_node]: targetperception_node 就绪：cloud=/depth/points prior=/target_prior rel=/docking/relative_pose
+[INFO] [1796612326.043669269] [targetperception_node]: 收到 TargetPrior id=rebar_flat type=1 frame=map size=(0.58,0.58)
+[INFO] [1796612464.613762483] [targetperception_node]: 收到 TargetPrior id=rebar_vertical type=0 frame=map size=(0.58,0.04)
+Traceback (most recent call last):
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_targetperception/lib/ranger_mini_v3_targetperception/targetperception_node", line 33, in <module>
+    sys.exit(load_entry_point('ranger-mini-v3-targetperception==0.1.0', 'console_scripts', 'targetperception_node')())
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_targetperception/lib/python3.10/site-packages/ranger_mini_v3_targetperception/node.py", line 442, in main
+    executor.spin()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 323, in spin
+    self.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 867, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 848, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130

@@ -1,0 +1,47 @@
+# ranger_mini_v3_docking — AprilTag 相对位姿节点参数
+# ══ 依据说明 ══════════════════════════════════════════════════════════
+# 本仓库没有任何标签/相机实测数据。下面所有位姿、尺寸、阈值都是
+# “假设值”，只为把链路跑通；标定后必须逐项覆盖。
+# 标签尺寸/族未定（执行记录 2026-12 阻塞项 5）。
+# ══════════════════════════════════════════════════════════════════════
+apriltag_pose_node:
+  ros__parameters:
+    use_sim_time: true            # 实车无 /clock 时必须改为 false
+
+    # 话题与坐标系
+    detections_topic: "/apriltag/detections"
+    relative_pose_topic: "/docking/relative_pose"   # 接到 docking_node 同名参数
+    station_frame: "station"      # 输出的 frame_id；下游按“站位系”解释
+    camera_frame: ""              # 空 = 用检测消息 header.frame_id
+    tag_frame: ""                 # 空 = 用 apriltag_ros 默认名 tag<family>:<id>
+    tf_timeout_s: 0.05            # 从 TF 读取 T_cam_tag 的等待上限
+
+    # 标签选择
+    tag_id: 0                     # <0 = 接受任意标签
+    # 注意：尺寸与族由 apriltag_ros 自己的 tags.yaml 使用（它输出的 pose
+    # 已经是米制）。这里只是留档 + 启动日志自检，两处必须一致。
+    tag_size_m: 0.10              # 假设值
+    tag_family: "tag36h11"        # 假设值
+    min_decision_margin: 30.0     # 假设值，低于此值视为不可信，不发布位姿
+
+    # 相机在 base_link 下的外参（假设值，待标定）
+    cam_x: 0.25
+    cam_y: 0.0
+    cam_z: 0.30
+    cam_roll: 0.0
+    cam_pitch: 0.0
+    cam_yaw: 0.0
+
+    # 标签在站位坐标系下的贴装位姿（假设值，待标定）
+    tag_x: 0.0
+    tag_y: 0.0
+    tag_z: 0.0
+    tag_roll: 0.0
+    tag_pitch: 0.0
+    tag_yaw: 0.0
+
+    # 观测方差先验（假设值，0.02 m / 0.02 rad）
+    # 蒙特卡洛估算：10 cm 单标签在 0.5 / 0.8 / 1.2 m 处位置误差 95 分位
+    # 约 117 / 231 / 412 mm —— 单标签达不到 5 cm 容差，别把这些数当精度承诺。
+    default_var_xy: 0.0004
+    default_var_yaw: 0.0004

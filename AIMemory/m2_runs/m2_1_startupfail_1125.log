@@ -1,0 +1,8 @@
+=== [1/5] 启动 Gazebo (world=laboratory.sdf) ===
+=== [2/5] 启动 nav2_safe.launch.py (omni=true, 3d_costmap=true) ===
+/amcl -> active [3]
+=== [3/5] 发送 AMCL 初始位姿 (2.3, 2.4, 1.5708) 解锁 map->odom 并等待 Nav2/碰撞监控就绪 ===
+/mnt/d/导航/scripts/wsl_m2_gazebo_verify.sh: line 92:  6655 Killed                  setsid ros2 launch ranger_mini_v3_sim_ext sim_world.launch.py world_file:="$WORLD_FILE" start_gazebo_gui:=false start_sensor_rviz:=false enable_cameras:=true spawn_x:="$SPAWN_X" spawn_y:="$SPAWN_Y" spawn_yaw:="$SPAWN_YAW" > "$OUT/gazebo.log" 2>&1
+/mnt/d/导航/scripts/wsl_m2_gazebo_verify.sh: line 92:  6923 Killed                  setsid ros2 launch ranger_mini_v3_sim_ext nav2_safe.launch.py use_sim_time:=true rviz:=false use_omni_base:="$USE_OMNI_BASE" enable_3d_costmap:="$ENABLE_3D_COSTMAP" > "$OUT/nav2_safe.log" 2>&1
+[FAIL] /bt_navigator 未在超时内激活
+tail: cannot open '/mnt/d/导航/AIMemory/m2_runs/m2_1_baseline/nav2_safe.log' for reading: No such file or directory

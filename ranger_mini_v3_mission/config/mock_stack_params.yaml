@@ -1,0 +1,58 @@
+# 三段 mock 链路的节点参数。数值未实测的一律标"假设值"。
+mock_taskmap:
+  ros__parameters:
+    noise_sigma: 0.0          # 位置高斯噪声标准差，米；0 = 不加噪声
+    noise_seed: 0             # 固定随机种子
+    topic_name: /task_map
+    service_name: /get_task_map
+    config_file: ""           # 任务文件路径；空 = 不用文件
+    prior_topic: /target_prior
+
+mock_planner:
+  ros__parameters:
+    standoff: 0.5             # 假设值：站位到目标点的车头方向距离，米
+    tol_xy: 0.05              # 假设值：位置容差，米
+    tol_yaw: 0.05             # 假设值：朝向容差，弧度
+    staging_offset: 0.6       # 假设值：预备位姿沿车头反方向后退距离，米
+    service_name: /plan_stations
+
+mock_docker:
+  ros__parameters:
+    mode: instant             # instant | linear | probabilistic
+    success_prob: 1.0         # probabilistic 模式下的成功率
+    fail_reason: 1            # 注入失败时写入的 failure_reason（1=FAIL_TIMEOUT）
+    speed: 0.05               # 假设值：linear 模式推进速度，m/s
+    phase_dt: 0.05            # 各 PHASE 之间的停留时间，秒
+    fallback_start_pose: []   # 无 TF 时的起点 [x,y,yaw]；空 = 用站位预备位姿
+    map_frame: map
+    base_frame: base_link
+    tf_timeout: 0.2
+    action_name: /dock_to_station
+    random_seed: 0
+
+mission_manager:
+  ros__parameters:
+    autostart: false
+    max_retries: 1            # 假设值：每站失败后重试次数
+    on_fail: skip             # skip | abort
+    report_dir: ~/mission_reports
+    truth_topic: ""           # 空 = 不启用真值误差
+    truth_to_station_frame_tf: [0.0, 0.0, 0.0]   # 联调确认后填，不要猜
+    map_frame: map
+    base_frame: base_link
+    fallback_robot_pose: []   # 无 TF 时的机器人位姿 [x,y,yaw]；空 = 不启用
+    tf_timeout: 0.2
+    get_task_map_service: /get_task_map
+    plan_stations_service: /plan_stations
+    dock_action: /dock_to_station
+    skip_staging: false
+    service_timeout: 5.0
+    dock_timeout_s: 0.0       # 0 = 不超时
+    report_topic: /mission/report
+    # L5 机械臂交接（M1 新增）。work_action 为空 = 不启用交接。
+    work_action: ""
+    work_timeout_s: 60.0          # 假设值
+    arm_stowed_topic: /arm/stowed
+    cmd_vel_topic: /cmd_vel
+    max_replans: 2                # 假设值
+    arm_stow_timeout_s: 10.0      # 假设值

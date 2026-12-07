@@ -1,0 +1,39 @@
+# 真模块链路（stationplan_node + docking_node）的参数。
+# 真模块自己的参数不在本文件里声明，由各自包负责。
+mock_taskmap:
+  ros__parameters:
+    noise_sigma: 0.0
+    noise_seed: 0
+    topic_name: /task_map
+    service_name: /get_task_map
+    # 任务文件路径由 launch 的 config_file:= 传入；空 = 不用文件
+    config_file: ""
+    prior_topic: /target_prior
+
+mission_manager:
+  ros__parameters:
+    autostart: false
+    max_retries: 1            # 假设值
+    on_fail: skip             # skip | abort
+    report_dir: ~/mission_reports
+    truth_topic: ""           # 联调时填 nav_msgs/Odometry 话题
+    truth_to_station_frame_tf: [0.0, 0.0, 0.0]   # 联调确认后填，不要猜
+    map_frame: map
+    base_frame: base_link
+    fallback_robot_pose: []
+    tf_timeout: 0.2
+    get_task_map_service: /get_task_map
+    plan_stations_service: /plan_stations
+    dock_action: /dock_to_station
+    skip_staging: false
+    service_timeout: 5.0
+    dock_timeout_s: 0.0
+    report_topic: /mission/report
+    # L5 机械臂交接（M1 新增）。work_action 为空 = 不启用交接，只做导航+对接；
+    # 跑 L2-L5 闭环时用 -p work_action:=/work_at_station 覆盖。
+    work_action: ""
+    work_timeout_s: 60.0          # 假设值：单站作业超时
+    arm_stowed_topic: /arm/stowed
+    cmd_vel_topic: /cmd_vel
+    max_replans: 2                # 假设值：够不着节点后的补站次数上限
+    arm_stow_timeout_s: 10.0      # 假设值：等待机械臂收起超时

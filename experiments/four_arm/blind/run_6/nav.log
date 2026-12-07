@@ -1,0 +1,1081 @@
+[INFO] [launch]: All log files can be found below /home/<user>/.ros/log/2026-12-02-21-40-47-324994-<host>-3879
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [3882]
+[INFO] [amcl-2]: process started with pid [3884]
+[INFO] [lifecycle_manager-3]: process started with pid [3886]
+[INFO] [controller_server-4]: process started with pid [3888]
+[INFO] [smoother_server-5]: process started with pid [3890]
+[INFO] [planner_server-6]: process started with pid [3892]
+[INFO] [behavior_server-7]: process started with pid [3894]
+[INFO] [bt_navigator-8]: process started with pid [3896]
+[INFO] [waypoint_follower-9]: process started with pid [3898]
+[INFO] [velocity_smoother-10]: process started with pid [3900]
+[INFO] [lifecycle_manager-11]: process started with pid [3902]
+[INFO] [cmd_vel_speed_limiter-12]: process started with pid [3904]
+[INFO] [cmd_vel_to_joints.py-13]: process started with pid [3906]
+[velocity_smoother-10] [INFO] [1796218847.757983487] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-3] [INFO] [1796218848.003442170] [lifecycle_manager_localization]: Creating
+[smoother_server-5] [INFO] [1796218848.017058565] [smoother_server]: 
+[smoother_server-5] 	smoother_server lifecycle node launched. 
+[smoother_server-5] 	Waiting on external lifecycle transitions to activate
+[smoother_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-5] [INFO] [1796218848.019049780] [smoother_server]: Creating smoother server
+[lifecycle_manager-3] [INFO] [1796218848.020251698] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-6] [INFO] [1796218848.048985002] [planner_server]: 
+[planner_server-6] 	planner_server lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1796218848.051301204] [planner_server]: Creating
+[bt_navigator-8] [INFO] [1796218848.067749144] [bt_navigator]: 
+[bt_navigator-8] 	bt_navigator lifecycle node launched. 
+[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1796218848.069322143] [bt_navigator]: Creating
+[lifecycle_manager-11] [INFO] [1796218848.164176186] [lifecycle_manager_navigation]: Creating
+[map_server-1] [INFO] [1796218848.229940323] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1796218848.231225008] [map_server]: Creating
+[amcl-2] [INFO] [1796218848.231696985] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1796218848.232505502] [amcl]: Creating
+[behavior_server-7] [INFO] [1796218848.274338705] [behavior_server]: 
+[behavior_server-7] 	behavior_server lifecycle node launched. 
+[behavior_server-7] 	Waiting on external lifecycle transitions to activate
+[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-11] [INFO] [1796218848.300075573] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-4] [INFO] [1796218848.333134081] [controller_server]: 
+[controller_server-4] 	controller_server lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1796218848.343134915] [controller_server]: Creating controller server
+[waypoint_follower-9] [INFO] [1796218848.517781563] [waypoint_follower]: 
+[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-9] [INFO] [1796218848.526008443] [waypoint_follower]: Creating
+[cmd_vel_to_joints.py-13] [INFO] [1796218848.969319319] [cmd_vel_to_joints]: cmd_vel_to_joints ready (→ steering_position_controller + GZ 轮子 cmd_vel)
+[planner_server-6] [INFO] [1796218849.138629148] [global_costmap.global_costmap]: 
+[planner_server-6] 	global_costmap lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1796218849.140225563] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-4] [INFO] [1796218849.338886396] [local_costmap.local_costmap]: 
+[controller_server-4] 	local_costmap lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1796218849.342636230] [local_costmap.local_costmap]: Creating Costmap
+[cmd_vel_speed_limiter-12] [INFO] [1796218849.427787712] [cmd_vel_speed_limiter]: speed limiter: /cmd_vel -> /cmd_vel_scaled (scale 0.2-1.0)
+[lifecycle_manager-3] [INFO] [1796218850.252634438] [lifecycle_manager_localization]: Waiting for service amcl/get_state...
+[lifecycle_manager-3] [INFO] [1796218850.386625249] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1796218850.387548308] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1796218850.388458299] [map_server]: Configuring
+[map_server-1] [INFO] [1796218850.388544028] [map_io]: Loading yaml file: /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.yaml
+[map_server-1] [INFO] [1796218850.388834920] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1796218850.388842774] [map_io]: origin[0]: 1.13
+[map_server-1] [INFO] [1796218850.388847357] [map_io]: origin[1]: 0.917
+[map_server-1] [INFO] [1796218850.388851325] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1796218850.388855175] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1796218850.388859087] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1796218850.388863285] [map_io]: mode: trinary
+[map_server-1] [INFO] [1796218850.388867450] [map_io]: negate: 0
+[map_server-1] [INFO] [1796218850.389114289] [map_io]: Loading image_file: /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.pgm
+[map_server-1] [INFO] [1796218850.402419361] [map_io]: Read map /home/<user>/ranger_ws/install/ranger_mini_v3_nav2/share/ranger_mini_v3_nav2/maps/lab.pgm: 202 X 93 map @ 0.05 m/cell
+[lifecycle_manager-11] [INFO] [1796218850.469262024] [lifecycle_manager_navigation]: Waiting for service smoother_server/get_state...
+[lifecycle_manager-3] [INFO] [1796218850.634802395] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1796218850.636094244] [amcl]: Configuring
+[amcl-2] [INFO] [1796218850.636218933] [amcl]: initTransforms
+[amcl-2] [INFO] [1796218850.730899570] [amcl]: initPubSub
+[amcl-2] [INFO] [1796218850.789882283] [amcl]: Subscribed to map topic.
+[lifecycle_manager-3] [INFO] [1796218850.859725181] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1796218850.868861357] [map_server]: Activating
+[map_server-1] [INFO] [1796218850.869202632] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1796218850.870452640] [amcl]: Received a 202 X 93 map @ 0.050 m/pix
+[lifecycle_manager-3] [INFO] [1796218851.021077651] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1796218851.021171695] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1796218851.023193180] [amcl]: Activating
+[amcl-2] [INFO] [1796218851.023283640] [amcl]: Creating bond (amcl) to lifecycle manager.
+[amcl-2] [INFO] [1796218851.052111002] [amcl]: Message Filter dropping message: frame 'rslidar' at time 439.900 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[lifecycle_manager-11] [INFO] [1796218851.061965290] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1796218851.062155056] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-4] [INFO] [1796218851.072760375] [controller_server]: Configuring controller interface
+[controller_server-4] [INFO] [1796218851.075685854] [controller_server]: getting goal checker plugins..
+[controller_server-4] [INFO] [1796218851.090680039] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-4] [INFO] [1796218851.090900311] [local_costmap.local_costmap]: Configuring
+[lifecycle_manager-3] [INFO] [1796218851.137117419] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1796218851.137208057] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1796218851.137222086] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[amcl-2] [INFO] [1796218851.147761740] [amcl]: createLaserObject
+[controller_server-4] [INFO] [1796218851.148155044] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-4] [INFO] [1796218851.153236461] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-4] [INFO] [1796218851.166069815] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-4] [INFO] [1796218851.166144160] [local_costmap.local_costmap]: Using plugin "obstacle_layer_patch"
+[controller_server-4] [INFO] [1796218851.167419280] [local_costmap.local_costmap]: Subscribed to Topics: change_patches
+[controller_server-4] [INFO] [1796218851.181210489] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer_patch"
+[controller_server-4] [INFO] [1796218851.181279384] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-4] [INFO] [1796218851.186394049] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-4] [INFO] [1796218851.235124547] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-4] [INFO] [1796218851.237653026] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-4] [INFO] [1796218851.238209026] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-4] [INFO] [1796218851.239111564] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1796218851.265125865] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-11] [INFO] [1796218851.294079842] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-5] [INFO] [1796218851.295116832] [smoother_server]: Configuring smoother server
+[smoother_server-5] [INFO] [1796218851.723901422] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-5] [INFO] [1796218851.745504422] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-11] [INFO] [1796218851.853171557] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-6] [INFO] [1796218851.855109906] [planner_server]: Configuring
+[planner_server-6] [INFO] [1796218851.855207124] [global_costmap.global_costmap]: Configuring
+[planner_server-6] [INFO] [1796218851.919336355] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-6] [INFO] [1796218851.931208015] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-6] [INFO] [1796218851.935852059] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-6] [INFO] [1796218851.936020356] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-6] [INFO] [1796218851.940820350] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-6] [INFO] [1796218851.975203574] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-6] [INFO] [1796218851.975288540] [global_costmap.global_costmap]: Using plugin "obstacle_layer_patch"
+[planner_server-6] [INFO] [1796218851.981645379] [global_costmap.global_costmap]: Subscribed to Topics: change_patches
+[planner_server-6] [INFO] [1796218852.004372184] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer_patch"
+[planner_server-6] [INFO] [1796218852.004456938] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-6] [INFO] [1796218852.010329974] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-6] [INFO] [1796218852.065791891] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 202 X 93 at 0.050000 m/pix
+[planner_server-6] [INFO] [1796218852.066194430] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-6] [INFO] [1796218852.066258131] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1796218852.070574153] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-11] [INFO] [1796218852.135015343] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-7] [INFO] [1796218852.136103912] [behavior_server]: Configuring
+[behavior_server-7] [INFO] [1796218852.175233590] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-7] [INFO] [1796218852.177099639] [behavior_server]: Configuring spin
+[behavior_server-7] [INFO] [1796218852.218049340] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-7] [INFO] [1796218852.219536821] [behavior_server]: Configuring backup
+[behavior_server-7] [INFO] [1796218852.258088744] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-7] [INFO] [1796218852.259473220] [behavior_server]: Configuring drive_on_heading
+[behavior_server-7] [INFO] [1796218852.299451574] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-7] [INFO] [1796218852.300565899] [behavior_server]: Configuring wait
+[lifecycle_manager-11] [INFO] [1796218852.337326710] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1796218852.338301239] [bt_navigator]: Configuring
+[lifecycle_manager-11] [INFO] [1796218853.214331711] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1796218853.217142843] [waypoint_follower]: Configuring
+[waypoint_follower-9] [INFO] [1796218853.299149882] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-9] [INFO] [1796218853.304736166] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-11] [INFO] [1796218853.305957272] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1796218853.306810128] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1796218853.338395347] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-4] [INFO] [1796218853.339052681] [controller_server]: Activating
+[controller_server-4] [INFO] [1796218853.339112104] [local_costmap.local_costmap]: Activating
+[controller_server-4] [INFO] [1796218853.339126178] [local_costmap.local_costmap]: Checking transform
+[controller_server-4] [INFO] [1796218853.339280374] [local_costmap.local_costmap]: start
+[controller_server-4] [INFO] [1796218853.556131708] [controller_server]: Activating controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-4] [INFO] [1796218853.556225452] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[amcl-2] [WARN] [1796218853.612555372] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[lifecycle_manager-11] [INFO] [1796218853.683667243] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1796218853.683738366] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-5] [INFO] [1796218853.684600905] [smoother_server]: Activating
+[smoother_server-5] [INFO] [1796218853.684663758] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796218853.879994856] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-11] [INFO] [1796218853.880099329] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-6] [INFO] [1796218853.882168606] [planner_server]: Activating
+[planner_server-6] [INFO] [1796218853.882251946] [global_costmap.global_costmap]: Activating
+[planner_server-6] [INFO] [1796218853.882268248] [global_costmap.global_costmap]: Checking transform
+[planner_server-6] [INFO] [1796218853.882302277] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796218854.382445571] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796218854.882489753] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796218855.382412707] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796218855.882608873] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1796218856.285422179] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1796218856.382423961] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796218856.882418379] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796218857.382424019] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1796218857.882397838] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [INFO] [1796218857.926418491] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218857.926547461] [amcl]: Setting pose (445.130000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218857.949075140] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218857.949187995] [amcl]: Setting pose (445.135000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218857.952469348] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218857.952535712] [amcl]: Setting pose (445.140000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218857.983770215] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218857.983972121] [amcl]: Setting pose (445.145000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.062636108] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.062779321] [amcl]: Setting pose (445.165000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.065256553] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.065314470] [amcl]: Setting pose (445.165000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.076867051] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.076984515] [amcl]: Setting pose (445.170000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.115156985] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.115312869] [amcl]: Setting pose (445.190000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.119810478] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.119931680] [amcl]: Setting pose (445.195000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.133925631] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.134165206] [amcl]: Setting pose (445.200000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.139933164] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.140079151] [amcl]: Setting pose (445.205000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.232581708] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.232815891] [amcl]: Setting pose (445.220000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.269259471] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.269457937] [amcl]: Setting pose (445.235000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.271956253] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.272037666] [amcl]: Setting pose (445.235000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.283538166] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.283700290] [amcl]: Setting pose (445.240000): 2.300 2.400 1.571
+[amcl-2] [INFO] [1796218858.297469529] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218858.298280144] [amcl]: Setting pose (445.250000): 2.300 2.400 1.571
+[planner_server-6] [INFO] [1796218858.382670438] [global_costmap.global_costmap]: start
+[planner_server-6] [INFO] [1796218858.588054559] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-6] [INFO] [1796218858.605528206] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796218858.772693503] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1796218858.772772728] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1796218858.774014977] [behavior_server]: Activating
+[behavior_server-7] [INFO] [1796218858.774063019] [behavior_server]: Activating spin
+[behavior_server-7] [INFO] [1796218858.774078079] [behavior_server]: Activating backup
+[behavior_server-7] [INFO] [1796218858.774093983] [behavior_server]: Activating drive_on_heading
+[behavior_server-7] [INFO] [1796218858.774105228] [behavior_server]: Activating wait
+[behavior_server-7] [INFO] [1796218858.774119399] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796218858.927965580] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-11] [INFO] [1796218858.928092479] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1796218858.929600167] [bt_navigator]: Activating
+[bt_navigator-8] [INFO] [1796218860.501280942] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796218860.694973056] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-11] [INFO] [1796218860.695206511] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1796218860.704825360] [waypoint_follower]: Activating
+[waypoint_follower-9] [INFO] [1796218860.704975488] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1796218861.910941126] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-11] [INFO] [1796218861.911110634] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1796218861.934336257] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1796218861.934474096] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [ERROR] [1796218876.692639254] [lifecycle_manager_navigation]: Server velocity_smoother was unable to be reached after 4.00s by bond. This server may be misconfigured.
+[lifecycle_manager-11] [ERROR] [1796218876.692821053] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[planner_server-6] [INFO] [1796218893.426612779] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rslidar' at time 470.100 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796218893.554420055] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rslidar' at time 470.400 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-2] [INFO] [1796218897.653695473] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1796218897.653901271] [amcl]: Setting pose (472.620000): 2.300 2.400 1.571
+[bt_navigator-8] [INFO] [1796218912.078498200] [bt_navigator]: Begin navigating from current location (2.30, 2.40) to (3.50, 3.20)
+[controller_server-4] [INFO] [1796218912.100793966] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1796218912.101051114] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+[controller_server-4] [INFO] [1796218912.106155074] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218912.033 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796218912.174878249] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [ERROR] [1796218912.296386046] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 483.820000 but the latest data is at time 483.800000, when looking up transform from frame [odom] to frame [map]
+[controller_server-4] [ERROR] [1796218912.296529217] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-4] [WARN] [1796218912.296734106] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1796218912.310005571] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1796218912.311575552] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-8] [WARN] [1796218912.370322519] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218912.455319943] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218912.574099824] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218912.694960132] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218912.826259929] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218913.090811407] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218913.143091523] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218913.248071717] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218913.385540698] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218913.391923822] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218913.535874466] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218913.674692461] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796218913.794994448] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218913.926042704] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796218913.930131449] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218914.015657871] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218914.077369470] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796218914.153279021] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218914.251653270] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218914.251714105] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218914.410907779] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218914.556124637] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218914.723588603] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218914.881765613] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218915.016277400] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218915.180646025] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218915.180826524] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218915.335289327] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218915.484179041] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218915.661555765] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218915.702469598] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218915.533 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796218915.829252669] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218915.994060503] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218916.132180106] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218916.282296660] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218916.405952251] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218916.562500695] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218916.715244970] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218916.998015437] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218917.139305132] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218917.296616077] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218917.296718597] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218917.432741645] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218917.583348257] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218917.718745857] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218917.992848827] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218918.162718679] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218918.306635617] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218918.306796110] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218918.601066257] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218918.761981147] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218919.035729698] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218919.300423255] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218919.300501910] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218919.573480269] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218919.665854767] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218919.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-8] [WARN] [1796218919.700383828] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218919.778791902] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218919.800264935] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218920.103250650] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218920.268519042] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218920.303415961] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218920.397143412] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218920.539982197] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218920.686600355] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218920.843358316] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218920.970201558] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218921.131350172] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218921.331901186] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218921.404690246] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218921.545049764] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218921.828269141] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218921.968155841] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218922.250845847] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218922.414886265] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218922.415832567] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218922.735783868] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796218922.738128262] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218922.888667148] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218923.039295706] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218923.360708900] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218923.413661254] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218923.655097670] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218923.682284453] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218923.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796218923.805201645] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218923.944150099] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218924.087303634] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1796218924.119520599] [bt_navigator]: Goal succeeded
+[bt_navigator-8] [INFO] [1796218924.130091265] [bt_navigator]: Begin navigating from current location (3.33, 3.10) to (8.00, 4.40)
+[controller_server-4] [INFO] [1796218924.151676752] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1796218924.214108119] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218924.344513677] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218924.474366870] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218924.596822327] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218924.736881995] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218924.870433643] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218925.126333900] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218925.276982139] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218925.425746833] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218925.426808289] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218925.563109919] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218925.682216769] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796218925.727453461] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218925.740659428] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218925.986072166] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218926.155190711] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218926.317973152] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218926.318078768] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218926.485134608] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218926.621921026] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796218926.662590059] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218926.789417507] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218926.935460469] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218927.093078956] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218927.240867143] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218927.241114941] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218927.516234155] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218927.665682780] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218927.666558483] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218927.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796218927.910316091] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218928.033302954] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218928.170788429] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218928.326461295] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218928.326584540] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218928.463460844] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218928.593266914] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218928.759008437] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218929.071938714] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796218929.280995113] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218929.380464799] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218929.380603370] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218929.655117892] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218929.810537193] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218929.948443500] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218930.080978320] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218930.339745845] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218930.339887508] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796218930.575213230] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218930.715056696] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218930.822993984] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218930.964036656] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218931.095033177] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218931.155286018] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218931.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796218931.359435084] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796218931.359538349] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1796218931.695001595] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218931.783932458] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218931.805582427] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218931.901734476] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796218931.959677692] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218932.043479632] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218932.107350293] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218932.115911138] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1796218932.150764352] [local_costmap.local_costmap]: Message Filter dropping message: frame 'rslidar' at time 497.300 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-6] [INFO] [1796218932.178224533] [global_costmap.global_costmap]: Message Filter dropping message: frame 'rslidar' at time 497.300 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796218932.401865255] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1796218932.700848618] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796218932.879015963] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796218933.153001788] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1796218933.364223496] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218933.364371049] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218933.364397161] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218933.380396809] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-4] [WARN] [1796218933.428077309] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[planner_server-6] [WARN] [1796218933.492773041] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218933.492887177] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218933.492904676] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-8] [ERROR] [1796218933.532267174] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[controller_server-4] [INFO] [1796218933.533490461] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[bt_navigator-8] [WARN] [1796218933.538609348] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218933.554301785] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to local_costmap/clear_entirely_local_costmap.
+[behavior_server-7] [INFO] [1796218933.556740928] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1796218933.558413376] [behavior_server]: Turning 1.57 for spin behavior.
+[controller_server-4] [INFO] [1796218933.578222534] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-4] [INFO] [1796218933.578360931] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-4] [INFO] [1796218935.709159130] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218935.534 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796218939.674080296] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218939.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-7] [INFO] [1796218941.959285008] [behavior_server]: spin completed successfully
+[planner_server-6] [WARN] [1796218941.990705369] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218941.990876486] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218941.990896569] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218942.009750373] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218942.092656502] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218942.092765643] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218942.092801823] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1796218942.110493682] [behavior_server]: Running wait
+[controller_server-4] [INFO] [1796218943.703248776] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218943.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796218948.190250367] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218948.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-7] [INFO] [1796218950.310936827] [behavior_server]: wait completed successfully
+[planner_server-6] [WARN] [1796218950.341858658] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218950.342449464] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218950.342492719] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218950.359559503] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218950.494231966] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218950.494344065] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218950.494362699] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1796218950.512176887] [behavior_server]: Running backup
+[behavior_server-7] [INFO] [1796218950.512776792] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[controller_server-4] [INFO] [1796218952.660901614] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218952.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796218956.708189903] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218956.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-8] [WARN] [1796218960.211083419] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1796218960.679498618] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218960.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-7] [INFO] [1796218961.013379480] [behavior_server]: backup completed successfully
+[planner_server-6] [WARN] [1796218961.043528105] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218961.043736849] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218961.043761339] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218961.061821581] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218961.094387697] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218961.094486844] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218961.094503491] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1796218961.111979442] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1796218961.112902976] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218961.295187876] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218961.295286703] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218961.295305032] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218961.311548105] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218961.493710365] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218961.493869361] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218961.493906813] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1796218961.512567800] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1796218961.512991586] [behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-8] [WARN] [1796218961.760519842] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218961.769637429] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218962.286248117] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1796218965.188398073] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218965.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796218969.171928666] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218969.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-7] [INFO] [1796218969.515819337] [behavior_server]: spin completed successfully
+[planner_server-6] [WARN] [1796218969.542867501] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218969.543001100] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218969.543022513] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218969.561601484] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218969.694503711] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218969.694609572] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218969.694632133] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1796218969.712941216] [behavior_server]: Running wait
+[controller_server-4] [INFO] [1796218973.195002591] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218973.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796218977.170711929] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218977.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-7] [INFO] [1796218977.316091891] [behavior_server]: wait completed successfully
+[planner_server-6] [WARN] [1796218977.342382674] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218977.342655200] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218977.342682964] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218977.361639705] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218977.493491216] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218977.493569884] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (8.00, 4.40)
+[planner_server-6] [WARN] [1796218977.493584906] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-8] [WARN] [1796218977.521239547] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-8] [ERROR] [1796218977.522249320] [bt_navigator]: Goal failed
+[bt_navigator-8] [INFO] [1796218977.538609753] [bt_navigator]: Begin navigating from current location (4.93, 2.73) to (9.80, 1.30)
+[planner_server-6] [WARN] [1796218977.541038647] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218977.541219154] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796218977.541241671] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218977.559723191] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218977.691906475] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218977.692121046] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796218977.692160596] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-8] [WARN] [1796218977.709529522] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-7] [INFO] [1796218977.710869849] [behavior_server]: Running backup
+[controller_server-4] [INFO] [1796218981.195685498] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218981.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796218985.162337960] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218985.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-7] [INFO] [1796218988.211521543] [behavior_server]: backup completed successfully
+[planner_server-6] [WARN] [1796218988.240488827] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218988.240629444] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796218988.240646099] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218988.259824138] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218988.291937695] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218988.292025273] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796218988.292042912] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1796218988.310733649] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1796218988.311583931] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218988.494306953] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218988.494668333] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796218988.494705122] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218988.510012705] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218988.691845708] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218988.691917482] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796218988.691932529] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1796218988.710119192] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1796218988.710290546] [behavior_server]: Turning 1.57 for spin behavior.
+[controller_server-4] [INFO] [1796218989.158047161] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218989.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-8] [WARN] [1796218991.764097479] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796218991.777179536] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1796218993.179157048] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218993.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-8] [WARN] [1796218995.710468189] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-7] [INFO] [1796218996.410666340] [behavior_server]: spin completed successfully
+[planner_server-6] [WARN] [1796218996.441120662] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218996.441271482] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796218996.441293946] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796218996.459995973] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796218996.492232161] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796218996.492328981] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796218996.492353622] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1796218996.510554792] [behavior_server]: Running wait
+[controller_server-4] [INFO] [1796218997.162585692] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796218997.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-8] [WARN] [1796218997.762474529] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1796219001.176810366] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219001.033 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-8] [WARN] [1796219001.794055182] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-7] [INFO] [1796219003.710867453] [behavior_server]: wait completed successfully
+[planner_server-6] [WARN] [1796219003.740856254] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796219003.741131093] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796219003.741164323] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796219003.758036086] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-8] [WARN] [1796219003.768949194] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-6] [WARN] [1796219003.893185631] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796219003.893261056] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796219003.893276711] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1796219003.905283941] [behavior_server]: Running backup
+[controller_server-4] [INFO] [1796219005.157078593] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219005.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-8] [WARN] [1796219007.266072250] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1796219008.662941506] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219008.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-8] [WARN] [1796219009.765024344] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1796219012.666823304] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219012.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-7] [INFO] [1796219013.305782563] [behavior_server]: backup completed successfully
+[planner_server-6] [WARN] [1796219013.336167181] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796219013.336325901] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796219013.336345900] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796219013.355195438] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796219013.497292773] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796219013.497429874] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796219013.497451497] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1796219013.515022789] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1796219013.516647340] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1796219013.690401800] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796219013.690652968] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796219013.690701977] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1796219013.715834051] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-8] [WARN] [1796219013.718477158] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-6] [WARN] [1796219013.888243569] [planner_server]: GridBased: failed to create plan with tolerance 0.30.
+[planner_server-6] [WARN] [1796219013.888333413] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (9.80, 1.30)
+[planner_server-6] [WARN] [1796219013.888350019] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-8] [WARN] [1796219013.914548845] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-8] [ERROR] [1796219013.915030956] [bt_navigator]: Goal failed
+[bt_navigator-8] [INFO] [1796219013.944870921] [bt_navigator]: Begin navigating from current location (5.07, 3.00) to (2.60, 2.20)
+[controller_server-4] [INFO] [1796219013.966805597] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1796219014.061054884] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219014.201496005] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219014.332600374] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219014.606099135] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219014.746400647] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219015.039376276] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219015.039499124] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219015.170091350] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219015.443453242] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219015.718300658] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219015.981957300] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219016.033450771] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796219016.167540296] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219016.033 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219016.246988240] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219016.402200589] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219016.529827730] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219016.660852109] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219016.943313586] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219017.065840740] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219017.065947835] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219017.338986349] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219017.489266856] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219017.764019324] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219018.039626087] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219018.092235136] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1796219018.323446230] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 554.420000 but the latest data is at time 554.400000, when looking up transform from frame [odom] to frame [map]
+[controller_server-4] [ERROR] [1796219018.323610358] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-4] [WARN] [1796219018.324187007] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1796219018.336363665] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1796219018.338330570] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1796219018.570959458] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219018.757928590] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796219018.767030081] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219018.823886374] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219019.098138513] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219019.124021517] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219019.250865099] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219019.411316829] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219019.556042597] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219019.648410967] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219019.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219019.774062293] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219019.877641965] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219020.027840289] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219020.218149310] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219020.218255287] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219020.373613028] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219020.527756261] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219020.697467674] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219020.854128921] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219021.011939677] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219021.201323746] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219021.201483673] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219021.356955148] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219021.532696867] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219021.714030673] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219021.763596394] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1796219021.776598943] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219021.902804625] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219022.078327317] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219022.259448452] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219022.259526127] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219022.464814709] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219022.649385399] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219022.820087815] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219022.984537056] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219023.143492389] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219023.308602426] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219023.308688226] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219023.467233506] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219023.621057980] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219023.780202314] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219024.083604900] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219024.169277930] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219024.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219024.237977773] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219024.283749465] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219024.398335886] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219024.556072653] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219024.701537531] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219024.897160532] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219025.011244588] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219025.306175451] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219025.306452606] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219025.467275893] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219025.660754826] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219025.763356562] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219025.913965736] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219026.206608006] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219026.357387844] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219026.357460689] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1796219026.517548840] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 559.620000 but the latest data is at time 559.600000, when looking up transform from frame [odom] to frame [map]
+[controller_server-4] [ERROR] [1796219026.517831698] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-4] [WARN] [1796219026.518342345] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1796219026.537892153] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1796219026.538081808] [behavior_server]: Turning 1.57 for spin behavior.
+[bt_navigator-8] [WARN] [1796219027.757577390] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1796219028.166394203] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219028.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796219032.161709980] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219032.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-7] [INFO] [1796219035.138385908] [behavior_server]: spin completed successfully
+[controller_server-4] [INFO] [1796219035.188179194] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1796219035.323052999] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219035.446631628] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219035.596245211] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219035.899271477] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219036.168915087] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219036.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219036.172102748] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219036.324472752] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219036.324539674] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1796219036.618229393] [controller_server]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 566.520000 but the latest data is at time 566.500000, when looking up transform from frame [odom] to frame [map]
+[controller_server-4] [ERROR] [1796219036.618580358] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-4] [WARN] [1796219036.619263508] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1796219036.637604183] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1796219036.639393003] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1796219036.745269057] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219036.766080113] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219036.903496796] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219037.039660873] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219037.180888396] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219037.339581081] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219037.339695518] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219037.664579773] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219037.779342429] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219037.920284555] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219038.204944992] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219038.355079839] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219038.458035636] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219038.613921668] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219038.737544088] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219038.991059982] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219039.145422381] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219039.280328752] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219039.332322947] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219039.565020134] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219039.721838942] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219039.879031141] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219040.074685206] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219040.163769414] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219040.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219040.253727213] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219040.431204703] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219040.431702914] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219040.598164146] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219040.732694329] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219040.805995763] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219040.971953023] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219041.130224919] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219041.296491619] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219041.455585139] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219041.455665097] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219041.630090018] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219041.799839388] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219041.957126828] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219042.113924794] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219042.418192761] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219042.418293158] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219042.573908884] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219042.723898299] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219042.763381092] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219042.904403692] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219043.089318807] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219043.212697622] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219043.352938869] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219043.409489152] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219043.635423143] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219043.713775646] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219043.776811374] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219044.080224920] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219044.158667238] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219044.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219044.203448686] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219044.354426483] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219044.508323043] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219044.508427380] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219044.657284864] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219044.821087321] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219044.965327599] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219045.121550191] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219045.271847788] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219045.427380990] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219045.472196556] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219045.577187629] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219045.711079434] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219045.865478348] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219045.980657721] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219046.245281254] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219046.499120155] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219046.499214163] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219046.755286842] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219046.999578674] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219047.113462813] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219047.356251128] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219047.475768124] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219047.597638496] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219047.597738418] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796219047.655879388] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219047.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219047.727150568] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219047.971863916] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219048.101088560] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219048.217829035] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219048.344142072] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219048.473491359] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219048.593808183] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219048.593867710] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219048.704351509] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219048.951096374] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219049.069103539] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219049.187190529] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219049.319347418] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219049.555364955] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219049.692703704] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219049.692902598] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219049.915108027] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219050.045717483] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219050.279615910] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219050.399467982] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219050.663372515] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219050.664053989] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219050.927029528] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219051.155084585] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219051.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219051.213447430] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219051.466707359] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219051.666818726] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219051.751714908] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219051.921588260] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219052.185189024] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219052.478189383] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219052.618194690] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219052.758372145] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219052.758589656] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219053.032155640] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219053.306018444] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219053.590569609] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219053.740770595] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219053.876635207] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219054.172228003] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219054.309581088] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219054.453111321] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219054.757903791] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219054.758008416] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219055.040482380] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219055.127163913] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219055.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219055.173602214] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219055.447202286] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219055.717112366] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219055.722896077] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219055.774159677] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219055.975982130] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219056.230048941] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219056.484144326] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219056.748558881] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219056.800805004] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219057.013844710] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219057.168232592] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219057.296392424] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219057.437155614] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219057.691236817] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219057.841412034] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219057.965787348] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219058.095706656] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219058.361576814] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219058.604311006] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219058.662317727] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219058.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219058.736870680] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219058.864999915] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219058.865224029] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219059.128530587] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219059.351865292] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219059.471804348] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219059.583168218] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219059.701826800] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219059.822436995] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219059.828728854] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219059.972372569] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219060.112669742] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219060.233355469] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219060.488050786] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219060.746288725] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219060.897056890] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219061.013999012] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219061.171526998] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219061.305407169] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219061.571714779] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219061.725290101] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219061.865064375] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219061.921872641] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219061.998157550] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219062.145676463] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219062.175337275] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219062.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219062.401813294] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219062.674407937] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219062.826345657] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219062.976650576] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219063.099123805] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219063.230222706] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219063.384881008] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219063.524206552] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219063.653083265] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219063.804922600] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219063.955131392] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219064.080722690] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219064.364571353] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219064.484626296] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219064.740419601] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219065.003333218] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219065.003487755] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219065.288473253] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219065.403020146] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219065.520682520] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219065.652826169] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219065.659716364] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219065.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219065.926271141] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219066.076433958] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219066.180865085] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219066.425721160] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219066.553454776] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219066.663819506] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219066.796836582] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219067.030488356] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219067.030584691] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219067.151368245] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219067.434757878] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219067.537772880] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219067.760174009] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219067.881099908] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219068.032766762] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [ERROR] [1796219068.033089720] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1796219068.033592655] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1796219068.055135521] [behavior_server]: Running wait
+[controller_server-4] [INFO] [1796219069.153947569] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219069.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [INFO] [1796219072.664974023] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219072.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[behavior_server-7] [INFO] [1796219074.755637881] [behavior_server]: wait completed successfully
+[controller_server-4] [INFO] [1796219074.803527738] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1796219074.853833636] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219074.957149017] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219075.220343253] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219075.494096424] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219075.647655651] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219075.798474775] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219075.851608998] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219076.062294527] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219076.152220432] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219076.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219076.316280670] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219076.559363333] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219076.678625152] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219076.713628730] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219076.808692618] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219076.912716741] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219076.914205292] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219077.145503645] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219077.256918100] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219077.396923826] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219077.525957118] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219077.780479665] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219077.930600162] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219078.043890671] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219078.297211879] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219078.560540135] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219078.824352143] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219078.974855026] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219079.099580184] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219079.135111836] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219079.265070874] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219079.406386905] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219079.563506770] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219079.652668451] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219079.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219079.742804483] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219079.909744094] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219079.942952859] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1796219079.984080072] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219080.047563619] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219080.216073580] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219080.339947596] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219080.500660702] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219080.655903682] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219080.793270408] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219080.934557796] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219081.086976613] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219081.087091875] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219081.382504097] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219081.520155463] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219081.652165645] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219081.945659921] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219082.002315958] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219082.076395626] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219082.261553146] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219082.537171767] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219082.799257171] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219082.919661900] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219083.051321998] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219083.051410081] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219083.314086081] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219083.567889658] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219083.652984165] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219083.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219083.841315812] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219084.104337297] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219084.104555297] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219084.357577329] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219084.621611713] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219084.747618483] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219084.884564218] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219085.084705197] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219085.147306825] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219085.297582145] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219085.452706371] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219085.576689612] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219085.851720653] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219086.136536941] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219086.136646032] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219086.291053995] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219086.429333554] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219086.582414883] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219086.720110963] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219087.012672381] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219087.175568939] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219087.175681817] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1796219087.185517207] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219087.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219087.469561007] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219087.622998113] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219087.773010620] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219087.929340647] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219088.096548733] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219088.250715887] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219088.250832123] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219088.411240960] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219088.565908624] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219088.725290892] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [ERROR] [1796219088.725395193] [controller_server]: Failed to make progress
+[controller_server-4] [WARN] [1796219088.726056616] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1796219088.754313841] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1796219088.755732590] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1796219089.029000715] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219089.182460664] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219089.229107746] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219089.333245213] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219089.626060867] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219089.787292369] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219089.951252623] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219090.111191458] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219090.264538734] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219090.264611075] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219090.414566413] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219090.699335678] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219090.853690190] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219091.012825218] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219091.173310698] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219091.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219091.309668290] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219091.309823479] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219091.603441713] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219091.742199374] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219091.892140907] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219092.043759302] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219092.198433990] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219092.329059544] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219092.329151978] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219092.476771872] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219092.801060915] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219092.955229947] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219093.127805087] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219093.295906103] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219093.296008914] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219093.470992543] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219093.636852510] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219093.825691596] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[bt_navigator-8] [WARN] [1796219093.862895275] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [WARN] [1796219093.989557324] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219094.190147697] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219094.347807071] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219094.347964379] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219094.525190621] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219094.681989238] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219094.846853433] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219095.005289548] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219095.161132962] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219095.185038224] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219095.032 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-4] [WARN] [1796219095.318274611] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219095.368794097] [controller_server]: Passing new path to controller.
+[controller_server-4] [WARN] [1796219095.523655813] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219095.668655833] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219095.837960831] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219096.001691812] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [WARN] [1796219096.171550136] [controller_server]: Control loop missed its desired rate of 20.0000Hz
+[controller_server-4] [INFO] [1796219096.356372883] [controller_server]: Reached the goal!
+[controller_server-4] [INFO] [1796219096.357758194] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [INFO] [1796219096.501653571] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1796219096.533408762] [bt_navigator]: Goal succeeded
+[controller_server-4] [INFO] [1796219099.713421209] [local_costmap.local_costmap]: Message Filter dropping message: frame 'map' at time 1796219099.532 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

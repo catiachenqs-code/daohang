@@ -1,0 +1,50 @@
+# Nav2 collision_monitor 参数（ROS 2 Humble）
+# 注意：本文件里所有多边形、高度滤波、时间阈值均为【假设值/推算】，实车或 M2 仿真联调需实测核对。
+collision_monitor:
+  ros__parameters:
+    use_sim_time: True
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+    cmd_vel_in_topic: "/cmd_vel_raw"
+    cmd_vel_out_topic: "/cmd_vel"
+    transform_tolerance: 0.2         # 假设值
+    source_timeout: 2.0              # 假设值
+    base_shift_correction: True
+    stop_pub_timeout: 2.0            # 假设值
+
+    polygons: ["PolygonStop", "PolygonSlow"]
+    PolygonStop:
+      type: "polygon"
+      # 假设值：包含底盘 (0.80x0.70 m) 与机械臂收起后安全外扩余量的停车区
+      points: [0.48, 0.38, 0.48, -0.38, -0.45, -0.38, -0.45, 0.38]
+      action_type: "stop"
+      max_points: 3                  # 假设值（= 触发碰撞停车所需的最小点数门限，不是允许上限；>=3 个点进入区域才动作）
+      visualize: True
+      polygon_pub_topic: "polygon_stop"
+      enabled: True
+    PolygonSlow:
+      type: "polygon"
+      # 假设值：靠近目标时的减速区。前界 0.75 -> 0.64 m：实测停靠时台车角墩
+      # 位于 base_link 前方约 0.67 m，0.75 m 前界会把角墩长期圈进减速区，
+      # slowdown_ratio 0.4 把对接角速度 0.30 -> 0.12 rad/s，直接放大精对准超时。
+      points: [0.64, 0.50, 0.64, -0.50, -0.55, -0.50, -0.55, 0.50]
+      action_type: "slowdown"
+      max_points: 3                  # 假设值（= 触发减速所需的最小点数门限，不是允许上限；>=3 个点进入区域才动作）
+      slowdown_ratio: 0.4            # 假设值
+      visualize: True
+      polygon_pub_topic: "polygon_slowdown"
+      enabled: True
+
+    observation_sources: ["scan", "depth_points"]
+    scan:
+      type: "scan"
+      topic: "/scan"
+      enabled: True
+    depth_points:
+      type: "pointcloud"
+      topic: "/depth/points"
+      # 推算/假设值：base_link 离地约 0.31 m，地面位于 base_link 下约 -0.31 m；
+      # min_height=-0.22 m 滤除地面，max_height=1.05 m 覆盖 0.52 m 悬空平放网片与收起机械臂高度包络
+      min_height: -0.22
+      max_height: 1.05
+      enabled: True

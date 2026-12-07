@@ -1,0 +1,53 @@
+# slam_toolbox 同步建图配置（Humble 2.6.10），节点：sync_slam_toolbox_node。
+#
+# 由 ranger_mini_v3_nav2/config/slam_toolbox.yaml 派生，原文件不动。
+# slam_toolbox 对不认识的键和非法枚举取值都静默回退默认值，所以本文件每个键
+# 都必须过 scripts/wsl_slam_key_audit.sh（问题键 0 个才算合格）。
+#
+# 相对原文件的改动（2026-12-01 审计依据）：
+#   linear_update / angular_update   已删：该版本不存在这两个键，实际生效的是
+#       minimum_travel_distance / minimum_travel_heading（默认各 0.5）。
+#       原注释的意图是 0.15 m / 0.20 rad，这里按该意图写成真实键。
+#       ⚠ 旧地图 lab.pgm 是在 0.5 / 0.5 下建的，本文件 0.15 / 0.20 没有实测验证过，
+#         同步节点逐帧排队处理，阈值放低会增加处理量，实机或回放前先看队列是否积压。
+#   ceres_trust_strategy             LEVENBERG_MARQUARDT 非法，写成求解器认识的 LM
+#                                    （等同原先静默回退的默认值，行为不变）。
+#   ceres_dogleg_type                已删：只在 DOGLEG 策略下读取，LM 下是死键。
+#   ceres_use_nonmonotonic_steps / loop_match_maximum_submaps /
+#   loop_search_space_smoothing_distance   已删：该版本不存在。
+#   use_sim_time                     已删：由启动文件的 use_sim_time 参数决定。
+#
+# 坐标系 base_link / odom / map 与 scan 话题 /scan 沿用仿真命名，实车的实际
+# frame 名与话题名没有核实（出厂栈未给），上车后以 view_frames 实查为准。
+# map→odom 由本节点发布；同时运行的 AMCL 必须关掉 tf_broadcast，否则两个发布者冲突。
+slam_toolbox:
+  ros__parameters:
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LM
+
+    base_frame: base_link
+    odom_frame: odom
+    map_frame: map
+    scan_topic: /scan
+    mode: mapping
+
+    # 雷达有效距离按 20 m 减 2 m 余量；分辨率沿用原配置
+    resolution: 0.05
+    max_laser_range: 18.0
+    minimum_time_interval: 0.5
+    throttle_scans: 1
+
+    # 起步阶段低速遥控（<=0.3 m/s），触发阈值放低以保证闭环约束足够密（未验证，见文件头）
+    minimum_travel_distance: 0.15
+    minimum_travel_heading: 0.20
+    map_update_interval: 3.0
+    transform_publish_period: 0.05   # map->odom @20Hz
+
+    # 实验室单房间、轨迹会绕圈，开闭环检测
+    loop_search_space_resolution: 0.05
+    loop_search_maximum_distance: 4.0
+    loop_match_minimum_chain_size: 8
+
+    debug_logging: false

@@ -1,0 +1,235 @@
+<?xml version="1.0" ?>
+<!-- 基于 2026-12-04 机械臂钢筋绑扎实拍视频帧目测估算构建的仿真世界。
+     所有尺寸均为【视频目测估算/假设值】，实车前须用卷尺复核：
+     - 蓝色矮台车台面：1.60 m (长) x 0.80 m (宽)，台面顶高 0.33 m（厚 0.03 m）
+     - 下方金属框体：1.54 m x 0.74 m，高 0.20 m（z = 0.10..0.30 m，含脚轮总高 0.30 m）
+     - 四角脚轮：z = 0.00..0.10 m
+     - 上方平放钢筋网：4 根纵筋 x 8 根横筋，间距 0.20 m（跨度 1.40 m x 0.60 m），
+       钢筋直径 0.016 m，经支腿架高至网面中心 z = 0.41 m（台面上方约 0.08 m）。 -->
+<sdf version="1.7">
+  <world name="laboratory">
+    <physics name="5ms" type="ignored">
+      <max_step_size>0.005</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin name="gz::sim::systems::Physics" filename="libignition-gazebo6-physics-system.so"/>
+    <plugin name="gz::sim::systems::UserCommands" filename="libignition-gazebo6-user-commands-system.so"/>
+    <plugin name="gz::sim::systems::SceneBroadcaster" filename="libignition-gazebo6-scene-broadcaster-system.so"/>
+    <plugin name="gz::sim::systems::Contact" filename="libignition-gazebo6-contact-system.so"/>
+    <plugin name="gz::sim::systems::Sensors" filename="libignition-gazebo6-sensors-system.so"/>
+    <plugin name="gz::sim::systems::Imu" filename="libignition-gazebo6-imu-system.so"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 0.2 -1</direction>
+      <attenuation><range>1000</range></attenuation>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+          <material>
+            <ambient>0.48 0.48 0.48 1</ambient>
+            <diffuse>0.62 0.62 0.62 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="marking_north_safety_line">
+      <static>true</static>
+      <link name="line">
+        <visual name="visual">
+          <pose>6.25 5.5 0.006 0 0 0</pose>
+          <geometry><box><size>9.9 0.12 0.012</size></box></geometry>
+          <material>
+            <ambient>0.85 0.8 0.1 1</ambient>
+            <diffuse>0.9 0.85 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_north_center">
+      <static>true</static>
+      <pose>6.25 5.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>7.5 0.20 1.0</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>7.5 0.20 1.0</size></box></geometry>
+          <material><ambient>0.54 0.57 0.60 1</ambient><diffuse>0.68 0.71 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_west">
+      <static>true</static>
+      <pose>1.2 3.4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.20 4.2 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.20 4.2 1.0</size></box></geometry>
+          <material><ambient>0.54 0.57 0.60 1</ambient><diffuse>0.68 0.71 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static>
+      <pose>11.3 3.4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.20 4.2 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.20 4.2 1.0</size></box></geometry>
+          <material><ambient>0.54 0.57 0.60 1</ambient><diffuse>0.68 0.71 0.74 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_partition_south">
+      <static>true</static>
+      <pose>5.7 1.8 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.20 1.0 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.20 1.0 1.0</size></box></geometry>
+          <material><ambient>0.48 0.52 0.56 1</ambient><diffuse>0.62 0.66 0.70 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_partition_north">
+      <static>true</static>
+      <pose>5.7 4.9 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.20 1.2 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.20 1.2 1.0</size></box></geometry>
+          <material><ambient>0.48 0.52 0.56 1</ambient><diffuse>0.62 0.66 0.70 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 保留原有竖放网片以兼容既有竖放用例 -->
+    <include>
+      <uri>model://rebar_mesh_5x5</uri>
+      <name>rebar_vertical</name>
+      <pose>2.8 4.75 0.316 1.5707963267948966 0 0</pose>
+    </include>
+
+    <!-- 视频同款：蓝色矮台车 + 4x8 平放钢筋网（中心 3.60, 1.85, 0.0）
+         东西向净空：西墙 1.3..2.8 (1.5 m)，南隔墙 4.4..5.6 (1.2 m)；
+         北侧作业区净空：y = 2.25..4.75 (2.5 m)，支持单/双站停靠。 -->
+    <model name="rebar_tying_table">
+      <static>true</static>
+      <pose>3.60 1.85 0.0 0 0 0</pose>
+
+      <!-- 蓝色台面板：1.60 x 0.80 x 0.03 m，顶面 z = 0.33 m -->
+      <link name="tabletop">
+        <pose>0 0 0.315 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>1.60 0.80 0.03</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.60 0.80 0.03</size></box></geometry>
+          <material>
+            <ambient>0.12 0.32 0.65 1</ambient>
+            <diffuse>0.18 0.45 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- 下方金属框体：1.54 x 0.74 x 0.20 m，z = 0.10..0.30 m（含脚轮总高 0.30 m） -->
+      <link name="cart_frame">
+        <pose>0 0 0.20 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>1.54 0.74 0.20</size></box></geometry></collision>
+        <visual name="visual">
+          <geometry><box><size>1.54 0.74 0.20</size></box></geometry>
+          <material>
+            <ambient>0.55 0.58 0.60 1</ambient>
+            <diffuse>0.72 0.75 0.78 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- 4 个脚轮：z = 0.00..0.10 m -->
+      <link name="caster_sw">
+        <pose>-0.70 -0.32 0.05 0 0 0</pose>
+        <collision name="collision"><geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry>
+          <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.20 0.20 0.20 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="caster_se">
+        <pose>0.70 -0.32 0.05 0 0 0</pose>
+        <collision name="collision"><geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry>
+          <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.20 0.20 0.20 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="caster_nw">
+        <pose>-0.70 0.32 0.05 0 0 0</pose>
+        <collision name="collision"><geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry>
+          <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.20 0.20 0.20 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="caster_ne">
+        <pose>0.70 0.32 0.05 0 0 0</pose>
+        <collision name="collision"><geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.04</radius><length>0.10</length></cylinder></geometry>
+          <material><ambient>0.15 0.15 0.15 1</ambient><diffuse>0.20 0.20 0.20 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- 4x8 平放钢筋网（网面中心 z = 0.41 m，台面上方支腿高 0.08 m） -->
+      <link name="rebar_grid_4x8">
+        <!-- 4 根纵向长筋（沿 X，长 1.52 m，y = -0.30, -0.10, +0.10, +0.30，z = 0.402） -->
+        <collision name="long_0"><pose>0 -0.30 0.402 0 1.57079632679 0</pose><geometry><cylinder><radius>0.008</radius><length>1.52</length></cylinder></geometry></collision>
+        <visual name="long_0_v"><pose>0 -0.30 0.402 0 1.57079632679 0</pose><geometry><cylinder><radius>0.008</radius><length>1.52</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="long_1"><pose>0 -0.10 0.402 0 1.57079632679 0</pose><geometry><cylinder><radius>0.008</radius><length>1.52</length></cylinder></geometry></collision>
+        <visual name="long_1_v"><pose>0 -0.10 0.402 0 1.57079632679 0</pose><geometry><cylinder><radius>0.008</radius><length>1.52</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="long_2"><pose>0 0.10 0.402 0 1.57079632679 0</pose><geometry><cylinder><radius>0.008</radius><length>1.52</length></cylinder></geometry></collision>
+        <visual name="long_2_v"><pose>0 0.10 0.402 0 1.57079632679 0</pose><geometry><cylinder><radius>0.008</radius><length>1.52</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="long_3"><pose>0 0.30 0.402 0 1.57079632679 0</pose><geometry><cylinder><radius>0.008</radius><length>1.52</length></cylinder></geometry></collision>
+        <visual name="long_3_v"><pose>0 0.30 0.402 0 1.57079632679 0</pose><geometry><cylinder><radius>0.008</radius><length>1.52</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <!-- 8 根横向短筋（沿 Y，长 0.72 m，x = -0.70..+0.70 步长 0.20，z = 0.418） -->
+        <collision name="cross_0"><pose>-0.70 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry></collision>
+        <visual name="cross_0_v"><pose>-0.70 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="cross_1"><pose>-0.50 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry></collision>
+        <visual name="cross_1_v"><pose>-0.50 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="cross_2"><pose>-0.30 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry></collision>
+        <visual name="cross_2_v"><pose>-0.30 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="cross_3"><pose>-0.10 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry></collision>
+        <visual name="cross_3_v"><pose>-0.10 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="cross_4"><pose>0.10 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry></collision>
+        <visual name="cross_4_v"><pose>0.10 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="cross_5"><pose>0.30 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry></collision>
+        <visual name="cross_5_v"><pose>0.30 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="cross_6"><pose>0.50 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry></collision>
+        <visual name="cross_6_v"><pose>0.50 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <collision name="cross_7"><pose>0.70 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry></collision>
+        <visual name="cross_7_v"><pose>0.70 0 0.418 1.57079632679 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.72</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+
+        <!-- 4 处网面支腿（连接台面 z=0.33 到钢筋网 z=0.402） -->
+        <visual name="standoff_sw"><pose>-0.70 -0.30 0.366 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.072</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+        <visual name="standoff_se"><pose>0.70 -0.30 0.366 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.072</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+        <visual name="standoff_nw"><pose>-0.70 0.30 0.366 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.072</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+        <visual name="standoff_ne"><pose>0.70 0.30 0.366 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.072</length></cylinder></geometry><material><ambient>0.28 0.26 0.24 1</ambient><diffuse>0.42 0.39 0.36 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

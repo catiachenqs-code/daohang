@@ -1,0 +1,112 @@
+=== [1/5] 启动 Gazebo (world=laboratory.sdf) ===
+=== [2/5] 启动 nav2_safe.launch.py (omni=true, 3d_costmap=true) ===
+/amcl -> active [3]
+=== [3/5] 发送 AMCL 初始位姿 (2.3, 2.4, 1.5708) 解锁 map->odom 并等待 Nav2/碰撞监控就绪 ===
+/bt_navigator -> active [3]
+/collision_monitor -> active [3]
+depth_points_probe: ('d435_link', 13432)
+=== [4/5] 运行用例 case_1_target_flat_task (/mnt/d/导航/ranger_mini_v3_mission/config/target_flat_task.yaml, true=(4.00,1.85,0.00)) ===
+--- case_1_target_flat_task mission report ---
+{
+    "map_id": "rebar_flat_target_frame",
+    "completed": false,
+    "stations_planned": 2,
+    "stations_succeeded": 1,
+    "plan_coverage": 1.0,
+    "total_duration_s": 218.76656,
+    "results": [
+        {
+            "station_id": 0,
+            "success": true,
+            "failure_reason": 0,
+            "failure_name": "FAIL_NONE",
+            "attempts": 1,
+            "duration_s": 42.154999,
+            "detail": "\u4fdd\u6301 2.01s \u901a\u8fc7\uff0c\u5bf9\u63a5\u6210\u529f",
+            "final_pose": {
+                "x": -1.0287319000637207,
+                "y": 0.07519423043962714,
+                "yaw": -0.5308195220241047
+            },
+            "anchor_err_pos": 0.05986270681023598,
+            "anchor_err_yaw": 0.007220746483653784,
+            "truth_anchor_err_pos": 0.05986270771142649,
+            "truth_anchor_err_yaw": 0.007220746425805835,
+            "station_nominal": {
+                "x": -1.0261215932167727,
+                "y": 0.1350000000000003,
+                "yaw": -0.5235987755982983
+            },
+            "tol_xy": 0.07999999821186066,
+            "tol_yaw": 0.0872659981250763,
+            "work_success": false,
+            "completed_node_ids": [
+                1,
+                2,
+                3
+            ],
+            "unreachable_node_ids": [
+                4
+            ],
+            "work_detail": "\u5b58\u5728\u591f\u4e0d\u7740\u8282\u70b9: [4]"
+        },
+        {
+            "station_id": 0,
+            "success": false,
+            "failure_reason": 5,
+            "failure_name": "FAIL_ABORTED",
+            "attempts": 1,
+            "duration_s": 34.450001,
+            "detail": "\u88ab\u5916\u90e8\u53d6\u6d88",
+            "final_pose": {
+                "x": -0.7149731843243144,
+                "y": 0.8437607493767522,
+                "yaw": 0.16359859705268945
+            },
+            "anchor_err_pos": 0.05248016119003296,
+            "anchor_err_yaw": 0.6871973872184753,
+            "truth_anchor_err_pos": 0.06246875444832139,
+            "truth_anchor_err_yaw": 0.595506959701281,
+            "station_nominal": {
+                "x": -0.6626279441628824,
+                "y": 0.8400000000000003,
+                "yaw": -0.5235987755982983
+            },
+            "tol_xy": 0.07999999821186066,
+            "tol_yaw": 0.0872659981250763
+        }
+    ],
+    "abort_reason": "cancelled",
+    "error": "",
+    "replan_count": 1,
+    "unreachable_node_ids": [],
+    "started_at": "2026-12-07T11:10:06+08:00",
+    "finished_at": "2026-12-07T11:13:45+08:00"
+}
+--- case_1_target_flat_task telemetry ---
+{
+  "gt_samples": 4000,
+  "min_stowed_arm_clearance_m": 0.2279,
+  "perception_locked": true,
+  "perception_max_confidence": 1.0,
+  "perception_target_pose_odom": [
+    3.9411846284301117,
+    1.9170348777210067,
+    -0.022291162089537412
+  ],
+  "perception_err_pos_m": 0.0892,
+  "perception_err_yaw_deg": 1.277,
+  "work_station_gt_poses": [
+    [
+      2.8992936447354167,
+      1.734881672298922,
+      -0.4175374724463595
+    ]
+  ],
+  "true_reachable_nodes": 2,
+  "total_nodes": 4,
+  "true_reach_coverage": 0.5,
+  "cmd_vel_raw_msgs": 4139,
+  "cmd_vel_out_msgs": 3222,
+  "cm_speed_reductions": 81
+}=== [5/5] M2 批次运行结束 ===

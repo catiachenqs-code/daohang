@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ranger_mini_v3_interfaces</name>
+  <version>0.1.0</version>
+  <description>
+    Three-stage contract for the 2027 navigation-docking project:
+    S1 TaskMap -> S2 StationPlan -> S3 DockingResult. Messages, services and
+    the DockToStation action. Frozen at G0; changes need a version bump and
+    review (see README.md).
+  </description>
+  <maintainer email="nav@todo.todo">navigation team</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>builtin_interfaces</depend>
+
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

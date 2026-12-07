@@ -1,0 +1,18 @@
+# S3 对外动作：到一个站位并精确对接。
+Station station
+bool skip_staging                       # true = 不走 Nav2，从当前位置直接进入 APPROACH（调试/重试）
+---
+DockingResult result
+---
+uint8 PHASE_IDLE=0
+uint8 PHASE_STAGING=1                   # Nav2 导航到预备位姿
+uint8 PHASE_SETTLING=2                  # 停稳并收集多帧估计
+uint8 PHASE_APPROACH=3                  # 粗接近
+uint8 PHASE_FINE_ALIGN=4                # 精对准
+uint8 PHASE_VERIFY=5                    # 保持并校验是否进入容差域
+uint8 PHASE_DONE=6
+uint8 phase
+float32 err_pos                         # 当前相对 nominal 的位置误差，米
+float32 err_yaw                         # 当前朝向误差，弧度（取绝对值）
+float32 elapsed_s
+string detail

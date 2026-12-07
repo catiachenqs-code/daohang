@@ -1,0 +1,73 @@
+# ranger_mini_v3_stationplan 参数。
+# 用法：ros2 run ranger_mini_v3_stationplan stationplan_node \
+#         --ros-args --params-file <本文件>
+#
+# 标注"假设值"的量都没有实测/URDF 采样依据，默认值只是为了先跑通，
+# 集成前请由上游核对或实测覆盖。
+stationplan_node:
+  ros__parameters:
+    # 占据栅格话题；空字符串 = 不用栅格，按全自由空间规划。
+    costmap_topic: ""
+    # 静态地图（map_server 风格 yaml）。非空时启动即加载，实时栅格到达后覆盖。
+    # 实验室图：/mnt/d/导航/ranger_mini_v3_nav2/maps/lab.yaml
+    # 注意 lab.pgm 是 2026-10 建图时的静态图，不含钢筋笼。
+    map_yaml: ""
+    map_frame: "map"
+    tf_timeout_s: 0.20
+
+    # 臂基座相对 base_link 的水平偏移：xacro 的 arm_base_joint origin=(0.25, 0, 0)。
+    # arm_offset_z 为安装垫高（URDF 现为 0），改硬件时再调。
+    arm_offset_x: 0.25
+    arm_offset_y: 0.0
+    arm_offset_z: 0.0
+
+    # 环形可达域（目标到臂基座的水平距离 / 目标相对臂基座的高度）。
+    # 【推算假设值】厂家标称法兰臂展 988 mm + 绑扎枪 0.2~0.3 m = 1.2~1.5 m，
+    # 留安全余量暂取 reach_r_max = 1.15 m（实测后调整）。
+    reach_r_min: 0.40
+    reach_r_max: 1.15
+    reach_z_min: -0.20
+    reach_z_max: 1.30
+
+    # 候选站位采样：base_link 到目标点的距离环 × 方位角网格。
+    # 【假设值】距离环与方位步长未做实验标定。
+    candidate_distances: [0.70, 0.85, 0.95, 1.10]
+    bearing_start_deg: -180.0
+    bearing_end_deg: 180.0
+    bearing_step_deg: 30.0
+    # 车头朝向目标之外的固定偏置（度），0 = 正对目标。
+    candidate_yaw_bias_deg: 0.0
+
+    # 底盘 footprint 半长/半宽：来自 ranger_mini_v3_nav2/config/nav2_params.yaml
+    # 的 footprint [[0.40, 0.35], ...]（已含臂/枪外伸 padding）。
+    footprint_half_length: 0.40
+    footprint_half_width: 0.35
+
+    # 车体矩形（外扩该余量，米）不得罩住任何目标节点，站位与预备位姿都检查。
+    # 不区分节点高度（竖直网/笼底通常落地，保守处理）。【假设值】
+    target_keepout_margin: 0.10
+    # 目标外轮廓（extent）外扩安全间隙作为禁入区，防机械臂/底盘撞到悬空平放网片边缘。【假设值】
+    target_box_clearance: 0.12
+
+    # staging pose 沿车头反方向后退距离。【假设值】
+    staging_offset: 0.60
+
+    # 停靠容差。【假设值】技术路线 v2 默认先取 0.08 m / 5°（0.087266 rad），
+    # 并支持由可达余量动态导出（tol_from_reach_margin）。
+    tol_xy: 0.08
+    tol_yaw: 0.087266
+    tol_from_reach_margin: false
+    tol_margin_ratio: 0.50
+    tol_xy_min: 0.02
+    tol_yaw_min: 0.03
+
+    # 效用权重：效用 = 新覆盖数 - λ·行程(m) - μ·近障碍惩罚(0..1)。
+    # 【假设值】未调参。
+    lambda_travel: 0.30
+    mu_obstacle: 1.00
+    # 近障碍惩罚的饱和距离：clearance 小于该值时线性惩罚。【假设值】
+    safe_clearance: 0.50
+
+    # 栅格语义：未知格是否按占据处理（保守默认 true）。
+    unknown_as_occupied: true
+    occupied_threshold: 50

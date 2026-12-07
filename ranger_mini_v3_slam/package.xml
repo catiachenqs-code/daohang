@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ranger_mini_v3_slam</name>
+  <version>0.1.0</version>
+  <description>
+    Synchronous slam_toolbox configuration and launch for the Ranger Mini V3.
+    Launch/config only. Every parameter key is checked by
+    scripts/wsl_slam_key_audit.sh because slam_toolbox silently ignores unknown keys.
+  </description>
+  <maintainer email="nav@todo.todo">navigation team</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

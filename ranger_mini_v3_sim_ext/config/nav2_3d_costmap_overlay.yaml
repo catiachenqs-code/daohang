@@ -1,0 +1,25 @@
+# Nav2 local_costmap 3D 障碍层叠加配置（不改 ranger_mini_v3_nav2 原文件）
+# 让 D435 三维点云进入局部代价地图并带高度过滤，用于“看到”0.52 m 高的悬空平放网片边缘。
+# 所有高度、距离、包络参数均为【假设值/推算】，M2 仿真与实车实测后核对。
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      # 假设值：在底盘足迹基础上补充机械臂收起后的三维水平/高度包络说明
+      # 底盘平面 footprint: [[0.40, 0.35], [0.40, -0.35], [-0.40, -0.35], [-0.40, 0.35]]
+      # 机械臂收起三维包络（假设值）：x in [-0.42, 0.45], y in [-0.35, 0.35], z_base in [-0.15, 1.05]
+      plugins: ["obstacle_layer", "obstacle_layer_3d", "obstacle_layer_patch", "inflation_layer"]
+      obstacle_layer_3d:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: depth_points
+        depth_points:
+          topic: /depth/points
+          data_type: "PointCloud2"
+          clearing: true
+          marking: true
+          # 推算/假设值：2D 里程计 odom->base_link 的 z=0（同 collision_monitor），地面位于 -0.31 m；
+          # min_obstacle_height=-0.22 m 过滤地面并覆盖 0.09 m 以上台车框/网片，max_obstacle_height=1.05 m 覆盖收起臂顶
+          min_obstacle_height: -0.22    # 假设值：过滤地面 (-0.31 m)
+          max_obstacle_height: 1.05     # 假设值：覆盖平放网片与收起机械臂顶部高度
+          obstacle_max_range: 4.0       # 假设值
+          raytrace_max_range: 5.0       # 假设值

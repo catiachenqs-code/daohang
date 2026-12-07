@@ -1,0 +1,60 @@
+# ranger_mini_v3_targetperception 参数
+# 所有阈值、标准差与漂移参数均为【假设值】，实车/仿真联调后需按传感器实测调整。
+targetperception_node:
+  ros__parameters:
+    use_sim_time: true
+
+    # 话题与坐标系
+    cloud_topic: "/depth/points"
+    prior_topic: "/target_prior"
+    odom_topic: "/odom"
+    active_station_topic: "/docking/active_station"
+    target_pose_topic: "/target_perception/target_pose"
+    relative_pose_topic: "/docking/relative_pose"
+    confidence_topic: "/target_perception/confidence"
+    locked_topic: "/target_perception/locked"
+
+    odom_frame: "odom"
+    base_frame: "base_link"
+    target_frame: "target"
+    station_frame: "station"
+    publish_tf: true
+    publish_prior_tf_until_locked: true
+    base_height_m: 0.31               # 假设值：2D odom->base_link z=0 时还原点云离地高度
+    publish_hz: 20.0
+    tf_timeout_s: 0.10
+    cloud_stride: 2
+    stale_perception_s: 0.30          # 假设值
+
+    # 拟合与尺寸校验（假设值）
+    roi_margin_m: 0.65                # 假设值
+    denoise_cell_m: 0.02              # 假设值
+    denoise_min_pts: 3                # 假设值
+    ransac_thresh_m: 0.025            # 假设值
+    ransac_iters: 200                 # 假设值
+    min_inliers: 15                   # 假设值
+    size_tol_ratio: 0.25              # 假设值
+    min_visible_ratio: 0.40           # 假设值
+    partial_span_ratio: 0.88          # 假设值
+    max_thickness_margin_m: 0.10      # 假设值
+    max_segment_gap_m: 0.28           # 假设值
+    edge_band_m: 0.03                 # 假设值
+    prior_gate_normal_m: 0.45         # 假设值：竖放候选直线到先验点的法向距离上限（防误锁背景墙）
+    prior_gate_center_m: 0.70         # 假设值：竖放候选中心到先验点的平面距离上限
+    max_line_candidates: 6            # 假设值：竖放 RANSAC 多候选剥离条数
+    cloud_accum_window_s: 1.0         # 假设值：点云滑动窗口累积时长，0 关闭
+    cloud_accum_max_points: 24000     # 假设值：累积点数上限（仅单帧失败时用于重试）
+    base_sigma_xy_m: 0.015            # 假设值
+    base_sigma_yaw_rad: 0.015         # 假设值
+
+    # 里程计锁定与盲区推算（假设值）
+    lock_confirm_frames: 2            # 假设值
+    min_lock_confidence: 0.35         # 假设值
+    smooth_alpha: 0.35                # 假设值
+    update_gate_m: 0.25               # 假设值
+    update_gate_yaw: 0.35             # 假设值
+    odom_drift_xy_per_m: 0.02         # 假设值
+    odom_drift_yaw_per_m: 0.02        # 假设值
+    odom_drift_yaw_per_rad: 0.03      # 假设值
+    max_var_xy: 0.09                  # 假设值
+    max_var_yaw: 0.09                 # 假设值

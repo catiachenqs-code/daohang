@@ -1,0 +1,628 @@
+"""L2 目标点云拟合与尺寸校验（纯 Python + NumPy，不依赖 rclpy）。
+
+支持两类目标：
+- ``TYPE_VERTICAL (0)``：竖放网片/竖面目标，高度带裁剪后投影到 XY 平面拟合直线段；
+- ``TYPE_FLAT (1)``：平放网片/水平矩形目标，高度带裁剪后用最小周长+贴边度搜索拟合矩形。
+
+坐标系约定：
+- 所有输入点云与输出位姿均位于 ``odom``（或调用方统一的水平坐标系）；
+- 竖放目标 ``target`` 坐标系：原点在网片水平中心，``+X`` 沿网片长度方向
+  （与先验 ``rough_yaw`` 消歧），``+Y`` 垂直网面；
+- 平放目标 ``target`` 坐标系：原点在网片水平中心，``+X/+Y`` 分别对应先验尺寸
+  ``size_x / size_y``（方片由 ``rough_yaw`` 消歧）。
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Optional, Tuple
+
+import numpy as np
+
+from .cloud_ops import crop_height_and_roi, denoise_xy
+from .se2 import angle_diff, wrap_angle
+
+TYPE_VERTICAL = 0
+TYPE_FLAT = 1
+
+
+@dataclass(frozen=True)
+class TargetPriorSpec:
+    """目标先验描述（对应 TargetPrior.msg）。"""
+
+    target_type: int
+    rough_x: float
+    rough_y: float
+    rough_yaw: float
+    size_x: float
+    size_y: float
+    size_z: float = 0.0
+    z_min: float = 0.05
+    z_max: float = 0.80
+
+
+@dataclass(frozen=True)
+class FitParams:
+    """目标拟合与尺寸校验参数（默认值均为假设值，实车需标定）。"""
+
+    roi_margin_m: float = 0.65            # 假设值：先验外扩裁剪半径
+    denoise_cell_m: float = 0.02          # 假设值：去噪栅格尺寸
+    denoise_min_pts: int = 3              # 假设值：3x3 邻域最少点数
+    ransac_thresh_m: float = 0.025        # 假设值：直线内点阈值
+    ransac_iters: int = 200               # 假设值：确定性 RANSAC 迭代次数
+    min_inliers: int = 15                 # 假设值：最少有效点数
+    size_tol_ratio: float = 0.25          # 假设值：实测尺寸相对先验允许上浮比例
+    min_visible_ratio: float = 0.40       # 假设值：最少可见长度占比（<0.4 判为看不清）
+    partial_span_ratio: float = 0.88      # 假设值：低于该比例判为局部遮挡/只看到一半
+    max_thickness_margin_m: float = 0.10  # 假设值：竖放目标法向厚度允许余量
+    max_segment_gap_m: float = 0.28       # 假设值：沿线断续超过该间距视为离群尾段
+    edge_band_m: float = 0.03             # 假设值：矩形贴边奖励带宽
+    # 竖放多候选剥离与先验门限（假设值）：稀疏点云下单次 RANSAC 会直接抓点数
+    # 更多的背景墙（实验室北墙距竖放网片约 0.87 m），剥离出多条候选直线后再用
+    # 先验距离把墙筛掉，避免把墙当成目标锁定。
+    prior_gate_normal_m: float = 0.45     # 假设值：候选直线到先验点的法向距离上限
+    prior_gate_center_m: float = 0.70     # 假设值：候选中心到先验点的平面距离上限
+    max_line_candidates: int = 6          # 假设值：最多剥离的候选直线条数
+    base_sigma_xy_m: float = 0.015        # 假设值：基础位置标准差
+    base_sigma_yaw_rad: float = 0.015     # 假设值：基础航向标准差
+    seed: int = 42
+
+
+@dataclass(frozen=True)
+class FitResult:
+    """单帧目标拟合结果。"""
+
+    ok: bool
+    x: float = 0.0
+    y: float = 0.0
+    yaw: float = 0.0
+    confidence: float = 0.0
+    span_x: float = 0.0
+    span_y: float = 0.0
+    n_inliers: int = 0
+    var_xy: float = 1.0
+    var_yaw: float = 1.0
+    partial: bool = False
+    reason: str = ""
+
+
+def _fail(reason: str, n_inliers: int = 0) -> FitResult:
+    return FitResult(ok=False, n_inliers=n_inliers, reason=reason)
+
+
+def _trim_1d_outliers(vals: np.ndarray, max_gap: float,
+                      prior_val: float) -> np.ndarray:
+    """把一维投影按最大间隙切分成连通段，剔除孤立噪点段。"""
+    if vals.size <= 3:
+        return vals
+    order = np.argsort(vals)
+    sorted_v = vals[order]
+    diffs = np.diff(sorted_v)
+    splits = np.where(diffs > max_gap)[0]
+    if splits.size == 0:
+        return sorted_v
+    segments = np.split(sorted_v, splits + 1)
+    # 优先选点数多且靠近先验的段
+    best = max(
+        segments,
+        key=lambda seg: (
+            seg.size,
+            -abs(0.5 * (float(seg[0]) + float(seg[-1])) - prior_val),
+        ),
+    )
+    return best
+
+
+def _disambiguate_half_center(
+    lo: float,
+    hi: float,
+    prior_len: float,
+    prior_coord: float,
+    sensor_coord: Optional[float] = None,
+    fg_coords: Optional[np.ndarray] = None,
+) -> float:
+    """仅看到一半（span < partial_span_ratio * L）时恢复中心坐标。
+
+    优先级：
+    1. 若前景点 ``fg_coords`` 明显集中在近某侧，说明该侧被遮挡，中心朝该侧外推；
+    2. 若提供了传感器位置 ``sensor_coord``，传感器在 ``lo`` 侧则远端 ``+`` 侧被遮/出界，
+       从 ``lo`` 往外推半长；反之从 ``hi`` 往内推半长；
+    3. 否则选更接近先验坐标 ``prior_coord`` 的一端。
+    """
+    half = 0.5 * prior_len
+    cand_from_lo = lo + half
+    cand_from_hi = hi - half
+
+    if fg_coords is not None and fg_coords.size >= 3:
+        mid = 0.5 * (lo + hi)
+        n_lo = int(np.sum(fg_coords < mid))
+        n_hi = int(np.sum(fg_coords > mid))
+        if n_lo > n_hi + 2:
+            return cand_from_hi
+        if n_hi > n_lo + 2:
+            return cand_from_lo
+
+    if sensor_coord is not None:
+        margin = 0.05
+        if sensor_coord < lo - margin:
+            return cand_from_lo
+        if sensor_coord > hi + margin:
+            return cand_from_hi
+
+    if abs(cand_from_lo - prior_coord) <= abs(cand_from_hi - prior_coord):
+        return cand_from_lo
+    return cand_from_hi
+
+
+def _foreground_blocker_along_axes(
+    raw_xy: np.ndarray,
+    origin_xy: Tuple[float, float],
+    yaw: float,
+    u_lo: float,
+    u_hi: float,
+    v_lo: float,
+    v_hi: float,
+    sensor_xy: Optional[Tuple[float, float]],
+) -> Tuple[Optional[np.ndarray], Optional[np.ndarray]]:
+    """找出位于传感器与目标之间（近端遮挡物）的点的局部坐标。"""
+    if sensor_xy is None or raw_xy.size == 0:
+        return None, None
+    c, s = math.cos(yaw), math.sin(yaw)
+    dx = raw_xy[:, 0] - origin_xy[0]
+    dy = raw_xy[:, 1] - origin_xy[1]
+    u = c * dx + s * dy
+    v = -s * dx + c * dy
+
+    sx = sensor_xy[0] - origin_xy[0]
+    sy = sensor_xy[1] - origin_xy[1]
+    su = c * sx + s * sy
+    sv = -s * sx + c * sy
+
+    du = raw_xy[:, 0] - sensor_xy[0]
+    dy_s = raw_xy[:, 1] - sensor_xy[1]
+    dist_pts = np.hypot(du, dy_s)
+    center_u = 0.5 * (u_lo + u_hi)
+    center_v = 0.5 * (v_lo + v_hi)
+    dist_target = math.hypot(su - center_u, sv - center_v)
+    # 位于传感器和目标之间、且不在目标盒自身内部的前景点
+    in_front = dist_pts < max(0.05, dist_target - 0.12)
+    outside_box = (
+        (u < u_lo - 0.04) | (u > u_hi + 0.04)
+        | (v < v_lo - 0.04) | (v > v_hi + 0.04)
+    )
+    fg = in_front & outside_box
+    if not np.any(fg):
+        return None, None
+    return u[fg], v[fg]
+
+
+def _ransac_best_line(pts_xy: np.ndarray, params: FitParams,
+                      rng: np.random.Generator):
+    """在给定点集上跑一次确定性 RANSAC，返回 (布尔内点掩码, 内点数)。"""
+    n_pts = pts_xy.shape[0]
+    if n_pts < 2:
+        return None, 0
+    best_inliers = None
+    best_count = 0
+    for _ in range(params.ransac_iters):
+        i, j = rng.choice(n_pts, size=2, replace=False)
+        p1, p2 = pts_xy[i], pts_xy[j]
+        vec = p2 - p1
+        norm = float(math.hypot(vec[0], vec[1]))
+        if norm < 0.08:
+            continue
+        nx, ny = -vec[1] / norm, vec[0] / norm
+        dist = np.abs((pts_xy[:, 0] - p1[0]) * nx + (pts_xy[:, 1] - p1[1]) * ny)
+        mask = dist <= params.ransac_thresh_m
+        cnt = int(np.sum(mask))
+        if cnt > best_count:
+            best_count = cnt
+            best_inliers = mask
+    return best_inliers, best_count
+
+
+def _line_candidates(pts_xy: np.ndarray, params: FitParams):
+    """RANSAC + 剥离：逐条抽出最强直线，返回原索引空间上的布尔掩码列表。
+
+    稀疏点云且目标后方有实心墙时，单次 RANSAC 会直接抓到点数更多的墙
+    （实验室北墙距竖放网片约 0.87 m）。剥离后目标网片会作为后续候选出现，
+    再由先验距离门限把墙筛掉，避免把背景墙当成目标锁定。
+    """
+    rng = np.random.default_rng(params.seed)
+    remaining = np.ones(pts_xy.shape[0], dtype=bool)
+    candidates = []
+    for _ in range(max(1, int(params.max_line_candidates))):
+        idx = np.flatnonzero(remaining)
+        if idx.size < params.min_inliers:
+            break
+        local_mask, count = _ransac_best_line(pts_xy[idx], params, rng)
+        if local_mask is None or count < params.min_inliers:
+            break
+        mask = np.zeros(pts_xy.shape[0], dtype=bool)
+        mask[idx[local_mask]] = True
+        candidates.append(mask)
+        remaining &= ~mask
+    return candidates
+
+
+def _vertical_from_inliers(
+    raw_xy: np.ndarray,
+    inliers: np.ndarray,
+    prior: TargetPriorSpec,
+    params: FitParams,
+    sensor_xy: Optional[Tuple[float, float]],
+) -> FitResult:
+    """由一组直线内点拟合竖放目标位姿，带先验门限与尺寸校验。"""
+    n_inliers = int(inliers.shape[0])
+    # Total Least Squares (SVD) 精修直线方向
+    mean_xy = np.mean(inliers, axis=0)
+    centered = inliers - mean_xy
+    _, _, vt = np.linalg.svd(centered, full_matrices=False)
+    dir_vec = vt[0]
+    raw_yaw = math.atan2(float(dir_vec[1]), float(dir_vec[0]))
+    yaw_a = wrap_angle(raw_yaw)
+    yaw_b = wrap_angle(raw_yaw + math.pi)
+    yaw = yaw_a if abs(angle_diff(yaw_a, prior.rough_yaw)) <= abs(angle_diff(yaw_b, prior.rough_yaw)) else yaw_b
+
+    u_hat = np.array([math.cos(yaw), math.sin(yaw)], dtype=float)
+    v_hat = np.array([-math.sin(yaw), math.cos(yaw)], dtype=float)
+    u_all = centered @ u_hat
+    v_all = centered @ v_hat
+
+    prior_rel = np.array([prior.rough_x, prior.rough_y], dtype=float) - mean_xy
+    # 先验门限（法向）：候选直线到先验点的垂直距离超限，说明拟合到的是
+    # 背景墙/柜体而不是先验附近的目标。
+    v_prior = float(prior_rel @ v_hat)
+    if abs(v_prior) > params.prior_gate_normal_m:
+        return _fail(
+            "竖放候选偏离先验法向: %.3f m > %.3f m"
+            % (abs(v_prior), params.prior_gate_normal_m),
+            n_inliers,
+        )
+
+    # 厚度检查
+    thickness = float(np.percentile(v_all, 95) - np.percentile(v_all, 5))
+    max_thick = max(prior.size_y, 0.04) + params.max_thickness_margin_m
+    if thickness > max_thick:
+        return _fail(
+            "竖放目标法向厚度过大: %.3f m > %.3f m" % (thickness, max_thick),
+            n_inliers,
+        )
+
+    u_prior = float(prior_rel @ u_hat)
+    u_seg = _trim_1d_outliers(u_all, params.max_segment_gap_m, u_prior)
+    if u_seg.size < params.min_inliers:
+        return _fail("竖放目标主段点数不足: %d" % u_seg.size, int(u_seg.size))
+
+    u_lo = float(np.percentile(u_seg, 1))
+    u_hi = float(np.percentile(u_seg, 99))
+    span_u = max(0.0, u_hi - u_lo)
+
+    max_len = prior.size_x * (1.0 + params.size_tol_ratio)
+    min_len = prior.size_x * params.min_visible_ratio
+    if span_u > max_len:
+        return _fail(
+            "竖放目标长度超限: %.3f m > %.3f m" % (span_u, max_len),
+            int(u_seg.size),
+        )
+    if span_u < min_len:
+        return _fail(
+            "竖放目标可见长度不足: %.3f m < %.3f m" % (span_u, min_len),
+            int(u_seg.size),
+        )
+
+    partial = span_u < prior.size_x * params.partial_span_ratio
+    if not partial:
+        u_c = 0.5 * (u_lo + u_hi)
+    else:
+        su = None
+        if sensor_xy is not None:
+            s_rel = np.array(sensor_xy, dtype=float) - mean_xy
+            su = float(s_rel @ u_hat)
+        fg_u, _ = _foreground_blocker_along_axes(
+            raw_xy, (float(mean_xy[0]), float(mean_xy[1])), yaw,
+            u_lo, u_hi, -0.05, 0.05, sensor_xy,
+        )
+        u_c = _disambiguate_half_center(
+            u_lo, u_hi, prior.size_x, u_prior, sensor_coord=su, fg_coords=fg_u,
+        )
+    v_c = float(np.median(v_all))
+    center_xy = mean_xy + u_c * u_hat + v_c * v_hat
+
+    # 先验门限（中心）：法向已过门限，但中心仍可能沿墙滑到先验之外很远处。
+    center_dist = float(math.hypot(float(center_xy[0]) - prior.rough_x,
+                                   float(center_xy[1]) - prior.rough_y))
+    if center_dist > params.prior_gate_center_m:
+        return _fail(
+            "竖放候选中心偏离先验: %.3f m > %.3f m"
+            % (center_dist, params.prior_gate_center_m),
+            int(u_seg.size),
+        )
+
+    vis_ratio = min(1.0, span_u / max(1e-6, prior.size_x))
+    rms_v = float(np.sqrt(np.mean((v_all - v_c) ** 2)))
+    conf = float(np.clip(0.55 * vis_ratio + 0.45 * math.exp(-rms_v / 0.03), 0.1, 1.0))
+    scale = 1.6 if partial else 1.0
+    var_xy = (params.base_sigma_xy_m * scale / max(0.5, vis_ratio)) ** 2
+    var_yaw = (params.base_sigma_yaw_rad * scale / max(0.5, vis_ratio)) ** 2
+    return FitResult(
+        ok=True,
+        x=float(center_xy[0]),
+        y=float(center_xy[1]),
+        yaw=float(yaw),
+        confidence=conf,
+        span_x=span_u,
+        span_y=thickness,
+        n_inliers=int(u_seg.size),
+        var_xy=float(var_xy),
+        var_yaw=float(var_yaw),
+        partial=partial,
+        reason="ok" if not partial else "ok_partial",
+    )
+
+
+def _fit_vertical(
+    pts_xy: np.ndarray,
+    raw_xy: np.ndarray,
+    prior: TargetPriorSpec,
+    params: FitParams,
+    sensor_xy: Optional[Tuple[float, float]],
+) -> FitResult:
+    """竖放目标：多候选直线剥离 + 先验距离门限后择优。
+
+    逐条剥离最强直线，每个候选都过一遍先验门限与尺寸校验；通过者按内点数
+    择优（内点相同时取更靠近先验的）。全部候选都被门限/尺寸否掉时，返回内点
+    最多的失败原因，便于事后定位是“没看到目标”还是“看到了但被判为背景”。
+    """
+    n_pts = pts_xy.shape[0]
+    if n_pts < params.min_inliers:
+        return _fail("竖放目标裁剪后点数不足: %d < %d" % (n_pts, params.min_inliers), n_pts)
+
+    candidates = _line_candidates(pts_xy, params)
+    if not candidates:
+        return _fail(
+            "竖放目标 RANSAC 内点不足: 0 < %d" % params.min_inliers, 0)
+
+    best = None
+    best_key = None
+    fallback = None
+    for mask in candidates:
+        res = _vertical_from_inliers(raw_xy, pts_xy[mask], prior, params, sensor_xy)
+        if res.ok:
+            key = (-res.n_inliers,
+                   math.hypot(res.x - prior.rough_x, res.y - prior.rough_y))
+            if best_key is None or key < best_key:
+                best, best_key = res, key
+        elif fallback is None or res.n_inliers > fallback.n_inliers:
+            fallback = res
+
+    if best is not None:
+        return best
+    if fallback is not None:
+        return fallback
+    return _fail("竖放目标无可用候选直线", 0)
+
+
+def _rectangle_score(pts_centered: np.ndarray, angles: np.ndarray,
+                     edge_band: float) -> np.ndarray:
+    """向量化最小周长 + 贴边率评分（越小越好）。
+
+    与 PCA 不同，最小外接矩形周长在真实轴向处有尖锐极小值，对正方形 (0.58x0.58)、
+    L 形半遮挡以及 5x5 网格都能准确锁定边缘朝向。
+    """
+    cos_a = np.cos(angles)
+    sin_a = np.sin(angles)
+    # pts_centered: (N, 2); u, v: (A, N)
+    x = pts_centered[:, 0]
+    y = pts_centered[:, 1]
+    u = cos_a[:, None] * x[None, :] + sin_a[:, None] * y[None, :]
+    v = -sin_a[:, None] * x[None, :] + cos_a[:, None] * y[None, :]
+
+    u_lo = np.percentile(u, 1.0, axis=1)
+    u_hi = np.percentile(u, 99.0, axis=1)
+    v_lo = np.percentile(v, 1.0, axis=1)
+    v_hi = np.percentile(v, 99.0, axis=1)
+
+    perimeter = (u_hi - u_lo) + (v_hi - v_lo)
+    on_edge = (
+        (np.abs(u - u_lo[:, None]) <= edge_band)
+        | (np.abs(u - u_hi[:, None]) <= edge_band)
+        | (np.abs(v - v_lo[:, None]) <= edge_band)
+        | (np.abs(v - v_hi[:, None]) <= edge_band)
+    )
+    edge_frac = np.mean(on_edge, axis=1)
+    return perimeter - 0.08 * edge_frac
+
+
+def _fit_flat(
+    pts_xy: np.ndarray,
+    raw_xy: np.ndarray,
+    prior: TargetPriorSpec,
+    params: FitParams,
+    sensor_xy: Optional[Tuple[float, float]],
+) -> FitResult:
+    n_pts = pts_xy.shape[0]
+    if n_pts < params.min_inliers:
+        return _fail("平放目标裁剪后点数不足: %d < %d" % (n_pts, params.min_inliers), n_pts)
+
+    mean_xy = np.mean(pts_xy, axis=0)
+    centered = pts_xy - mean_xy
+
+    # 粗搜 [-pi/4, pi/4)（0.25° 步长，360 档）
+    coarse_angles = np.linspace(-0.25 * math.pi, 0.25 * math.pi, 360, endpoint=False)
+    coarse_scores = _rectangle_score(centered, coarse_angles, params.edge_band_m)
+    top_idx = np.argsort(coarse_scores)[:3]
+
+    # 在前 3 个粗候选附近细搜 ±1.0°（0.02° 步长）
+    fine_chunks = []
+    for idx in top_idx:
+        a0 = float(coarse_angles[idx])
+        fine_chunks.append(np.linspace(a0 - math.radians(1.0), a0 + math.radians(1.0), 101))
+    fine_angles = np.concatenate(fine_chunks)
+    fine_scores = _rectangle_score(centered, fine_angles, params.edge_band_m)
+    theta_opt = float(fine_angles[int(np.argmin(fine_scores))])
+
+    # 在 4 个 90° 对称朝向中结合长宽比与 rough_yaw 消歧
+    candidates = [wrap_angle(theta_opt + k * 0.5 * math.pi) for k in range(4)]
+    is_square = abs(prior.size_x - prior.size_y) <= 0.05
+
+    def _bounds_for_yaw(yaw_val: float):
+        uh = np.array([math.cos(yaw_val), math.sin(yaw_val)], dtype=float)
+        vh = np.array([-math.sin(yaw_val), math.cos(yaw_val)], dtype=float)
+        u_proj = centered @ uh
+        v_proj = centered @ vh
+        u_s = _trim_1d_outliers(u_proj, params.max_segment_gap_m,
+                                float((np.array([prior.rough_x, prior.rough_y]) - mean_xy) @ uh))
+        v_s = _trim_1d_outliers(v_proj, params.max_segment_gap_m,
+                                float((np.array([prior.rough_x, prior.rough_y]) - mean_xy) @ vh))
+        ul, uhi = float(np.percentile(u_s, 1)), float(np.percentile(u_s, 99))
+        vl, vhi = float(np.percentile(v_s, 1)), float(np.percentile(v_s, 99))
+        return uh, vh, ul, uhi, vl, vhi, u_proj, v_proj
+
+    if is_square:
+        yaw = min(candidates, key=lambda a: abs(angle_diff(a, prior.rough_yaw)))
+        u_hat, v_hat, u_lo, u_hi, v_lo, v_hi, u_proj, v_proj = _bounds_for_yaw(yaw)
+    else:
+        prior_x_ge_y = prior.size_x >= prior.size_y
+        scored = []
+        for a in candidates:
+            uh, vh, ul, uhi, vl, vhi, up, vp = _bounds_for_yaw(a)
+            su, sv = uhi - ul, vhi - vl
+            # 长短轴一致优先，再按 rough_yaw 消歧
+            aspect_match = (su >= sv) == prior_x_ge_y
+            scored.append((0 if aspect_match else 1, abs(angle_diff(a, prior.rough_yaw)),
+                           a, uh, vh, ul, uhi, vl, vhi, up, vp))
+        scored.sort(key=lambda item: (item[0], item[1]))
+        _, _, yaw, u_hat, v_hat, u_lo, u_hi, v_lo, v_hi, u_proj, v_proj = scored[0]
+
+    span_u = max(0.0, u_hi - u_lo)
+    span_v = max(0.0, v_hi - v_lo)
+
+    # 尺寸校验
+    max_u = prior.size_x * (1.0 + params.size_tol_ratio)
+    max_v = prior.size_y * (1.0 + params.size_tol_ratio)
+    if span_u > max_u or span_v > max_v:
+        return _fail(
+            "平放目标尺寸超限: (%.3f, %.3f) > (%.3f, %.3f)"
+            % (span_u, span_v, max_u, max_v),
+            n_pts,
+        )
+    min_u = prior.size_x * params.min_visible_ratio
+    min_v = prior.size_y * params.min_visible_ratio
+    if span_u < min_u or span_v < min_v:
+        return _fail(
+            "平放目标可见尺寸不足: (%.3f, %.3f) < (%.3f, %.3f)"
+            % (span_u, span_v, min_u, min_v),
+            n_pts,
+        )
+
+    full_u = span_u >= prior.size_x * params.partial_span_ratio
+    full_v = span_v >= prior.size_y * params.partial_span_ratio
+    if not full_u and not full_v:
+        return _fail(
+            "平放目标两轴同时残缺过多，无法可靠校验尺寸: (%.3f, %.3f)"
+            % (span_u, span_v),
+            n_pts,
+        )
+
+    prior_rel = np.array([prior.rough_x, prior.rough_y], dtype=float) - mean_xy
+    u_prior = float(prior_rel @ u_hat)
+    v_prior = float(prior_rel @ v_hat)
+
+    su_coord = sv_coord = None
+    if sensor_xy is not None:
+        s_rel = np.array(sensor_xy, dtype=float) - mean_xy
+        su_coord = float(s_rel @ u_hat)
+        sv_coord = float(s_rel @ v_hat)
+
+    fg_u, fg_v = _foreground_blocker_along_axes(
+        raw_xy, (float(mean_xy[0]), float(mean_xy[1])), yaw,
+        u_lo, u_hi, v_lo, v_hi, sensor_xy,
+    )
+
+    if full_u:
+        u_c = 0.5 * (u_lo + u_hi)
+    else:
+        u_c = _disambiguate_half_center(
+            u_lo, u_hi, prior.size_x, u_prior, sensor_coord=su_coord, fg_coords=fg_u,
+        )
+
+    if full_v:
+        v_c = 0.5 * (v_lo + v_hi)
+    else:
+        v_c = _disambiguate_half_center(
+            v_lo, v_hi, prior.size_y, v_prior, sensor_coord=sv_coord, fg_coords=fg_v,
+        )
+
+    center_xy = mean_xy + u_c * u_hat + v_c * v_hat
+    partial = not (full_u and full_v)
+
+    in_box = (
+        (u_proj >= u_lo - 0.03) & (u_proj <= u_hi + 0.03)
+        & (v_proj >= v_lo - 0.03) & (v_proj <= v_hi + 0.03)
+    )
+    n_inliers = int(np.sum(in_box))
+    vis_ratio = min(
+        1.0,
+        0.5 * (span_u / max(1e-6, prior.size_x) + span_v / max(1e-6, prior.size_y)),
+    )
+    conf = float(np.clip(0.35 + 0.65 * vis_ratio, 0.1, 1.0))
+    scale = 1.5 if partial else 1.0
+    var_xy = (params.base_sigma_xy_m * scale / max(0.5, vis_ratio)) ** 2
+    var_yaw = (params.base_sigma_yaw_rad * scale / max(0.5, vis_ratio)) ** 2
+
+    return FitResult(
+        ok=True,
+        x=float(center_xy[0]),
+        y=float(center_xy[1]),
+        yaw=float(yaw),
+        confidence=conf,
+        span_x=span_u,
+        span_y=span_v,
+        n_inliers=n_inliers,
+        var_xy=float(var_xy),
+        var_yaw=float(var_yaw),
+        partial=partial,
+        reason="ok" if not partial else "ok_partial",
+    )
+
+
+def fit_target(
+    pts_xyz: np.ndarray,
+    prior: TargetPriorSpec,
+    params: Optional[FitParams] = None,
+    sensor_xy: Optional[Tuple[float, float]] = None,
+) -> FitResult:
+    """在先验附近裁剪高度带并拟合竖放或平放目标，返回 :class:`FitResult`。"""
+    params = params or FitParams()
+    if prior.size_x <= 0.0 or prior.size_y <= 0.0:
+        return _fail("先验尺寸 size_x/size_y 必须为正")
+    if prior.z_max <= prior.z_min:
+        return _fail("先验高度带 z_max 必须大于 z_min")
+
+    roi_radius = 0.75 * max(prior.size_x, prior.size_y) + params.roi_margin_m
+    cropped = crop_height_and_roi(
+        pts_xyz,
+        z_min=prior.z_min,
+        z_max=prior.z_max,
+        center_xy=(prior.rough_x, prior.rough_y),
+        roi_radius=roi_radius,
+    )
+    if cropped.shape[0] < params.min_inliers:
+        return _fail(
+            "高度带与 ROI 裁剪后点数不足: %d < %d" % (cropped.shape[0], params.min_inliers),
+            int(cropped.shape[0]),
+        )
+
+    raw_xy = cropped[:, :2]
+    clean_xy = denoise_xy(
+        raw_xy,
+        cell_size=params.denoise_cell_m,
+        min_neighbors=params.denoise_min_pts,
+    )
+
+    if int(prior.target_type) == TYPE_VERTICAL:
+        return _fit_vertical(clean_xy, raw_xy, prior, params, sensor_xy)
+    if int(prior.target_type) == TYPE_FLAT:
+        return _fit_flat(clean_xy, raw_xy, prior, params, sensor_xy)
+    return _fail(f"未知目标类型: {prior.target_type}")

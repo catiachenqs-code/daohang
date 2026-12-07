@@ -1,0 +1,15 @@
+[INFO] [1796612322.314356517] [docking_node]: docking_node 就绪：action=/dock_to_station cmd_vel=/cmd_vel_raw tf=target->base_link relative_pose=/docking/relative_pose lateral_enabled=False
+[WARN] [1796612414.612057714] [docking_node]: 相对位姿方差过大被丢弃：var_xy=0.0013 var_yaw=0.0436
+[WARN] [1796612509.154927782] [docking_node]: 收到 /arm/stowed=False，立即零速联锁
+Traceback (most recent call last):
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_docking/lib/ranger_mini_v3_docking/docking_node", line 33, in <module>
+    sys.exit(load_entry_point('ranger-mini-v3-docking==0.1.0', 'console_scripts', 'docking_node')())
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_docking/lib/python3.10/site-packages/ranger_mini_v3_docking/node.py", line 781, in main
+    node._publish_zero()
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_docking/lib/python3.10/site-packages/ranger_mini_v3_docking/node.py", line 718, in _publish_zero
+    self._publish_cmd(0.0, 0.0, 0.0)
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_docking/lib/python3.10/site-packages/ranger_mini_v3_docking/node.py", line 715, in _publish_cmd
+    self._cmd_pub.publish(msg)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389

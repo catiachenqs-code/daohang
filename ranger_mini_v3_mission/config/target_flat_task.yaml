@@ -1,0 +1,42 @@
+# 目标坐标系下的平放网片任务文件（对应 laboratory.sdf 的 rebar_flat 实测尺寸 0.58x0.58 m，高 0.52 m）
+# 节点坐标定义在目标坐标系 target 下，真实绑扎点由机械臂视觉识别，这里按外轮廓离散。
+map_id: rebar_flat_target_frame
+frame_id: target
+destination:
+  x: 0.0
+  y: 0.0
+  yaw: 0.0
+extent: [0.58, 0.58, 0.52]
+pitch_x: 0.29
+pitch_y: 0.29
+nodes:
+  - id: 1
+    position: {x: -0.29, y: -0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+  - id: 2
+    position: {x: 0.29, y: -0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+  - id: 3
+    position: {x: -0.29, y: 0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+  - id: 4
+    position: {x: 0.29, y: 0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+
+# L2 目标感知先验（rough_pose 为 map 系下的粗略标定，误差 ±0.3 m 可容忍）
+target_prior:
+  frame_id: map
+  target_id: rebar_flat
+  target_type: flat
+  rough_pose: {x: 4.10, y: 1.90, yaw: 0.15}
+  size: {x: 0.58, y: 0.58, z: 0.52}
+  z_min: 0.45
+  z_max: 0.60

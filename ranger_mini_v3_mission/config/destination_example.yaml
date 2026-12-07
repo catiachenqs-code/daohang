@@ -1,0 +1,22 @@
+# 示例任务地图：钢筋笼现阶段只当"目的地"（nodes 为空）。
+#
+# 坐标 (3.5, 3.2, yaw 0) 取自 ranger_mini_v3_navigation/tasks/patrol_a.yaml
+# 的 g1_west_mid，仅为示例值；真实笼体位置待确认，不要直接用于实验。
+#
+# 字段说明：
+#   map_id     任务地图标识
+#   frame_id   本文件全部几何量所在坐标系（现阶段 map）
+#   destination 目的地中心位姿；朝向 = 笼体 +X 方向，无意义时 yaw=0
+#   extent     目的地包围盒 (x, y, z)，米；全 0 = 点目的地（假设值）
+#   pitch_x/y  钢筋间距，米；未知填 0（假设值）
+#   nodes      绑扎点列表，可为空
+map_id: destination_example
+frame_id: map
+destination:
+  x: 3.5
+  y: 3.2
+  yaw: 0.0
+extent: [0.6, 0.4, 0.0]   # 假设值
+pitch_x: 0.2              # 假设值
+pitch_y: 0.2              # 假设值
+nodes: []

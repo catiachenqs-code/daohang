@@ -1,0 +1,20 @@
+[INFO] [1796613754.607603410] [mission_manager]: 真值订阅：/ground_truth/odom（固定变换 (-4.0, -1.85, -0.0)）
+[INFO] [1796613754.635168081] [mission_manager]: mission_manager 就绪：max_retries=1 on_fail=skip report_dir=/mnt/d/导航/AIMemory/m2_runs/m2_1_baseline/case_1_target_flat_task/reports
+[INFO] [1796613760.946458166] [mission_manager]: 站 0（第 1/2 次尝试）
+[INFO] [1796613817.846235254] [mission_manager]: 站 0 真值误差：pos=0.0259 m yaw=2.0175 rad
+[INFO] [1796613817.849826034] [mission_manager]: 站 0（第 2/2 次尝试）
+[INFO] [1796613960.278080382] [mission_manager]: 站 0 真值误差：pos=0.0374 m yaw=0.5353 rad
+[INFO] [1796613960.286996887] [mission_manager]: 站 0 失败后按 skip 策略继续
+[INFO] [1796613960.300323367] [mission_manager]: 任务报告：completed=True planned=1 succeeded=0 -> /mnt/d/导航/AIMemory/m2_runs/m2_1_baseline/case_1_target_flat_task/reports/mission_report_20261207_112600.json
+Traceback (most recent call last):
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_mission/lib/ranger_mini_v3_mission/mission_manager", line 33, in <module>
+    sys.exit(load_entry_point('ranger-mini-v3-mission==0.1.0', 'console_scripts', 'mission_manager')())
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_mission/lib/python3.10/site-packages/ranger_mini_v3_mission/mission_manager.py", line 594, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

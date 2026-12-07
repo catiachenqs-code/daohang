@@ -1,0 +1,23 @@
+[INFO] [1796613966.620796158] [mission_manager]: 真值订阅：/ground_truth/odom（固定变换 (-2.8, -4.75, -0.0)）
+[INFO] [1796613966.633380804] [mission_manager]: mission_manager 就绪：max_retries=1 on_fail=skip report_dir=/mnt/d/导航/AIMemory/m2_runs/m2_1_baseline/case_2_target_vertical_task/reports
+[INFO] [1796613973.016756475] [mission_manager]: 站 0（第 1/2 次尝试）
+[INFO] [1796614053.347422921] [mission_manager]: 站 0 真值误差：pos=1.4549 m yaw=0.4584 rad
+[INFO] [1796614053.349557749] [mission_manager]: 站 0（第 2/2 次尝试）
+[INFO] [1796614087.903914672] [mission_manager]: 站 0 真值误差：pos=0.0304 m yaw=0.0059 rad
+[INFO] [1796614087.921766377] [mission_manager]: 机械臂作业进度：stage=tying 25% (1/4)
+[INFO] [1796614088.066968197] [mission_manager]: 机械臂作业进度：stage=tying 50% (2/4)
+[INFO] [1796614088.220075311] [mission_manager]: 机械臂作业进度：stage=tying 75% (3/4)
+[INFO] [1796614088.368033504] [mission_manager]: 机械臂作业进度：stage=stowing 100% (4/4)
+[INFO] [1796614088.562361695] [mission_manager]: 任务报告：completed=True planned=1 succeeded=1 -> /mnt/d/导航/AIMemory/m2_runs/m2_1_baseline/case_2_target_vertical_task/reports/mission_report_20261207_112808.json
+Traceback (most recent call last):
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_mission/lib/ranger_mini_v3_mission/mission_manager", line 33, in <module>
+    sys.exit(load_entry_point('ranger-mini-v3-mission==0.1.0', 'console_scripts', 'mission_manager')())
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_mission/lib/python3.10/site-packages/ranger_mini_v3_mission/mission_manager.py", line 594, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

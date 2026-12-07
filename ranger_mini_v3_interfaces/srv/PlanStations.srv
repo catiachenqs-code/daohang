@@ -1,0 +1,8 @@
+# S2 对外服务：给任务地图与机器人当前位姿，返回有序站位计划。
+# robot_pose 的坐标系须与 task_map.header.frame_id 一致。
+TaskMap task_map
+geometry_msgs/PoseStamped robot_pose
+---
+bool success
+string message
+StationPlan plan

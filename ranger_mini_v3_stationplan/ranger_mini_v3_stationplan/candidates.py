@@ -1,0 +1,184 @@
+"""候选站位采样：围绕目标点的"距离 × 方位角"网格。
+
+每生成一个候选站位，车头朝向该目标（可加固定 yaw 偏置），并依次过滤：
+1) 臂可达（ReachModel）；
+2) 站位处 footprint 自由；
+3) 预备位姿（沿车头反方向后退 staging_offset）footprint 自由。
+无占据栅格时第 2、3 步视为全自由。
+"""
+import math
+from dataclasses import dataclass
+from typing import Optional, Tuple
+
+from .geometry import Pose2D, back_off, normalize_angle, obb_overlaps
+from .reach import ReachModel
+
+
+@dataclass(frozen=True)
+class Target:
+    """一个作业目标点；node_id 用于回填 Station.node_ids。"""
+
+    node_id: int
+    x: float
+    y: float
+    z: float = 0.0
+
+    @property
+    def xyz(self):
+        return (self.x, self.y, self.z)
+
+
+@dataclass(frozen=True)
+class Candidate:
+    """一个候选站位（base_link 目标位姿）及其代价信息。"""
+
+    x: float
+    y: float
+    yaw: float
+    target_node_id: int
+    distance: float          # base_link 到目标点的水平距离（采样距离，非臂距）
+    bearing: float           # 目标点 -> 站位的方位角（弧度）
+    reach_margin: float      # 臂可达余量，米
+    obstacle_penalty: float  # 0..1，越大越贴近障碍
+
+    @property
+    def pose(self):
+        return Pose2D(self.x, self.y, self.yaw)
+
+
+@dataclass(frozen=True)
+class CandidateParams:
+    """候选采样参数。物理量默认值均为假设值，见 config/stationplan.yaml。"""
+
+    distances: Tuple[float, ...] = (0.70, 0.90, 1.10)
+    bearing_start_deg: float = -180.0
+    bearing_end_deg: float = 180.0
+    bearing_step_deg: float = 30.0
+    yaw_bias_deg: float = 0.0
+    staging_offset: float = 0.60
+    half_length: float = 0.40
+    half_width: float = 0.35
+    safe_clearance: float = 0.50
+    # 车体矩形（外扩该余量）不得罩住任何目标节点。节点属于钢筋网/笼，
+    # 底盘不能压上去；不区分节点高度（竖直网与笼底通常落地，保守处理）。
+    # 【假设值】None 以外的负数无意义，0 = 只要求节点不在车体矩形内。
+    target_keepout_margin: float = 0.10
+    # 目标外包络禁入区（针对平放网片等悬空目标，在 extent 外扩该安全间隙）。【假设值】
+    target_box_clearance: float = 0.12
+
+    def __post_init__(self):
+        if self.target_keepout_margin < 0.0:
+            raise ValueError("target_keepout_margin 不能为负")
+        if self.target_box_clearance < 0.0:
+            raise ValueError("target_box_clearance 不能为负")
+        if not self.distances:
+            raise ValueError("candidate_distances 不能为空")
+        if any(d <= 0.0 for d in self.distances):
+            raise ValueError("候选距离必须为正")
+        if self.bearing_step_deg <= 0.0:
+            raise ValueError("bearing_step_deg 必须为正")
+        if self.bearing_end_deg <= self.bearing_start_deg:
+            raise ValueError("bearing_end_deg 必须大于 bearing_start_deg")
+        if self.staging_offset < 0.0:
+            raise ValueError("staging_offset 不能为负")
+        if self.safe_clearance <= 0.0:
+            raise ValueError("safe_clearance 必须为正")
+
+    def bearings(self):
+        """返回 [start, end) 内的方位角（弧度）列表。"""
+        start = math.radians(self.bearing_start_deg)
+        end = math.radians(self.bearing_end_deg)
+        step = math.radians(self.bearing_step_deg)
+        count = int(math.floor((end - start) / step + 1e-9))
+        return [start + i * step for i in range(count)]
+
+
+def _covers_any_target(pose, targets, params):
+    """车体矩形（外扩 target_keepout_margin）是否罩住任一目标的水平位置。"""
+    c, s = math.cos(pose.yaw), math.sin(pose.yaw)
+    half_l = params.half_length + params.target_keepout_margin
+    half_w = params.half_width + params.target_keepout_margin
+    for t in targets:
+        dx, dy = t.x - pose.x, t.y - pose.y
+        along = c * dx + s * dy        # 车头方向
+        across = -s * dx + c * dy      # 车体左侧方向
+        if abs(along) <= half_l and abs(across) <= half_w:
+            return True
+    return False
+
+
+def generate_candidates(targets, reach_model: ReachModel,
+                        params: CandidateParams,
+                        occupancy: Optional[object] = None,
+                        target_obb: Optional[Tuple[Pose2D, float, float]] = None):
+    """围绕每个目标采样并过滤候选站位，返回列表（顺序确定）。
+
+    ``target_obb`` 可选为 ``(box_pose, half_x, half_y)``，用于描述目标外轮廓禁入区，
+    防止机械臂或车体撞到悬空平放网片边缘。
+    """
+    yaw_bias = math.radians(params.yaw_bias_deg)
+    targets = tuple(targets)
+    result = []
+    keepout_box = None
+    if target_obb is not None:
+        box_pose, box_hx, box_hy = target_obb
+        if box_hx > 0.0 or box_hy > 0.0:
+            keepout_box = (
+                box_pose,
+                float(box_hx) + params.target_box_clearance,
+                float(box_hy) + params.target_box_clearance,
+            )
+
+    for target in targets:
+        for distance in params.distances:
+            for bearing in params.bearings():
+                x = target.x + distance * math.cos(bearing)
+                y = target.y + distance * math.sin(bearing)
+                # 车头朝向目标：目标在 bearing 反方向。
+                yaw = normalize_angle(bearing + math.pi + yaw_bias)
+                pose = Pose2D(x, y, yaw)
+
+                reach = reach_model.check(pose, target.xyz)
+                if not reach.reachable:
+                    continue
+
+                # 站位与预备位姿的车体都不能压在任何节点上
+                staging_pose = back_off(pose, params.staging_offset)
+                if (_covers_any_target(pose, targets, params)
+                        or _covers_any_target(staging_pose, targets, params)):
+                    continue
+
+                if keepout_box is not None:
+                    bpose, bhl, bhw = keepout_box
+                    if (obb_overlaps(pose, params.half_length, params.half_width,
+                                     bpose, bhl, bhw)
+                            or obb_overlaps(staging_pose, params.half_length,
+                                            params.half_width, bpose, bhl, bhw)):
+                        continue
+
+                if occupancy is not None:
+                    if not occupancy.is_free_footprint(
+                            x, y, yaw, params.half_length, params.half_width):
+                        continue
+                    staging = back_off(pose, params.staging_offset)
+                    if not occupancy.is_free_footprint(
+                            staging.x, staging.y, staging.yaw,
+                            params.half_length, params.half_width):
+                        continue
+                    clearance = occupancy.clearance(
+                        x, y, params.safe_clearance)
+                    penalty = max(
+                        0.0, (params.safe_clearance - clearance)
+                        / params.safe_clearance)
+                else:
+                    penalty = 0.0
+
+                result.append(Candidate(
+                    x=x, y=y, yaw=yaw,
+                    target_node_id=target.node_id,
+                    distance=distance,
+                    bearing=bearing,
+                    reach_margin=reach.margin,
+                    obstacle_penalty=penalty,
+                ))
+    return result

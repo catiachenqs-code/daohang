@@ -1,0 +1,104 @@
+# ranger_mini_v3_docking 参数
+# ══ 依据说明 ══════════════════════════════════════════════════════════
+# 本仓库没有速度/容差实测数据。下面所有速度、加速度、死区、超时均为
+# “假设值”，仅供仿真起步；实车必须逐项实测后覆盖。
+#   AMCL 位置 RMS 0.07–0.14 m -> 融合窗口取 0.3 s、至少 5 帧；
+#   cmd_vel_to_joints.py 只读 linear.x / angular.z，仿真 lateral_enabled 必须 false。
+# ══════════════════════════════════════════════════════════════════════
+docking_node:
+  ros__parameters:
+    use_sim_time: true              # 实车无 /clock 时必须改为 false
+
+    # 接口 / 坐标系
+    action_name: "/dock_to_station"
+    cmd_vel_topic: "/cmd_vel"
+    pose_frame: "map"
+    base_frame: "base_link"
+    nav_action_name: "navigate_to_pose"
+    nav_frame: "map"
+    control_hz: 20.0
+    staging_timeout_s: 120.0         # 假设值
+    nav_server_timeout_s: 5.0
+    tf_timeout_s: 0.20
+
+    # 运动模型：false = 非全向（转-走-转，仿真）；true = 蟹行（真车）
+    lateral_enabled: false
+
+    # 速度上限 / 加速度（假设值）
+    max_linear_approach: 0.20        # m/s，粗接近
+    max_linear_fine: 0.05            # m/s，精对准
+    max_angular: 0.30                # rad/s
+    max_linear_accel: 0.30           # m/s^2
+    max_angular_accel: 0.60          # rad/s^2
+
+    # 控制增益
+    kp_xy: 1.0
+    kp_yaw: 1.5
+    k_distance: 1.0
+    k_heading: 1.5
+
+    # 死区 / 非全向切换（假设值）
+    pos_deadband: 0.005              # m
+    yaw_deadband: 0.01               # rad
+    turn_threshold: 0.60             # rad，超过则先原地转
+    drive_threshold: 0.30            # rad，滞回后恢复前进
+    linear_stop_distance: 0.03       # m，此距离内只转不走
+    bearing_filter_alpha: 0.50       # 方位角低通，抑制噪声摆动
+    reverse_enter_angle: 2.40        # rad，目标在正后方时允许倒车
+    reverse_exit_angle: 1.80         # rad，倒车退出滞回
+    reverse_min_distance: 0.06       # m，近目标禁止倒车
+    stop_hysteresis: 0.03            # m，位置到位锁存释放滞回
+    stop_confirm_frames: 4           # 连续帧确认，抗单帧噪声
+
+    # 多帧融合（按 AMCL 量级噪声设定）
+    fusion_window_s: 0.50            # 10 帧；AMCL 0.08 m 噪声下比 6 帧稳
+    fusion_min_frames: 8
+    fusion_stale_s: 0.25
+    fusion_mad_k: 3.0
+    # 噪声地板：σ≈0.08 m 时 6 帧径向残差中位数约 0.1 m，门槛过低会把正常
+    # 帧当离群点剔掉；0.3 m 只拦 AMCL 跳变/重定位等粗差。
+    fusion_min_gate_m: 0.30
+
+    # ── 相对位姿来源（P1 / L2）──────────────────────────────────────────
+    # 空字符串 = 不订阅，行为与只跑 TF 完全一致。
+    # 接入 L2（见 config/docking_l2.yaml）：订阅 /docking/relative_pose。
+    relative_pose_topic: ""
+    relative_stale_s: 0.30           # 假设值
+    relative_min_frames: 3
+    relative_priority_gain: 10.0     # 相对源权重倍数：有效时占主导
+    relative_var_xy_default: 0.0004  # 假设值，0.02 m 标准差
+    relative_var_yaw_default: 0.0004 # 假设值，0.02 rad 标准差
+    relative_max_var_xy: 0.0100      # 0.10 m，超过则丢弃该帧
+    relative_max_var_yaw: 0.0100     # 0.10 rad
+    # AMCL TF 兜底降权：0.20 m / 0.10 rad 先验标准差
+    tf_var_xy: 0.0400
+    tf_var_yaw: 0.0100
+    fusion_var_floor: 1.0e-6
+    station_frame_from_nominal: true
+    # L2 相对源丢失时，用 odom 锁定推算继续完成最后一段【假设值】
+    odom_frame: "odom"
+    enable_odom_lock: true
+    odom_lock_max_travel_m: 1.50
+    odom_drift_xy_per_m: 0.02
+    odom_drift_yaw_per_m: 0.02
+    active_station_topic: "/docking/active_station"
+    arm_stowed_topic: "/arm/stowed"
+
+    # 状态机
+    coarse_radius: 0.30              # m
+    fine_margin: 0.85                # 精对准目标 = 容差 * margin
+    settling_min_frames: 5
+    settling_time_s: 0.50
+    hold_time_s: 2.00
+    total_timeout_s: 120.0
+    lost_timeout_s: 1.00
+    fine_timeout_s: 30.0
+    stagnation_window_s: 8.0
+    stagnation_progress_m: 0.01
+    stagnation_min_distance_m: 0.05
+    max_verify_retries: 5
+    verify_grace_s: 0.30             # 单帧毛刺不打断保持；持续越界才退出
+    release_margin_m: 0.05          # 锁存释放 = tol_xy + 该值（抗噪声）
+    # 融合离散度超过阈值 = 估计源不可信，按 TARGET_LOST 处理，不报成功
+    max_fusion_dispersion_m: 0.15
+    max_fusion_yaw_dispersion: 0.08

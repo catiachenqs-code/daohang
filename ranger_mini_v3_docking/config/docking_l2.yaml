@@ -1,0 +1,92 @@
+# ranger_mini_v3_docking L2 目标感知接入配置
+# 与 config/docking.yaml 的差异：启用 relative_pose_topic=/docking/relative_pose，
+# pose_frame 设为 target（以目标物为参照停靠），Nav2 预备导航仍走 map 系。
+docking_node:
+  ros__parameters:
+    use_sim_time: true
+
+    action_name: "/dock_to_station"
+    # 接入 nav2_safe.launch.py 时经 collision_monitor (/cmd_vel_raw -> /cmd_vel) 安全兜底；
+    # 无 collision_monitor 的独立 mock 冒烟需命令行覆盖 -p cmd_vel_topic:=/cmd_vel。
+    cmd_vel_topic: "/cmd_vel_raw"
+    pose_frame: "target"
+    base_frame: "base_link"
+    nav_action_name: "navigate_to_pose"
+    nav_frame: "map"
+    control_hz: 20.0
+    staging_timeout_s: 120.0         # 假设值
+    nav_server_timeout_s: 5.0
+    tf_timeout_s: 0.20
+
+    lateral_enabled: false
+
+    max_linear_approach: 0.20        # 假设值
+    max_linear_fine: 0.05            # 假设值
+    max_angular: 0.30                # 假设值
+    max_linear_accel: 0.30           # 假设值
+    max_angular_accel: 0.60          # 假设值
+
+    kp_xy: 1.0
+    kp_yaw: 1.5
+    k_distance: 1.0
+    k_heading: 1.5
+
+    pos_deadband: 0.005
+    yaw_deadband: 0.01
+    turn_threshold: 0.60
+    drive_threshold: 0.30
+    linear_stop_distance: 0.03
+    bearing_filter_alpha: 0.50
+    reverse_enter_angle: 2.40
+    reverse_exit_angle: 1.80
+    reverse_min_distance: 0.06
+    stop_hysteresis: 0.03
+    stop_confirm_frames: 4
+
+    fusion_window_s: 0.50
+    fusion_min_frames: 8
+    fusion_stale_s: 0.25
+    fusion_mad_k: 3.0
+    fusion_min_gate_m: 0.30
+
+    # L2 目标感知相对位姿输入
+    relative_pose_topic: "/docking/relative_pose"
+    relative_stale_s: 0.30           # 假设值
+    relative_min_frames: 3
+    relative_priority_gain: 10.0     # 假设值
+    relative_var_xy_default: 0.0004  # 假设值
+    relative_var_yaw_default: 0.0004 # 假设值
+    relative_max_var_xy: 0.0100      # 假设值
+    relative_max_var_yaw: 0.0100     # 假设值
+    tf_var_xy: 0.0400                # 假设值：AMCL TF 兜底降权
+    tf_var_yaw: 0.0100               # 假设值
+    fusion_var_floor: 1.0e-6
+    station_frame_from_nominal: true
+    odom_frame: "odom"
+    enable_odom_lock: true
+    odom_lock_max_travel_m: 1.50     # 假设值
+    odom_drift_xy_per_m: 0.02        # 假设值
+    odom_drift_yaw_per_m: 0.02       # 假设值
+    active_station_topic: "/docking/active_station"
+    arm_stowed_topic: "/arm/stowed"
+
+    coarse_radius: 0.30
+    # 精对准位置锁存比例。锁存半径 = tol_xy * fine_margin，实测融合定位终态
+    # 误差 0.026~0.039 m，0.40 时锁存半径仅 0.032 m 会落在噪声带内导致永不锁存，
+    # 非全向底盘持续追逐 4 cm 距离上的噪声 bearing（±90° 来回横转）。0.85 时
+    # 锁存半径 0.068 m，既能覆盖定位噪声，又仍小于真实容差 0.08 m。
+    fine_margin: 0.85
+    settling_min_frames: 5
+    settling_time_s: 0.50
+    hold_time_s: 2.00
+    total_timeout_s: 120.0
+    lost_timeout_s: 1.00
+    fine_timeout_s: 30.0
+    stagnation_window_s: 8.0
+    stagnation_progress_m: 0.01
+    stagnation_min_distance_m: 0.05
+    max_verify_retries: 5
+    verify_grace_s: 0.30
+    release_margin_m: 0.05
+    max_fusion_dispersion_m: 0.15
+    max_fusion_yaw_dispersion: 0.08

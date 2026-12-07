@@ -1,0 +1,40 @@
+# 目标坐标系下的竖放网片任务文件（对应 laboratory.sdf 的 rebar_vertical 实测尺寸 0.58x0.04x0.58 m）
+map_id: rebar_vertical_target_frame
+frame_id: target
+destination:
+  x: 0.0
+  y: 0.0
+  yaw: 0.0
+extent: [0.58, 0.04, 0.60]
+pitch_x: 0.29
+pitch_y: 0.25
+nodes:
+  - id: 1
+    position: {x: -0.29, y: 0.0, z: 0.15}
+    approach: {x: 0.0, y: -1.0, z: 0.0}
+    state: 0
+    confidence: 1.0
+  - id: 2
+    position: {x: 0.29, y: 0.0, z: 0.15}
+    approach: {x: 0.0, y: -1.0, z: 0.0}
+    state: 0
+    confidence: 1.0
+  - id: 3
+    position: {x: -0.29, y: 0.0, z: 0.55}
+    approach: {x: 0.0, y: -1.0, z: 0.0}
+    state: 0
+    confidence: 1.0
+  - id: 4
+    position: {x: 0.29, y: 0.0, z: 0.55}
+    approach: {x: 0.0, y: -1.0, z: 0.0}
+    state: 0
+    confidence: 1.0
+
+target_prior:
+  frame_id: map
+  target_id: rebar_vertical
+  target_type: vertical
+  rough_pose: {x: 2.90, y: 4.80, yaw: -0.10}
+  size: {x: 0.58, y: 0.04, z: 0.58}
+  z_min: 0.05
+  z_max: 0.65

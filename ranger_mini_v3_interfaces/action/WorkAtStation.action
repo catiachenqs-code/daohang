@@ -1,0 +1,15 @@
+# L5 车-臂站位交接动作：底盘到位后通知机械臂视觉找点并绑扎
+uint32 station_id
+geometry_msgs/PoseStamped target_in_base    # 目标坐标系原点在 base_link 下的位姿
+RebarNode[] assigned_nodes                  # 本站负责节点（几何量在目标坐标系 target 下）
+uint32[] node_ids                           # 本站负责节点 ID 列表
+---
+bool success
+uint32[] completed_node_ids                 # 已完成节点 ID
+uint32[] unreachable_node_ids               # 机械臂回报够不着的节点 ID（触发 mission 补站）
+string detail
+---
+float32 progress                            # 0.0 .. 1.0
+uint32 completed_count
+uint32 total_count
+string current_stage
