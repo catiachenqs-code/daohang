@@ -73,7 +73,7 @@ for r in json.load(open(rep, encoding="utf-8")).get("results", []):
 t = gt[:, 0]
 v = np.hypot(np.diff(gt[:, 1]), np.diff(gt[:, 2])) / np.maximum(np.diff(t), 1e-6)
 w = np.abs(np.diff(np.unwrap(gt[:, 3]))) / np.maximum(np.diff(t), 1e-6)
-still = (v < 0.01) & (w < 0.03)
+still = (v < 0.01) & (w < 0.10)
 wins = []
 i = 0
 while i < len(still):
@@ -94,22 +94,23 @@ wo_lock = world_odom_at(lock_t) if lock_t else None
 print(f"case={os.path.basename(case_dir)}  lock_t={lock_t}  still_windows={[(round(a,1), round(b,1)) for a, b in wins]}")
 print("站 | truth_pos | est_pos(控制残差) | 锁定偏差@停靠 | odom漂移 | 残差 | 真值yaw | 备注")
 rows = []
-used = 0
+last_t_end = None
 for nom, truth_pos, est_pos, ok in stations:
     # 按顺序取静止窗口：跳过起点静止（无 rel 样本或 rel 很大），取 rel 与报告 est_pos 匹配的窗口
     t_end = None
     for a, b in wins:
-        if used and b <= wins[used - 1][1] + 0.5:
+        if (last_t_end is not None and a <= last_t_end + 1.0) or b < (lock_t or 0.0):
             continue
-        if b < (lock_t or 0.0):
+        # 窗口内取与报告 est_pos 最接近的 rel 样本（站位切换会让 rel 跳变，不能取窗口末）
+        in_win = rel[(rel[:, 0] >= a - 0.3) & (rel[:, 0] <= b + 0.3)]
+        if len(in_win) == 0:
             continue
-        r_ = nearest(rel, b)
-        if r_ is None or abs(float(r_[0]) - b) > 0.5:
+        err = np.abs(np.hypot(in_win[:, 1], in_win[:, 2]) - float(est_pos))
+        k = int(np.argmin(err))
+        if err[k] > 0.03:
             continue
-        if abs(math.hypot(r_[1], r_[2]) - float(est_pos)) > 0.03:
-            continue
-        t_end = b
-        used += 1
+        t_end = float(in_win[k, 0])
+        last_t_end = t_end
         break
     if t_end is None:
         print(f"- | {truth_pos} | {est_pos} | 未找到匹配的保持窗口")
@@ -133,6 +134,12 @@ for nom, truth_pos, est_pos, ok in stations:
         d = between(wo_lock, wo_end)
         drift_vec = np.array([d[0], d[1]])
         drift_yaw = d[2]
+    # lock_vec / drift_vec 在 world 系，转到 station 系再与 truth_vec/est_vec 相减
+    ang = -(tyaw + nom[2])
+    c, s = math.cos(ang), math.sin(ang)
+    rot = np.array([[c, -s], [s, c]])
+    lock_vec = rot @ lock_vec
+    drift_vec = rot @ drift_vec
     resid = truth_vec - est_vec - lock_vec - drift_vec
     row = dict(truth_pos_m=float(np.linalg.norm(truth_vec)), est_pos_m=float(np.linalg.norm(est_vec)),
                lock_bias_m=float(np.linalg.norm(lock_vec)), lock_bias_dyaw_rad=wrap(T_est[2] - tyaw),

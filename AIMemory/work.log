@@ -432,3 +432,15 @@ Capability used: filesystem-read, shell-exec (wsl.exe), python3 offline replay
 - Traceback（fix5 原始日志）：manager.log 1、taskmap.log 2+2 → 已补兜底，待下轮复测确认 0。
 - 待查项：case_1 估计-真值差距 0.165/0.112/0.033 m，锁定偏差仅 0.070 m，剩余 ~0.1 m 疑为锁定后行驶期间的里程计漂移或真值发布系约定差异，需在下一轮用 `truth_in_station` 与 `/docking/relative_pose` 同时序对比实锤。
 - 结论：未达 `truth_pos ≤ 0.08` 全站位 + case_2 未进入对接，**不附 M2-2～M2-4 放行提示词**；建议下轮仅重跑 M2-1（Nav2 staging 偶发超时属观察名单），并在跑中同步录制真值/估计时序。
+
+### 2026-12-08 00:20 | doubao-exec-p0 | WORK_END
+【派工单 #6 交付：FAIL_STAGING 根因 + 四笔账拆解 + M2-1 复测 m2_1_fix6（两段会话）】
+- FILES_MODIFIED：`scripts/wsl_m2_gazebo_verify.sh`（遥测新增 `/odom`、`/docking/relative_pose` 订阅，三路时序按仿真时戳落盘 `telemetry_series.npz`）；`ranger_mini_v3_mission/.../mock_taskmap.py`（补捕获 `ExternalShutdownException`，fix6 原始日志 taskmap.log 各 1 条该异常 Traceback）
+- FILES_CREATED：`scripts/m2_error_decompose.py`（四笔账拆解，输出 `error_budget.json`）
+- #6-1 FAIL_STAGING 根因（只读日志）：验证脚本是**单 Gazebo 会话连跑两用例、initpose 只在循环前发一次、用例间不复位**。case_1 三站全成功后车停在站 2 (4.89,2.50,yaw −2.14)，车头正对平放网片角墩 ~0.6 m；case_2 从此起步，Nav2 前进轨迹撞墩、spin 失败、backup 中止，`Failed to make progress`×9 → 预备导航超时（注意 `staging_timeout_s` 用挂钟 `time.monotonic()`）。非 nav2_3d_costmap_overlay / collision_monitor 配置缺陷，未改任何扩展包配置；处理：用脚本既有 `TASK_SPECS` 分两段会话各自从规范 INIT(2.3,2.4,1.5708) 起步。
+- #6-2 遥测与拆解：GT 时戳为仿真钟、日志为挂钟，按"平移<0.01 m/s 且旋转<0.1 rad/s 持续≥1.8 s"的静止窗口定停靠时刻；站位切换会使 relative_pose 跳变（坐标系换到新站位），窗口内取与报告 est_pos 匹配样本。**`/odom` 与 `/ground_truth/odom` 逐样本完全相等（Gazebo 里程计即世界系真值），odom 漂移结构性为 0。**
+- m2_1_fix6 case_1（平放）：planned 2 / succeeded 2，true_reach 4/4，cm_speed_reductions 221，perception_err 0.127；truth_pos 0.1317 / 0.0981，truth_yaw 0.003 / 0.058。四笔账：站 0 = 控制残差 0.034 ⊕ 锁定偏差 0.117（残差 0.000）；站 1 = 0.035 ⊕ 0.127（残差 0.008）；odom 漂移 0；约定差异 0。锁定 1 次、完整帧 span 0.62×0.58。
+- m2_1_fix6_case2（竖放）：planned 1 / succeeded 1，**truth_pos 0.0750 ≤ 0.08**，truth_yaw 0.0248，est 0.062，锁定偏差 0.0137（残差 0.0002），true_reach 4/4，cm 2；被锁帧 partial=False span 0.52×0.02。对接全程 relative_pose 最大"不可解释位移" 0.026 m，>0.05 m 跳变 0 次（fix3 为 0.24 m×2）。
+- Traceback（fix6 原始）：manager 0、其余节点 0、taskmap.log 1+1（`ExternalShutdownException`，已补捕获并重编译，待下轮确认 0）。
+- 门禁：tp 35 / sp 75 / dock 93 / mission 67 / sim 8 全过零跳过；审计 0；指纹 `ddbf574aaccc`（16 文件）。
+- 结论：case_2 全达标；case_1 真值超标**完全来自平放网片锁定偏差 0.07～0.13 m**（fix5 0.070 / fix6 0.127，轮次间波动），与里程计漂移（仿真中为 0）、对接控制（0.034）、坐标系约定（0）无关——不能按"已知轮式 odom 漂移"豁免。维持扣留 M2-2～M2-4，待总调度拍板。

@@ -10,6 +10,7 @@
 """
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import (DurabilityPolicy, QoSProfile, ReliabilityPolicy)
 
@@ -116,7 +117,7 @@ def main(args=None):
     node = MockTaskMap()
     try:
         rclpy.spin(node)
-    except (KeyboardInterrupt, _RCLError):
+    except (KeyboardInterrupt, ExternalShutdownException, _RCLError):
         # 外部 SIGINT 已触发 rcl_shutdown：spin 抛 context invalid 属正常退出
         pass
     finally:
