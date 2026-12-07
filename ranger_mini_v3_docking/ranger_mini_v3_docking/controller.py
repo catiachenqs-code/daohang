@@ -210,6 +210,9 @@ class DockingController:
                 self._position_done = False
                 self._far_count = 0
                 self._near_count = 0
+                # 锁存期间方位角低通不再更新；释放时清空，避免拿过期方位角起步
+                # （fix3 case_2：估计跳变释放锁存后首帧按旧方位角转向）。
+                self._bearing_filt = None
 
         if self._position_done:
             self._turning = True

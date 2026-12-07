@@ -203,3 +203,23 @@ def test_variance_from_covariance_bad_input_uses_default():
     assert variance_from_covariance([0.1] * 5, 0.0004, 0.0009) == (0.0004, 0.0009)
     bad = [float("nan")] * 36
     assert variance_from_covariance(bad, 0.0004, 0.0009) == (0.0004, 0.0009)
+
+def test_fused_dispersion_never_exceeds_best_source():
+    """M2-1 case_1 回归：融合离散度按 1/sum(1/var) 合成，恒不超过最优来源。
+
+    旧实现用"各来源方差加权平均"，会把 TF 的高方差摊到结果上：两个来源都
+    不可信时 sqrt 后刚好越过 0.15 m 门槛，状态机便误判"位姿估计丢失"。
+    大角度原位旋转（相对源窗口内离散度变大）正是触发该误判的形态。
+    """
+    multi = MultiSourceFuser(
+        {SOURCE_TF: _fuser(), SOURCE_RELATIVE: _fuser()},
+        priors={SOURCE_TF: (0.04, 0.01), SOURCE_RELATIVE: (0.02, 0.02)},
+        priority_gain=10.0)
+    for i in range(6):
+        t = i * 0.05
+        multi.add(SOURCE_TF, t, [0.0, 0.0, 0.0])
+        multi.add(SOURCE_RELATIVE, t, [0.0, 0.0, 0.0], var_xy=0.02, var_yaw=0.02)
+    got = multi.fuse(0.30)
+    assert got.valid and got.n_sources == 2
+    assert got.pos_dispersion <= math.sqrt(0.02) + 1e-9, got.pos_dispersion
+    assert got.yaw_dispersion <= math.sqrt(0.02) + 1e-9, got.yaw_dispersion

@@ -18,6 +18,13 @@ from rclpy.time import Time
 from ranger_mini_v3_interfaces.srv import PlanStations
 from tf2_ros import Buffer, TransformException, TransformListener
 
+try:  # Humble 下 RCLError 只从 pybind11 模块导出，没有公开别名
+    from rclpy._rclpy_pybind11 import RCLError as _RCLError
+    from rclpy.executors import ExternalShutdownException as _ExternalShutdown
+except Exception:  # pragma: no cover - 老版本 rclpy 没有该导出
+    _RCLError = RuntimeError
+    _ExternalShutdown = RuntimeError
+
 from .config import PARAM_DEFAULTS, params_from_mapping
 from .geometry import Pose2D
 from .msg_adapters import (occupancy_from_msg, plan_to_msg,
@@ -144,9 +151,16 @@ def main(args=None):
         rclpy.spin(node)
     except KeyboardInterrupt:
         pass
+    except (_ExternalShutdown, _RCLError) as exc:
+        # 仿真收尾（Ctrl-C / SIGTERM 后上下文先失效）时 spin 会在 wait set 上抛
+        # "context not valid"。属正常退出路径，不应把 traceback 打进仿真日志。
+        print(f"stationplan_node spin 退出：{exc}", flush=True)
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        except Exception:
+            pass
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

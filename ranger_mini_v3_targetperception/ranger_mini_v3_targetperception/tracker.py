@@ -23,9 +23,28 @@ class TrackerParams:
 
     lock_confirm_frames: int = 2
     min_lock_confidence: float = 0.35
+    # 锁定质量门（gate_N2）：连续 lock_confirm_frames 个**有效拟合帧**必须彼此一致
+    # （位置互差 < lock_consistency_m、|Δyaw| < lock_consistency_yaw_rad）才允许锁定。
+    # 103 帧真实回放（AIMemory/m2_runs/m2_1_diag_p1）：现状"连续 2 帧 ok 即锁"会把
+    # 锁定点落在 partial 坏帧上（err 0.188 m）；加一致性门后锁定点落到完整好帧
+    # （err 0.061 m），只晚 14 帧（≈2.3 s @6 Hz）。N=3 在同一段数据上饿死，不要用。
+    lock_consistency_m: float = 0.05
+    lock_consistency_yaw_rad: float = 0.10
+    # 双保险：被锁帧必须是完整框（partial=False）。坏帧（err>0.2 m）全是短轴
+    # 0.27~0.49 的 partial 残片。做成可配是为了 M2-2 的 1.60 m 宽矮台车——近距视野
+    # 放不下整桌时需要关掉它。
+    require_full_frame_for_lock: bool = True
     smooth_alpha: float = 0.35
     update_gate_m: float = 0.25             # 假设值：锁定后单帧跳变门限
     update_gate_yaw: float = 0.35           # 假设值
+    # 锁定后漂移抑制（fix3 case_2 实锤）：门限内（< update_gate_m）但离锁定点超过
+    # lock_hold_gate 的帧不再直接平滑进锁定——连续 6~9 帧偏 0.25 m 会把锁定点拖走
+    # 0.23 m，相对位姿随之跳变、对接精对准反复重来直至超时。可疑帧先进缓冲，
+    # 连续 drift_confirm_frames 帧彼此一致才视为真实漂移并重锁到中位数；
+    # 中途出现门内帧即清空缓冲（瞬态漂移被整体丢弃，锁定点不动）。
+    lock_hold_gate_m: float = 0.08
+    lock_hold_gate_yaw_rad: float = 0.15
+    drift_confirm_frames: int = 12
     odom_drift_xy_per_m: float = 0.02       # 假设值：每米里程计位置漂移标准差
     odom_drift_yaw_per_m: float = 0.02      # 假设值：每米里程计航向漂移标准差
     odom_drift_yaw_per_rad: float = 0.03    # 假设值：每弧度转向航向漂移标准差
@@ -67,6 +86,9 @@ class OdomTargetTracker:
         self._turned_rad: float = 0.0
         self._last_fit_stamp: Optional[float] = None
         self._last_odom_stamp: Optional[float] = None
+        self._lock_window = []          # 最近有效帧 (x, y, yaw, partial, span_x, span_y)
+        self._lock_frame_info = None    # 锁定瞬间被锁帧的 span/partial，供日志
+        self._drift_buf = []            # 锁定后超出紧门限的可疑帧（连续）
 
     @property
     def locked(self) -> bool:
@@ -88,6 +110,9 @@ class OdomTargetTracker:
         self._turned_rad = 0.0
         self._confidence = 0.0
         self._last_fit_stamp = None
+        self._lock_window = []
+        self._lock_frame_info = None
+        self._drift_buf = []
 
     def update_odom(self, stamp_s: float, odom_pose: Tuple[float, float, float]):
         """更新最新 ``odom -> base_link`` 位姿并累积盲区行驶距离/转角。"""
@@ -131,6 +156,24 @@ class OdomTargetTracker:
             ):
                 return False
 
+            if self._locked and (
+                dist > self.params.lock_hold_gate_m
+                or dyaw > self.params.lock_hold_gate_yaw_rad
+            ):
+                # 可疑漂移帧：只入缓冲、不平滑；连续一致才重锁。
+                self._drift_buf.append(meas)
+                if len(self._drift_buf) >= max(2, int(self.params.drift_confirm_frames)):
+                    self._drift_buf.pop(0)
+                    if self._drift_buf_consistent():
+                        self._target_in_odom = self._drift_buf_median()
+                        self._drift_buf = []
+                        self._traveled_m = 0.0
+                        self._turned_rad = 0.0
+                        self._last_fit_stamp = float(stamp_s)
+                        return True
+                return False
+            self._drift_buf = []
+
             a = self.params.smooth_alpha
             nx = (1.0 - a) * self._target_in_odom[0] + a * meas[0]
             ny = (1.0 - a) * self._target_in_odom[1] + a * meas[1]
@@ -144,13 +187,58 @@ class OdomTargetTracker:
                                    float(fit.confidence))
             self._confirm_count += 1
 
-        if self._confirm_count >= self.params.lock_confirm_frames:
-            self._locked = True
+        # 每个被接受的帧都进一致性窗口（无论是否已到确认帧数），否则窗口永远凑不满。
+        self._lock_window.append((float(fit.x), float(fit.y), wrap_angle(fit.yaw),
+                                  bool(fit.partial), float(fit.span_x), float(fit.span_y)))
+        n_req = max(2, int(self.params.lock_confirm_frames))
+        if len(self._lock_window) > n_req:
+            self._lock_window.pop(0)
+
+        if (not self._locked
+                and self._confirm_count >= self.params.lock_confirm_frames):
+            self._locked = self._lock_quality_ok()
 
         self._traveled_m = 0.0
         self._turned_rad = 0.0
         self._last_fit_stamp = float(stamp_s)
         return True
+
+    def _drift_buf_median(self) -> Tuple[float, float, float]:
+        """可疑帧缓冲的中位位姿（航向取圆均值）。"""
+        xs = sorted(m[0] for m in self._drift_buf)
+        ys = sorted(m[1] for m in self._drift_buf)
+        yaw = math.atan2(sum(math.sin(m[2]) for m in self._drift_buf),
+                         sum(math.cos(m[2]) for m in self._drift_buf))
+        return (xs[len(xs) // 2], ys[len(ys) // 2], wrap_angle(yaw))
+
+    def _drift_buf_consistent(self) -> bool:
+        """缓冲内所有帧都与其中位数一致（沿用锁定质量门的互差阈值）。"""
+        med = self._drift_buf_median()
+        for m in self._drift_buf:
+            if (math.hypot(m[0] - med[0], m[1] - med[1]) > self.params.lock_consistency_m
+                    or abs(angle_diff(m[2], med[2])) > self.params.lock_consistency_yaw_rad):
+                return False
+        return True
+
+    def _lock_quality_ok(self) -> bool:
+        """gate_N2 + 完整帧双保险；通过则记录被锁帧的 span/partial。"""
+        n_req = max(2, int(self.params.lock_confirm_frames))
+        if len(self._lock_window) < n_req:
+            return False
+        for a in self._lock_window:
+            for b in self._lock_window:
+                if (math.hypot(a[0] - b[0], a[1] - b[1]) > self.params.lock_consistency_m
+                        or abs(angle_diff(a[2], b[2])) > self.params.lock_consistency_yaw_rad):
+                    return False
+        if self.params.require_full_frame_for_lock and any(w[3] for w in self._lock_window):
+            return False
+        self._lock_frame_info = self._lock_window[-1][3:]
+        return True
+
+    @property
+    def lock_frame_info(self):
+        """锁定瞬间被锁帧的 (partial, span_x, span_y)；未锁定返回 None。"""
+        return self._lock_frame_info
 
     def predict_relative_pose(
         self,

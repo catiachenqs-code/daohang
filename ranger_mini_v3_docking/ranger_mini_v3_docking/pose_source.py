@@ -332,14 +332,19 @@ class MultiSourceFuser:
             sum_cos += w * np.cos(float(est.pose[2]))
         fused_yaw = wrap_angle(np.arctan2(sum_sin, sum_cos))
 
-        # 合并后的位置离散度按方差加权 RMS 估计，用于状态机的可信度门槛。
-        var_pos = 0.0
-        var_yaw = 0.0
+        # 合并后的离散度用于状态机的可信度门槛。注意这里必须用**融合后估计的
+        # 方差** 1/Σ(1/var_i)，而不是各来源方差的加权平均：加权平均会把一个
+        # 高方差兜底源（TF 先验 0.04 m²）当成真实不确定度摊到融合结果上，
+        # 使 sqrt 后长期逼近 0.15 m 的门限；大角度原位旋转时相对源窗口离散度
+        # 一变大就会假性越限，被状态机误判成"位姿估计丢失"（M2-1 case_1）。
+        inv_sum = 0.0
+        inv_sum_yaw = 0.0
         for name, est in valid.items():
-            w = weights[name] / total_w
             var_xy, v_yaw = self._source_variance(name, est)
-            var_pos += w * var_xy
-            var_yaw += w * v_yaw
+            inv_sum += 1.0 / max(var_xy, self.var_floor)
+            inv_sum_yaw += 1.0 / max(v_yaw, self.var_floor)
+        var_pos = 1.0 / max(inv_sum, 1.0 / self.var_floor)
+        var_yaw = 1.0 / max(inv_sum_yaw, 1.0 / self.var_floor)
         return MultiEstimate(
             pose=np.array([fused_xy[0], fused_xy[1], fused_yaw]),
             valid=True, source="fused",

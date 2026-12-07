@@ -1,0 +1,40 @@
+[INFO] [1796655609.638901531] [mission_manager]: 真值订阅：/ground_truth/odom（固定变换 (-4.0, -1.85, -0.0)）
+[INFO] [1796655609.659879069] [mission_manager]: mission_manager 就绪：max_retries=1 on_fail=skip report_dir=/mnt/d/导航/AIMemory/m2_runs/m2_1_fix5/case_1_target_flat_task/reports
+[INFO] [1796655616.133064524] [mission_manager]: 站 0（第 1/2 次尝试）
+[INFO] [1796655696.975249702] [mission_manager]: 站 0 真值误差：pos=0.1763 m yaw=0.0134 rad
+[INFO] [1796655696.990614654] [mission_manager]: 机械臂作业进度：stage=tying 25% (1/4)
+[INFO] [1796655697.141260590] [mission_manager]: 机械臂作业进度：stage=tying 50% (2/4)
+[INFO] [1796655697.300872827] [mission_manager]: 机械臂作业进度：stage=tying 75% (3/4)
+[INFO] [1796655697.455550808] [mission_manager]: 机械臂作业进度：stage=stowing 100% (4/4)
+[INFO] [1796655697.609264746] [mission_manager]: 第 1 次补站：剩余够不着节点 [2, 4]
+[INFO] [1796655697.669228200] [mission_manager]: 站 0（第 1/2 次尝试）
+[INFO] [1796655847.718149585] [mission_manager]: 站 0（第 2/2 次尝试）
+[INFO] [1796655915.508915125] [mission_manager]: 站 0 真值误差：pos=0.1701 m yaw=0.0808 rad
+[INFO] [1796655915.526923156] [mission_manager]: 机械臂作业进度：stage=tying 25% (0/2)
+[INFO] [1796655915.673607307] [mission_manager]: 机械臂作业进度：stage=tying 50% (1/2)
+[INFO] [1796655915.825197858] [mission_manager]: 机械臂作业进度：stage=tying 75% (1/2)
+[INFO] [1796655915.989457838] [mission_manager]: 机械臂作业进度：stage=stowing 100% (2/2)
+[INFO] [1796655916.135797496] [mission_manager]: 第 2 次补站：剩余够不着节点 [2]
+[INFO] [1796655916.163765652] [mission_manager]: 站 0（第 1/2 次尝试）
+[INFO] [1796655986.172999322] [mission_manager]: 站 0 真值误差：pos=0.0518 m yaw=0.0457 rad
+[INFO] [1796655986.201337236] [mission_manager]: 机械臂作业进度：stage=tying 25% (0/1)
+[INFO] [1796655986.337686538] [mission_manager]: 机械臂作业进度：stage=tying 50% (0/1)
+[INFO] [1796655986.488629895] [mission_manager]: 机械臂作业进度：stage=tying 75% (0/1)
+[INFO] [1796655986.639000854] [mission_manager]: 机械臂作业进度：stage=stowing 100% (1/1)
+[INFO] [1796655986.824643885] [mission_manager]: 任务报告：completed=True planned=3 succeeded=3 -> /mnt/d/导航/AIMemory/m2_runs/m2_1_fix5/case_1_target_flat_task/reports/mission_report_20261207_230626.json
+Traceback (most recent call last):
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_mission/lib/ranger_mini_v3_mission/mission_manager", line 33, in <module>
+    sys.exit(load_entry_point('ranger-mini-v3-mission==0.1.0', 'console_scripts', 'mission_manager')())
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_mission/lib/python3.10/site-packages/ranger_mini_v3_mission/mission_manager.py", line 608, in main
+    executor.spin()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 323, in spin
+    self.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 867, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 848, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130

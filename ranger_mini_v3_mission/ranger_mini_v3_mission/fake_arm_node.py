@@ -18,6 +18,11 @@ import rclpy
 from rclpy.action import ActionServer, CancelResponse, GoalResponse
 from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import ExternalShutdownException, MultiThreadedExecutor
+
+try:  # Humble 下 RCLError 只从 pybind 模块导出，rclpy.exceptions 里没有
+    from rclpy._rclpy_pybind11 import RCLError as _RCLError
+except Exception:  # pragma: no cover
+    _RCLError = RuntimeError
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import Bool
@@ -160,7 +165,9 @@ def main(args=None):
     executor.add_node(node)
     try:
         executor.spin()
-    except (KeyboardInterrupt, ExternalShutdownException):
+    except (KeyboardInterrupt, ExternalShutdownException, _RCLError):
+        # 仿真收尾时上下文先失效，spin 会在 wait set 上抛
+        # "failed to initialize wait set: context is not valid"。属正常退出路径。
         pass
     finally:
         node.destroy_node()

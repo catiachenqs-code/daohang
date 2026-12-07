@@ -97,6 +97,62 @@ def test_target_lost_fails_with_zero_cmd():
     assert out.failure_reason == sq.FAIL_TARGET_LOST
 
 
+def _multi_est(pose, comp_pos=0.03, comp_yaw=0.02, disp_pos=0.30,
+               yaw_disp=0.09, comp_key="odom_locked"):
+    """构造一个"融合离散度越限、但锁定来源本身仍可信"的多来源估计。"""
+    from ranger_mini_v3_docking.pose_source import MultiEstimate
+
+    comp = FusedEstimate(pose=np.asarray(pose, dtype=float), valid=True,
+                         n_frames=8, n_raw=10, pos_dispersion=comp_pos,
+                         yaw_dispersion=comp_yaw, age=0.0)
+    return MultiEstimate(
+        pose=np.asarray(pose, dtype=float), valid=True, source="fused",
+        pos_dispersion=disp_pos, yaw_dispersion=yaw_disp, age=0.0,
+        n_frames=8, n_raw=10, components={comp_key: comp})
+
+
+def test_locked_rotation_holds_instead_of_target_lost():
+    """M2-1 case_1 回归：大角度原位旋转的短时离散度越限不得判 TARGET_LOST。
+
+    融合结果被离散度门限否掉、但 odom_locked 来源仍有效且其自身离散度在
+    max_fusion_*_dispersion 内 → 停车保持，不计入 lost 计时。
+    """
+    seq = _make(lost_timeout_s=0.30)
+    t = 0.0
+    outs = []
+    for _ in range(80):  # 4 s，远超 lost_timeout
+        out = seq.step(t, _multi_est([1.0, 2.2, 0.3]))
+        outs.append(out)
+        t += DT
+        assert out.cmd == (0.0, 0.0, 0.0)
+        assert not out.done, f"锁定期间被误判失败: {out.failure_reason} {out.detail}"
+    assert "保持等待" in outs[-1].detail
+
+
+def test_unlocked_or_over_limit_still_fails_target_lost():
+    """真丢失保护不能放松：锁定来源方差越限时仍按 TARGET_LOST 失败。"""
+    seq = _make(lost_timeout_s=0.30)
+    t = 0.0
+    out = None
+    for _ in range(40):
+        out = seq.step(t, _multi_est([1.0, 2.2, 0.3], comp_pos=0.30))
+        t += DT
+        if out.done:
+            break
+    assert out.done and not out.success
+    assert out.failure_reason == sq.FAIL_TARGET_LOST
+
+    # 没有锁定来源（纯 TF 高离散度）同样必须失败
+    seq2 = _make(lost_timeout_s=0.30)
+    t = 0.0
+    for _ in range(40):
+        out = seq2.step(t, _multi_est([1.0, 2.2, 0.3], comp_key="tf"))
+        t += DT
+        if out.done:
+            break
+    assert out.done and out.failure_reason == sq.FAIL_TARGET_LOST
+
+
 def test_high_dispersion_rejected_as_target_lost():
     seq = _make()
     est = FusedEstimate(pose=np.asarray(TARGET, dtype=float), valid=True,

@@ -201,6 +201,76 @@ def test_wrong_size_rejected():
     assert not fit_v.ok
 
 
+def _support_block_points(center_xy, yaw, offset=0.26, side=0.20,
+                          z_top=0.50, z_bottom=0.42, step=0.012):
+    """实验室实景里的 4 个角墩（0.2x0.2 m 方块，顶面比网面低 0.02 m）可见面点云。
+
+    网片躺在这 4 个墩上，墩外缘在 ±0.36 m，与网片包围盒并集可达 0.72 m；深度相机
+    视点低于网面，高度带必然把墩的侧面与顶沿一并收进来。
+    """
+    h = 0.5 * side
+    zs = np.arange(z_bottom, z_top + 1e-9, step)
+    xs = np.arange(-h, h + 1e-9, step)
+    pts = []
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
+            cx = center_xy[0] + sx * offset
+            cy = center_xy[1] + sy * offset
+            for z in zs:
+                for t in xs:                      # 两个竖向面（沿 x / 沿 y）
+                    pts.append((cx + t, cy - h, z))
+                    pts.append((cx + t, cy + h, z))
+                    pts.append((cx - h, cy + t, z))
+                    pts.append((cx + h, cy + t, z))
+            for tx in xs:                         # 顶面
+                for ty in xs:
+                    pts.append((cx + tx, cy + ty, z_top))
+    arr = np.asarray(pts, dtype=float)
+    c, s = math.cos(yaw), math.sin(yaw)
+    x = arr[:, 0] - center_xy[0]
+    y = arr[:, 1] - center_xy[1]
+    out = np.column_stack([c * x - s * y + center_xy[0],
+                           s * x + c * y + center_xy[1],
+                           arr[:, 2]])
+    return out
+
+
+def test_flat_support_blocks_do_not_bias_lock():
+    """M2-1 case_1 实景复现：网片 + 4 个角墩 → 不得放出偏 0.3 m 的位姿。
+
+    视点低于网面 0.29 m，网片只露出远端一条（far half），角墩把包围盒撑到 0.72 m。
+    旧参数（size_tol_ratio=0.25，上限 0.725 m）会放行这个胖盒，中心被角墩簇拉偏
+    0.23–0.39 m；新参数下本帧必须判超限，由跟踪器保持上一状态。
+    """
+    truth = (4.00, 1.85, 0.0)
+    mesh = make_flat_mesh_points(truth, noise_sigma=0.005, visible_half="far_x", seed=61)
+    blocks = _support_block_points(truth[:2], truth[2])
+    pts = np.vstack([mesh, blocks])
+    prior = _prior_flat(truth, dx=0.10, dy=0.05, dyaw=0.15)
+    sensor_xy = (truth[0] - 1.05, truth[1] + 0.05)
+
+    fit = fit_target(pts, prior, FitParams(), sensor_xy=sensor_xy)
+    if fit.ok:
+        pos_err = math.hypot(fit.x - truth[0], fit.y - truth[1])
+        assert pos_err <= 0.08, (
+            f"角墩污染帧被当成有效观测放出：pos_err={pos_err:.3f} m, "
+            f"span=({fit.span_x:.3f},{fit.span_y:.3f})")
+
+    loose = fit_target(pts, prior, FitParams(flat_size_tol_ratio=0.25),
+                       sensor_xy=sensor_xy)
+    if loose.ok:  # 旧参数确实会放行一个胖盒：记录该机制，防止有人把容差又调回去
+        assert max(loose.span_x, loose.span_y) > 0.58 * 1.12, loose.span_x
+
+
+def test_flat_oversized_box_rejected():
+    """0.72 m 的胖盒（角墩并集尺寸）必须按尺寸超限拒掉，不能锁成网片。"""
+    truth = (4.00, 1.85, 0.0)
+    pts = make_flat_mesh_points(truth, size_xy=(0.72, 0.72), seed=63)
+    fit = fit_target(pts, _prior_flat(truth), FitParams())
+    assert not fit.ok
+    assert "超限" in fit.reason, fit.reason
+
+
 def test_pointcloud2_unpack_roundtrip():
     xyz = np.array([[1.2, -0.5, 0.52], [2.0, 0.3, 0.52], [float("nan"), 0.0, 0.0]])
     blob, count, step = pack_xyz_to_pointcloud2_fields(xyz)

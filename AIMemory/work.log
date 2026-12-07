@@ -351,3 +351,84 @@ Next: 交核心侧决策平放目标锁定偏差（0.23~0.39m，与累积无关�
 ### 2026-12-07 15:16 | workbuddy-ai | WORK_START
 Task: P1 定点复现诊断 + 修复 fitting 平放外推/角墩干扰、P2 大角度旋转丢目标（tracker 衔接）、P3 spin 退出期 RCLError，门禁回归 + M2-1 复验。
 Capability used: filesystem-read, filesystem-write, shell-exec (wsl.exe)
+
+### 2026-12-07 17:40 | doubao-exec-p0 | NOTE
+方案 B（`_disambiguate_half_center` 半中心视线硬判据）经 103 帧真实点云离线回放（scripts/half_center_replay.py）证伪，已回滚，未进交付代码。
+- A_old（现状：前景遮挡 > 传感器 > 先验）：accept 13/103，err mean 0.093 / p50 0.102 / max 0.204，>0.20m 仅 1 帧。
+- B_new（视线一律背离传感器 + 证据冲突拒收）：accept 13/103，err mean 0.155 / p50 0.116 / max 0.414，>0.20m 3 帧 —— 显著变差，且冲突拒收一次都没触发。
+- 逐帧证据（AIMemory/m2_runs/m2_1_diag_p1/half_center_replay.tsv）：坏帧全部是 A_old 走 `v=prior`（err 0.036~0.113）而被 B_new 改成 `v=sensor`（err 0.188~0.414）。说明本场景遮挡物（前沿角墩）在近侧，被遮的是近侧一半，正确外推方向是"朝近侧"，与"背离传感器"相反 —— 物理方向的前提不成立。
+- M2-4 先验扰动（handoff 4b：`rough_pose` +0.30 m / +15°）使"先验距离门限"同样不可用：合法帧与 0.39 m 误外推只差 0.09 m，任何阈值都会误杀或漏杀。故 `half_center_prior_gate_m` 未引入。
+
+### 2026-12-07 17:42 | doubao-exec-p0 | WORK_END
+Status: partial（P1/P2/P3 修复落地 + 门禁全绿 + 收尾 0 Traceback；M2-1 复跑未达标且非确定 → 维持扣留 M2-2~M2-4）
+FILES_MODIFIED:
+- ranger_mini_v3_targetperception/ranger_mini_v3_targetperception/fitting.py:61-71（新增 flat_size_tol_ratio=0.12 + 实锤注释）、:501-512（`_fit_flat` 尺寸校验改用该值并更新失败文案）
+- ranger_mini_v3_targetperception/ranger_mini_v3_targetperception/node.py（参数注册表 + FitParams 传参新增 flat_size_tol_ratio；main 增加 ExternalShutdownException/RCLError 兜底）
+- ranger_mini_v3_targetperception/config/targetperception.yaml（新增 flat_size_tol_ratio: 0.12）
+- ranger_mini_v3_targetperception/test/test_fitting.py（新增 2 用例：角墩不偏锁、0.72m 胖盒必拒）
+- ranger_mini_v3_docking/ranger_mini_v3_docking/pose_source.py（融合离散度改 1/Σ(1/var)）
+- ranger_mini_v3_docking/ranger_mini_v3_docking/sequencer.py（新增 _locked_hold：已锁定且方差未超限的原位旋转保持等待，不判 FAIL_TARGET_LOST）
+- ranger_mini_v3_docking/ranger_mini_v3_docking/node.py（1 Hz 日志 + src/nf/dp/dy/why；退出兜底）
+- ranger_mini_v3_docking/test/test_sequencer.py、test_pose_source.py（新增 3 用例）
+- ranger_mini_v3_stationplan/ranger_mini_v3_stationplan/node.py（rclpy.spin 退出捕获 ExternalShutdownException + RCLError）
+- ranger_mini_v3_mission/ranger_mini_v3_mission/fake_arm_node.py（executor.spin 退出捕获 RCLError，消除收尾 traceback）
+- 新增脚本：scripts/wsl_cloud_capture.py、wsl_m2_capture_run.sh、wsl_m2_1_verify_run.sh、offline_flat_repro.py、dump_frame_grid.py、z_split_probe.py、zband_sweep.py、slab_sweep.py、per_frame_z_share.py、half_center_replay.py、wsl_gate_check.sh
+门禁（17:38 复跑）：五包 268 passed / 0 failed / 0 skipped（tp 29 / sp 75 / dock 89 / mission 67 / sim 8）；audit 0 问题；指纹 sha256_12=ddbf574aaccc、n_files=16。
+M2-1 复跑（AIMemory/m2_runs/m2_1_fix3、m2_1_fix4）：
+- case_1 truth 0.192/0.376（fix3）、0.385/0.280（fix4），perception 0.397 / 0.274；case_2 fix3 truth 0.104、perception 0.0127，fix4 崩到 truth 1.277 且 perception 未锁定（conf 0）。
+- 同一份代码连跑三轮 perception 0.133 → 0.397 → 0.274，case_2 0.0127 → 未锁定 → 1.277：结论是**非确定性**（首帧锁在角墩簇还是干净帧决定了整轮成败），不是固定偏置。
+- P3 收尾 traceback 已达 0（docking/targetperception/stationplan/fake_arm 全 0，fix4 实测）。
+Next: 1) M2-1 先解决"同一代码结果发散"再谈容差：重点查 1 s 点云累积缓冲在低实时率（0.36x）下的运动畸变、以及首次锁定帧的质量门（建议要求连续 N 帧一致才允许锁定，并记录被锁帧的 span/源）；2) 方案 B 已证伪，不要再往"背离传感器"方向改；3) M2-2~M2-4 继续扣留。
+
+### 2026-12-07 22:50 | doubao-exec-p0 | WORK_START
+Task: 派工单 #4 零仿真纯诊断——case_2 fix3/fix4 退化根因、累积缓冲审计、锁定质量门离线验证（N=2/3）。
+Capability used: filesystem-read, shell-exec (wsl.exe), python3 offline replay
+
+### 2026-12-07 22:52 | doubao-exec-p0 | NOTE
+【#4-1 case_2 退化根因（纯读日志）】
+- fix4 case_2：FAIL_STAGING「Nav2 到预备位姿失败：预备导航超时 120.0s」。nav2_safe.log 两次尝试均在 (4.03, 2.64)→(3.83, 3.36) 段反复 `controller_server: Failed to make progress`（共 6 次），随后 spin/wait 恢复行为均失败（spin failed ×2）。车未到达预备位，perception 未锁定是**结果不是原因**（cmd_vel_out=0、cm_speed_reductions=0）。
+- fix3 case_2：进入对接后粗接近正常，精对准阶段：t=13.7~15.6 s 位置已到 0.05 m 级但 yaw 误差 0.487→0.138 rad 持续下降，t=16.0 s 位置估计突跳 0.059→0.196 m（单帧 0.14 m 跳变），t=20.3~25.8 s `diff_turn` 把 yaw 误差从 0.75 转到 1.75 rad（越转越大，方向反了），最终 `FAIL_OUT_OF_TOLERANCE「精对准超时，误差 0.076 m / 0.788 rad」`。perception_err 0.1027 m 说明感知是准的，问题在**精对准转向决策**，与 P2 的 `_locked_hold`/融合方差改动无关（全程 src=fused、dp=dy=0.001，从未进入保持等待分支）。
+- 结论：fix3/fix4 的 case_2 退化均**不是** P2 改动的副作用；两处失败点（Nav2 预备导航卡死、精对准转向反向）是既有缺陷，在 0.36× RTF 低实时率下被放大成非确定性。
+
+### 2026-12-07 22:54 | NOTE
+### 2026-12-07 22:54 | doubao-exec-p0 | NOTE
+【#4-2 累积缓冲审计】
+- 时间戳：`_push_cloud_frame` 用的是消息头仿真时钟（`msg.header.stamp`），仅在 stamp<=0 时才回退 `_now_s()`（节点时钟，use_sim_time=true 时也是仿真钟）。**不是挂钟**，窗口按仿真时间 1 s 计。
+- 无速度门控：`_on_cloud` 每帧无条件 `_push_cloud_frame`，不看车速/角速度。旋转 0.3 rad/s 时 1 s 窗口内车体转 0.3 rad，几何上点云在 odom 系仍是静止的（已变换到 odom），故**几何畸变不是主因**；真正的风险是 odom 漂移在 1 s 内累积，以及累积重试只在**单帧失败路径**触发、把"差帧"当成"好帧"兜底，会放大首帧锁定质量问题。
+- 可行性：加"仅低速累积"门控（|v|<0.05 m/s 且 |w|<0.1 rad/s 才 push）实现简单、不影响主路径；但按 103 帧回放，累积重试并不解决主要矛盾（接受率 13/103 是由尺寸/可见性门限决定，不是点数不足），建议作为次优先级。
+### 2026-12-07 22:56 | doubao-exec-p0 | NOTE
+【#4-3 锁定质量门离线验证（103 帧真实点云，scripts/lock_quality_gate_replay.py，未改源码）】
+| 策略 | 首次锁定帧号 | 锁定时位置误差 | 锁定时航向误差 | 被锁帧 | 被锁帧特征 |
+| base（现状：连续 2 帧 ok 即锁，不比较一致性） | 17 | 0.188 m | 0.021 rad | 16,17 | 17 为 partial，span 0.56×0.49 |
+| gate_N2（连续 2 个有效帧互差<0.05 m、Δyaw<0.10 rad） | 31 | **0.061 m** | 0.008 rad | 30,31 | 完整帧，span 0.55×0.58 |
+| gate_N3（连续 3 个有效帧一致） | — | — | — | — | **永不锁定** |
+- 13 个被接受帧的误差分布：0.032 / 0.036 / 0.044 / 0.061 / 0.086 / 0.113 / 0.116 / 0.117 / 0.120 / 0.188 / 0.34 / 0.34 / 0.414。坏帧（>0.2）全为 partial 且 span 短轴 ≤0.27~0.49；好帧多为完整框 0.55~0.63。
+- gate_N2 把锁定点从 partial 坏帧(0.188)推迟到完整好帧(0.061)，代价是晚 14 帧（≈2.3 s @6 Hz），无饿死。
+- gate_N3 在本段数据上**饿死**：13 个 ok 帧里没有任意 3 帧两两互差<0.05 m 的组合（30/31/32 互差已超 0.05）。
+- 建议：采用 gate_N2（或 N=2 + 要求被锁帧 `partial=False`），并在 FitResult 上暴露 span/partial 供 tracker 做质量门；**不要**用 N=3。
+
+### 2026-12-07 23:40 | doubao-exec-p0 | FILES_MODIFIED
+【#5-1 gate_N2 双保险 + #5-2 case_2 根因（源码已改，门禁全过，M2-1 复测进行中）】
+- FILES_MODIFIED：`ranger_mini_v3_targetperception/.../tracker.py`、`node.py`、`config/targetperception.yaml`、`test/test_tracker.py`；`ranger_mini_v3_docking/.../controller.py`、`test/test_controller.py`
+- FILES_CREATED：`scripts/lock_drift_hold_check.py`（103 帧统计锁定后被按住/重锁帧数）
+- #5-1：`TrackerParams` 新增 `lock_consistency_m=0.05 / lock_consistency_yaw_rad=0.10 / require_full_frame_for_lock=True`（yaml 可配，为 M2-2 宽目标留余量）；`FitResult` 的 `partial/span_x/span_y` 进 `_lock_window`，锁定成功 node 打印“被锁帧 partial/span”。真实 tracker 跑 103 帧：锁第 31 帧 err 0.061 m（legacy 第 17 帧 0.188 m）。新增 3 个单测。
+- #5-2 根因实锤（读 fix3 `docking.log`，按时间戳分段）：
+  - 派工单引用的 t=16.0 s 跳变（0.059→0.196 m，ts 1796634734）发生在竖放先验到达（1796634758）之前，属 **case_1 第二站位**，不是 case_2。
+  - case_2 真实序列（ts 1796634915–4976）：t=9.2→10.8 s 位置误差 0.064→0.305 m（线速度 ≤0.05 m/s，物理不可能）= **估计跳变 ~0.24 m**；t=20.0 s 已回到 0.008 m/0.328 rad；t=20.1→21.1 s **再跳** 0.008→0.229 m（`diff_align` 线速度为 0）。两次跳变各耗 ~8–10 s 重逼近，t=34.5 s 已收敛到 0.078 m/0.816 rad 且仍在收敛，但 `fine_timeout_s=30` 先到。
+  - `diff_turn` **无符号/回绕 bug**：它按定义转向目标点方位角（`wz=k_heading*bearing`），站位朝向误差在此子状态增大是设计行为；日志中随后 `diff_align` 把 1.92→0.816 rad 正常收敛。
+  - 跳变来源：全程 `src=fused dp=dy=0.001`，融合离散度无异常 → 跳的是感知节点 `T_odom_target_locked` 本身。锁定后 `update_gate_m=0.25` 内的偏移帧被 `alpha=0.35` 直接平滑进锁定，连续 6–9 帧偏 0.25 m 即可把锁点拖走 0.23 m。
+- 修复：tracker 新增“锁定后漂移抑制”——`lock_hold_gate_m=0.08 / lock_hold_gate_yaw_rad=0.15 / drift_confirm_frames=12`（均 yaml 可配）：门限内但超紧门限的帧只进缓冲不平滑，连续 12 帧彼此一致才重锁到中位数；中途出现门内帧即清空缓冲（瞬态漂移整体丢弃）。103 帧复核：中性（锁后 71 帧：4 帧门内平滑、67 帧本就被 update_gate 拒收、0 重锁，锁点仍第 31 帧）。新增 3 个单测。
+- docking 顺手修一处同源缺陷：位置锁存释放时清空 `_bearing_filt`（锁存期间低通不更新，释放后首帧会按过期方位角起步）。新增 2 个单测：`diff_turn` 转向与方位角同号+回绕短路径、锁存释放后用当前方位角。
+- 门禁：tp 35 / sp 75 / dock 93 / mission 67 / sim 8 全过零跳过；审计 0；指纹 `ddbf574aaccc`（16 文件）。
+
+### 2026-12-07 23:55 | doubao-exec-p0 | WORK_END
+【派工单 #5 交付：gate_N2 + 漂移抑制落地；M2-1 复测 m2_1_fix5 未全达标，维持扣留 M2-2～M2-4】
+- FILES_MODIFIED（本轮追加）：`ranger_mini_v3_mission/.../mission_manager.py`（`executor.spin()` 捕获 `_RCLError`）、`mock_taskmap.py`（`spin` 捕获 `_RCLError`、`shutdown` 已调用兜底）——fix5 复测暴露 manager.log 1 条 `RCLError: wait set context invalid` Traceback（fix4 为 0，竞态相关），taskmap 2+2 条在 fix4 同样存在。
+- 门禁（mission 重编译后复跑）：tp 35 / sp 75 / dock 93 / mission 67 / sim 8 全过零跳过；审计 0；指纹 `ddbf574aaccc`（16 文件）。
+- M2-1 复测 `AIMemory/m2_runs/m2_1_fix5`（verify_rc=0）：
+  - case_1 平放：completed=true，stations 3/3 成功（attempts 1/2/1），true_reach=4/4，cm_speed_reductions=250，perception_err=0.0703 m / 0.299°；估计误差 0.011/0.058/0.019 m，**真值误差 0.176/0.170/0.052 m**（yaw 0.013/0.081/0.046 rad）。锁定 1 次、被锁帧 partial=False span 0.62×0.58，无重锁。
+  - case_2 竖放：completed=true 但 **FAIL_STAGING**（Nav2 预备导航超时 120 s，`Failed to make progress`×9，attempts=2），对接未启动 → 本轮**未验证到** case_2 对接修复。perception_err 3.1893 为竖放未锁定的直值。
+  - 对比：fix3 case_1 truth 0.192/0.376、fix4 0.385/0.280 → fix5 0.176/0.170/0.052，为四轮最佳但仍未到 ≤0.08。
+- Traceback（fix5 原始日志）：manager.log 1、taskmap.log 2+2 → 已补兜底，待下轮复测确认 0。
+- 待查项：case_1 估计-真值差距 0.165/0.112/0.033 m，锁定偏差仅 0.070 m，剩余 ~0.1 m 疑为锁定后行驶期间的里程计漂移或真值发布系约定差异，需在下一轮用 `truth_in_station` 与 `/docking/relative_pose` 同时序对比实锤。
+- 结论：未达 `truth_pos ≤ 0.08` 全站位 + case_2 未进入对接，**不附 M2-2～M2-4 放行提示词**；建议下轮仅重跑 M2-1（Nav2 staging 偶发超时属观察名单），并在跑中同步录制真值/估计时序。

@@ -34,6 +34,7 @@ targetperception_node:
     ransac_iters: 200                 # 假设值
     min_inliers: 15                   # 假设值
     size_tol_ratio: 0.25              # 假设值
+    flat_size_tol_ratio: 0.12         # 实锤值：平放上浮上限，防"网片+角墩"0.72 m 胖盒被放行
     min_visible_ratio: 0.40           # 假设值
     partial_span_ratio: 0.88          # 假设值
     max_thickness_margin_m: 0.10      # 假设值
@@ -50,6 +51,12 @@ targetperception_node:
     # 里程计锁定与盲区推算（假设值）
     lock_confirm_frames: 2            # 假设值
     min_lock_confidence: 0.35         # 假设值
+    lock_consistency_m: 0.05          # 假设值：gate_N2，连续有效帧位置互差上限（N=3 实测饿死）
+    lock_consistency_yaw_rad: 0.10    # 假设值：gate_N2，连续有效帧航向互差上限
+    require_full_frame_for_lock: true # 双保险：被锁帧必须 partial=False；M2-2 宽目标近距放不下时可关
+    lock_hold_gate_m: 0.08            # 假设值：锁定后离锁定点超过此值的帧视为可疑漂移，只缓冲不平滑
+    lock_hold_gate_yaw_rad: 0.15      # 假设值：同上，航向紧门限
+    drift_confirm_frames: 12          # 假设值：连续可疑帧一致到此数才重锁（≈2 s @6 Hz），瞬态漂移整体丢弃
     smooth_alpha: 0.35                # 假设值
     update_gate_m: 0.25               # 假设值
     update_gate_yaw: 0.35             # 假设值

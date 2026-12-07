@@ -383,8 +383,14 @@ class Telemetry(Node):
         self.cmd_out_cnt = 0
         self.cm_interventions = 0
         self.last_raw_vx = 0.0
+        # 误差拆解遥测（派工单 #6）：GT / 里程计 / 相对位姿三路时序，按仿真时钟戳对齐
+        self.s_gt = []      # (t, x, y, yaw)  world 系真值
+        self.s_odom = []    # (t, x, y, yaw)  里程计
+        self.s_rel = []     # (t, frame, x, y, yaw) /docking/relative_pose
 
         self.create_subscription(Odometry, '/ground_truth/odom', self.on_gt, 20)
+        self.create_subscription(Odometry, '/odom', self.on_odom, 20)
+        self.create_subscription(PoseWithCovarianceStamped, '/docking/relative_pose', self.on_rel, 20)
         self.create_subscription(Bool, '/arm/stowed', self.on_arm, 10)
         self.create_subscription(Bool, '/target_perception/locked', self.on_lock, 10)
         self.create_subscription(Float32, '/target_perception/confidence', self.on_conf, 10)
@@ -397,9 +403,22 @@ class Telemetry(Node):
         yaw = q2yaw(m.pose.pose.orientation)
         self.last_gt = (float(p.x), float(p.y), float(yaw))
         self.gt_samples += 1
+        self.s_gt.append((m.header.stamp.sec + 1e-9 * m.header.stamp.nanosec,
+                          float(p.x), float(p.y), float(yaw)))
         d = poly_box_dist_2d(p.x, p.y, yaw, tx, ty, tyaw, 0.5 * sx, 0.5 * sy)
         if d < self.min_clearance_m:
             self.min_clearance_m = d
+
+    def on_odom(self, m):
+        p = m.pose.pose.position
+        self.s_odom.append((m.header.stamp.sec + 1e-9 * m.header.stamp.nanosec,
+                            float(p.x), float(p.y), float(q2yaw(m.pose.pose.orientation))))
+
+    def on_rel(self, m):
+        p = m.pose.pose.position
+        self.s_rel.append((m.header.stamp.sec + 1e-9 * m.header.stamp.nanosec,
+                           str(m.header.frame_id), float(p.x), float(p.y),
+                           float(q2yaw(m.pose.pose.orientation))))
 
     def on_arm(self, m):
         prev = self.arm_stowed
@@ -502,6 +521,18 @@ summary = {
 }
 with open(out_json, 'w', encoding='utf-8') as f:
     json.dump(summary, f, ensure_ascii=False, indent=2)
+
+# 三路时序落盘，供四笔账拆解（锁定偏差 / odom 漂移 / 对接估计误差 / 约定差异）
+def _arr(rows, cols):
+    return np.array([[r[c] for c in cols] for r in rows], dtype=float) if rows else np.zeros((0, len(cols)))
+try:
+    np.savez(out_json.replace('.json', '_series.npz'),
+             gt=_arr(node.s_gt, (0, 1, 2, 3)), odom=_arr(node.s_odom, (0, 1, 2, 3)),
+             rel=_arr(node.s_rel, (0, 2, 3, 4)),
+             rel_frames=np.array([r[1] for r in node.s_rel], dtype=str),
+             truth_target=np.array([tx, ty, tyaw], dtype=float))
+except Exception as _exc:  # 落盘失败不影响主结果
+    print('series dump failed:', _exc)
 node.destroy_node()
 rclpy.try_shutdown()
 PY

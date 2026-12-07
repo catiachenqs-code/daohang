@@ -142,7 +142,47 @@ def test_differential_stop_radius_latches_alignment():
     assert vx != 0.0
 
 
-def test_omni_uses_lateral_axis():
+def test_diff_turn_rotates_toward_target_point_not_away():
+    """diff_turn 的转向必须与目标点方位角同号（朝目标点转），两侧对称。
+
+    fix3 case_2 日志里 diff_turn 期间"站位朝向误差"从 0.75 涨到 1.75 rad，
+    这是因为该子状态按定义转向目标点而非站位朝向；本用例固化"符号不反"。
+    """
+    c = DockingController(lateral_enabled=False, k_heading=1.0,
+                          bearing_filter_alpha=0.0, reverse_enter_angle=3.14,
+                          max_angular=5.0, max_angular_accel=100.0)
+    left = (0.25 * math.cos(0.8), 0.25 * math.sin(0.8), 0.0)
+    vx, vy, wz = c.step([0, 0, 0], left, DT)
+    assert c.mode == "diff_turn"
+    assert vx == 0.0 and vy == 0.0
+    assert wz > 0.0 and abs(wz - 0.8) < 1e-9
+    right = (left[0], -left[1], 0.0)
+    vx, vy, wz = c.step([0, 0, 0], right, DT)
+    assert c.mode == "diff_turn"
+    assert wz < 0.0 and abs(wz + 0.8) < 1e-9
+    # 回绕：目标在 -x 侧略偏右（方位角 ≈ -π+0.3），必须顺时针短路径转
+    behind = (-0.25 * math.cos(0.3), -0.25 * math.sin(0.3), 0.0)
+    _, _, wz = c.step([0, 0, 0], behind, DT)
+    assert wz < 0.0 and abs(wz + (math.pi - 0.3)) < 1e-9
+
+
+def test_position_latch_release_resets_bearing_filter():
+    """锁存释放后首帧必须用当前方位角，而不是锁存期间冻结的旧值。"""
+    c = DockingController(lateral_enabled=False, stop_hysteresis=0.03,
+                          stop_confirm_frames=3, k_heading=1.0,
+                          bearing_filter_alpha=0.2, reverse_enter_angle=3.14,
+                          max_angular=5.0, max_angular_accel=100.0)
+    for _ in range(6):
+        c.step([0, 0, 0], [0.04, 0.0, 0.3], DT, fine=True, stop_radius=0.05)
+    assert c._position_done
+    assert c._bearing_filt is not None and abs(c._bearing_filt) < 1e-9
+    # 估计跳变：目标跳到左后方（方位角 ≈ 1.77 rad），连续 3 帧释放锁存
+    jumped = (-0.05, 0.25, 0.3)
+    for _ in range(3):
+        c.step([0, 0, 0], jumped, DT, fine=True, stop_radius=0.05)
+    assert not c._position_done
+    _, _, wz = c.step([0, 0, 0], jumped, DT, fine=True, stop_radius=0.05)
+    assert wz > 1.0            # 若沿用冻结的 0 方位角，这里只有 0.2×1.77≈0.35
     c = DockingController(lateral_enabled=True)
     vx, vy, wz = c.step([0, 0, 0], [0.0, 0.10, 0.0], DT)
     assert vx == pytest.approx(0.0, abs=1e-9)

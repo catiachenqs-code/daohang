@@ -1,0 +1,76 @@
+{
+  "map_id": "rebar_flat_target_frame",
+  "completed": true,
+  "stations_planned": 2,
+  "stations_succeeded": 1,
+  "plan_coverage": 1.0,
+  "total_duration_s": 229.024948,
+  "results": [
+    {
+      "station_id": 0,
+      "success": true,
+      "failure_reason": 0,
+      "failure_name": "FAIL_NONE",
+      "attempts": 1,
+      "duration_s": 18.375,
+      "detail": "保持 2.02s 通过，对接成功",
+      "final_pose": {
+        "x": -1.0420298600125435,
+        "y": 0.1461601098477247,
+        "yaw": -0.528891786023325
+      },
+      "anchor_err_pos": 0.019432472065091133,
+      "anchor_err_yaw": 0.005293010268360376,
+      "truth_anchor_err_pos": 0.19231930331390243,
+      "truth_anchor_err_yaw": 0.10903674007410702,
+      "station_nominal": {
+        "x": -1.0261215932167727,
+        "y": 0.1350000000000003,
+        "yaw": -0.5235987755982983
+      },
+      "tol_xy": 0.07999999821186066,
+      "tol_yaw": 0.0872659981250763,
+      "work_success": false,
+      "completed_node_ids": [
+        1,
+        3,
+        4
+      ],
+      "unreachable_node_ids": [
+        2
+      ],
+      "work_detail": "存在够不着节点: [2]"
+    },
+    {
+      "station_id": 0,
+      "success": false,
+      "failure_reason": 1,
+      "failure_name": "FAIL_TIMEOUT",
+      "attempts": 2,
+      "duration_s": 23.809999,
+      "detail": "精对准停滞（距离 0.105 m 不再下降）",
+      "final_pose": {
+        "x": 0.8139407107191282,
+        "y": 0.7641126248456063,
+        "yaw": -1.3637683792456228
+      },
+      "anchor_err_pos": 0.10477703809738159,
+      "anchor_err_yaw": 0.7306267023086548,
+      "truth_anchor_err_pos": 0.3757289411255702,
+      "truth_anchor_err_yaw": 0.7011582725150793,
+      "station_nominal": {
+        "x": 0.8400000000000003,
+        "y": 0.6626279441628824,
+        "yaw": -2.0943951023931957
+      },
+      "tol_xy": 0.07999999821186066,
+      "tol_yaw": 0.0872659981250763
+    }
+  ],
+  "abort_reason": "",
+  "error": "",
+  "replan_count": 1,
+  "unreachable_node_ids": [],
+  "started_at": "2026-12-07T17:08:41+08:00",
+  "finished_at": "2026-12-07T17:12:30+08:00"
+}

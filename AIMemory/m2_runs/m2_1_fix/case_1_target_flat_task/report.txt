@@ -1,0 +1,97 @@
+header:
+  stamp:
+    sec: 210
+    nanosec: 160000000
+  frame_id: map
+map_id: rebar_flat_target_frame
+completed: true
+stations_planned: 3
+stations_succeeded: 2
+plan_coverage: 1.0
+total_duration_s: 479.47259521484375
+results:
+- header:
+    stamp:
+      sec: 210
+      nanosec: 160000000
+    frame_id: map
+  station_id: 0
+  success: true
+  final_pose:
+    header:
+      stamp:
+        sec: 210
+        nanosec: 160000000
+      frame_id: map
+    pose:
+      position:
+        x: -1.08375834500224
+        y: 0.18447865868468022
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.2570779891297945
+        w: 0.9663906598808689
+  anchor_err_pos: 0.0759613886475563
+  anchor_err_yaw: 0.0036040793638676405
+  failure_reason: 0
+  duration_s: 42.845001220703125
+  detail: 保持 2.00s 通过，对接成功
+- header:
+    stamp:
+      sec: 210
+      nanosec: 160000000
+    frame_id: map
+  station_id: 0
+  success: true
+  final_pose:
+    header:
+      stamp:
+        sec: 210
+        nanosec: 160000000
+      frame_id: map
+    pose:
+      position:
+        x: 0.7350250704709649
+        y: 1.0600153051409333
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.8628580011211403
+        w: 0.5054464065568478
+  anchor_err_pos: 0.03936733677983284
+  anchor_err_yaw: 0.01260093878954649
+  failure_reason: 0
+  duration_s: 35.459999084472656
+  detail: 保持 2.04s 通过，对接成功
+- header:
+    stamp:
+      sec: 210
+      nanosec: 160000000
+    frame_id: map
+  station_id: 0
+  success: false
+  final_pose:
+    header:
+      stamp:
+        sec: 210
+        nanosec: 160000000
+      frame_id: map
+    pose:
+      position:
+        x: 0.8904148472683004
+        y: 0.8715310699689572
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.7856556888436595
+        w: 0.6186639949015902
+  anchor_err_pos: 0.21490037441253662
+  anchor_err_yaw: 0.2868845760822296
+  failure_reason: 1
+  duration_s: 59.59000015258789
+  detail: 精对准停滞（距离 0.215 m 不再下降）
+---

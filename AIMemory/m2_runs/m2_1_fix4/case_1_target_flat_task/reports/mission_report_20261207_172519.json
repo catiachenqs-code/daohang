@@ -1,0 +1,76 @@
+{
+  "map_id": "rebar_flat_target_frame",
+  "completed": true,
+  "stations_planned": 2,
+  "stations_succeeded": 1,
+  "plan_coverage": 1.0,
+  "total_duration_s": 279.804044,
+  "results": [
+    {
+      "station_id": 0,
+      "success": true,
+      "failure_reason": 0,
+      "failure_name": "FAIL_NONE",
+      "attempts": 1,
+      "duration_s": 23.575001,
+      "detail": "保持 2.00s 通过，对接成功",
+      "final_pose": {
+        "x": -1.0595931032378616,
+        "y": 0.154179142778698,
+        "yaw": -0.5484159300009095
+      },
+      "anchor_err_pos": 0.03857695683836937,
+      "anchor_err_yaw": 0.024817153811454773,
+      "truth_anchor_err_pos": 0.38489822994394735,
+      "truth_anchor_err_yaw": 0.08990896117872627,
+      "station_nominal": {
+        "x": -1.0261215932167727,
+        "y": 0.1350000000000003,
+        "yaw": -0.5235987755982983
+      },
+      "tol_xy": 0.07999999821186066,
+      "tol_yaw": 0.0872659981250763,
+      "work_success": false,
+      "completed_node_ids": [
+        1,
+        3
+      ],
+      "unreachable_node_ids": [
+        2,
+        4
+      ],
+      "work_detail": "存在够不着节点: [2, 4]"
+    },
+    {
+      "station_id": 0,
+      "success": false,
+      "failure_reason": 6,
+      "failure_name": "FAIL_STAGING",
+      "attempts": 2,
+      "duration_s": 34.450001,
+      "detail": "Nav2 到预备位姿失败：预备导航超时 120.0s",
+      "final_pose": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "anchor_err_pos": 0.0,
+      "anchor_err_yaw": 0.0,
+      "truth_anchor_err_pos": 0.2796154124062818,
+      "truth_anchor_err_yaw": 0.7623773616979106,
+      "station_nominal": {
+        "x": 0.29000000000000004,
+        "y": 0.99,
+        "yaw": -1.5707963267948963
+      },
+      "tol_xy": 0.07999999821186066,
+      "tol_yaw": 0.0872659981250763
+    }
+  ],
+  "abort_reason": "",
+  "error": "",
+  "replan_count": 1,
+  "unreachable_node_ids": [],
+  "started_at": "2026-12-07T17:20:39+08:00",
+  "finished_at": "2026-12-07T17:25:19+08:00"
+}

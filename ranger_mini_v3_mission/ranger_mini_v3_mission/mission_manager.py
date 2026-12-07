@@ -30,6 +30,11 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import Bool
 from std_srvs.srv import Trigger
 
+try:  # Humble 私有类型；其它版本退化为 RuntimeError，不影响导入
+    from rclpy._rclpy_pybind11 import RCLError as _RCLError
+except Exception:  # pragma: no cover
+    _RCLError = RuntimeError
+
 from ranger_mini_v3_interfaces.action import DockToStation, WorkAtStation
 from ranger_mini_v3_interfaces.msg import DockingResult, MissionReport, Station
 from ranger_mini_v3_interfaces.srv import GetTaskMap, PlanStations
@@ -607,6 +612,9 @@ def main(args=None):
     try:
         executor.spin()
     except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    except _RCLError:
+        # 外部 SIGINT 已触发 rcl_shutdown，spin 的 wait set 在下一轮初始化时失效
         pass
     finally:
         try:

@@ -13,6 +13,11 @@ import rclpy
 from rclpy.node import Node
 from rclpy.qos import (DurabilityPolicy, QoSProfile, ReliabilityPolicy)
 
+try:  # Humble 私有类型；其它版本退化为 RuntimeError，不影响导入
+    from rclpy._rclpy_pybind11 import RCLError as _RCLError
+except Exception:  # pragma: no cover
+    _RCLError = RuntimeError
+
 from ranger_mini_v3_interfaces.msg import TargetPrior, TaskMap
 from ranger_mini_v3_interfaces.srv import GetTaskMap
 
@@ -111,9 +116,19 @@ def main(args=None):
     node = MockTaskMap()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, _RCLError):
+        # 外部 SIGINT 已触发 rcl_shutdown：spin 抛 context invalid 属正常退出
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        except Exception:
+            pass
+        try:
+            rclpy.shutdown()
+        except _RCLError:
+            # 已被信号处理器 shutdown 过，重复调用会抛 "rcl_shutdown already called"
+            pass
 
 
 if __name__ == '__main__':

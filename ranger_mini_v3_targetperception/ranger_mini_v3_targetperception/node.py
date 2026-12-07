@@ -36,6 +36,11 @@ from std_msgs.msg import Bool, Float32
 from tf2_ros import (Buffer, TransformBroadcaster, TransformException,
                      TransformListener)
 
+try:  # Humble 下 RCLError 只从 pybind11 模块导出，没有公开别名
+    from rclpy._rclpy_pybind11 import RCLError as _RCLError
+except Exception:  # pragma: no cover - 老版本 rclpy 没有该导出
+    _RCLError = RuntimeError
+
 from ranger_mini_v3_interfaces.msg import Station, TargetPrior
 
 from .cloud_ops import unpack_pointcloud2_xyz
@@ -72,6 +77,7 @@ _PARAMS = [
     ("ransac_iters", 200),
     ("min_inliers", 15),
     ("size_tol_ratio", 0.25),
+    ("flat_size_tol_ratio", 0.12),
     ("min_visible_ratio", 0.40),
     ("partial_span_ratio", 0.88),
     ("max_thickness_margin_m", 0.10),
@@ -90,6 +96,12 @@ _PARAMS = [
     # 锁定跟踪参数（均为假设值）
     ("lock_confirm_frames", 2),
     ("min_lock_confidence", 0.35),
+    ("lock_consistency_m", 0.05),
+    ("lock_consistency_yaw_rad", 0.10),
+    ("require_full_frame_for_lock", True),
+    ("lock_hold_gate_m", 0.08),
+    ("lock_hold_gate_yaw_rad", 0.15),
+    ("drift_confirm_frames", 12),
     ("smooth_alpha", 0.35),
     ("update_gate_m", 0.25),
     ("update_gate_yaw", 0.35),
@@ -130,6 +142,7 @@ class TargetPerceptionNode(Node):
             ransac_iters=int(self._p("ransac_iters")),
             min_inliers=int(self._p("min_inliers")),
             size_tol_ratio=float(self._p("size_tol_ratio")),
+            flat_size_tol_ratio=float(self._p("flat_size_tol_ratio")),
             min_visible_ratio=float(self._p("min_visible_ratio")),
             partial_span_ratio=float(self._p("partial_span_ratio")),
             max_thickness_margin_m=float(self._p("max_thickness_margin_m")),
@@ -152,8 +165,15 @@ class TargetPerceptionNode(Node):
             odom_drift_yaw_per_rad=float(self._p("odom_drift_yaw_per_rad")),
             max_var_xy=float(self._p("max_var_xy")),
             max_var_yaw=float(self._p("max_var_yaw")),
+            lock_consistency_m=float(self._p("lock_consistency_m")),
+            lock_consistency_yaw_rad=float(self._p("lock_consistency_yaw_rad")),
+            require_full_frame_for_lock=bool(self._p("require_full_frame_for_lock")),
+            lock_hold_gate_m=float(self._p("lock_hold_gate_m")),
+            lock_hold_gate_yaw_rad=float(self._p("lock_hold_gate_yaw_rad")),
+            drift_confirm_frames=int(self._p("drift_confirm_frames")),
         )
         self._tracker = OdomTargetTracker(self._tracker_params)
+        self._lock_logged = False
         self._lock = threading.Lock()
         # 1 s 滑动窗口点云缓冲：odom 系下世界静止，可安全累积多帧提升点密度
         self._cloud_buf = deque()
@@ -264,6 +284,7 @@ class TargetPerceptionNode(Node):
         with self._lock:
             if msg.target_id and msg.target_id != self._prior_id:
                 self._tracker.reset()
+                self._lock_logged = False
                 self._station_in_target = None
                 self._prior_id = msg.target_id
                 # 换了目标就丢掉上一目标的累积点云，避免短时串帧
@@ -423,7 +444,16 @@ class TargetPerceptionNode(Node):
                 stale_perception_s=float(self._p("stale_perception_s")),
             )
 
-        self._locked_pub.publish(Bool(data=bool(est is not None and est.locked)))
+        locked_now = bool(est is not None and est.locked)
+        self._locked_pub.publish(Bool(data=locked_now))
+        if locked_now and not self._lock_logged:
+            self._lock_logged = True
+            info = self._tracker.lock_frame_info
+            if info is not None:
+                partial, sx, sy = info
+                self.get_logger().info(
+                    "目标锁定：被锁帧 partial=%s span=(%.2f, %.2f) m"
+                    % (partial, sx, sy))
         if est is None or not est.valid:
             self._conf_pub.publish(Float32(data=0.0))
             if bool(self._p("publish_tf")) and bool(self._p("publish_prior_tf_until_locked")):
@@ -500,8 +530,15 @@ def main(args=None):
         executor.spin()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except _RCLError as exc:
+        # 仿真收尾时上下文先失效，spin 会在 wait set 上抛 "context not valid"；
+        # 属正常退出路径，不写 traceback。
+        print(f"targetperception_node spin 退出：{exc}", flush=True)
     finally:
-        node.destroy_node()
+        try:
+            node.destroy_node()
+        except Exception:
+            pass
         rclpy.try_shutdown()
 
 

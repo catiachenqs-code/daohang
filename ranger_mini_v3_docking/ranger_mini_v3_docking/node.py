@@ -31,6 +31,11 @@ from rclpy.time import Time
 from std_msgs.msg import Bool
 from tf2_ros import Buffer, TransformException, TransformListener
 
+try:  # Humble 下 RCLError 只从 pybind11 模块导出，没有公开别名
+    from rclpy._rclpy_pybind11 import RCLError as _RCLError
+except Exception:  # pragma: no cover - 老版本 rclpy 没有该导出
+    _RCLError = RuntimeError
+
 from ranger_mini_v3_interfaces.action import DockToStation
 from ranger_mini_v3_interfaces.msg import DockingResult, Station
 
@@ -366,17 +371,26 @@ class DockingNode(Node):
             self._publish_cmd(*out.cmd)
             self._publish_feedback(goal_handle, out)
             # 1 Hz 相位落盘：事后定位极限环/停滞必须能看到 phase、误差、控制器
-            # 子状态与下发的速度，否则只能靠 action result 反推。
+            # 子状态与下发的速度，否则只能靠 action result 反推。另记录融合
+            # 来源与离散度：大角度旋转丢目标时要能区分"真丢"与"离散度门限误杀"。
             wall = time.monotonic()
             if wall - last_log_wall >= 1.0:
                 last_log_wall = wall
                 cvx, cvy, cwz = out.cmd
+                src = str(getattr(estimate, "source", "-") or "-")
+                nf = int(getattr(estimate, "n_frames", 0) or 0)
+                dp = float(getattr(estimate, "pos_dispersion", float("nan")))
+                dy = float(getattr(estimate, "yaw_dispersion", float("nan")))
+                reason = str(getattr(estimate, "reason", "") or "")[:48]
                 self.get_logger().info(
                     "对接 t=%.1fs phase=%d err=%.3fm/%.3frad mode=%s "
-                    "cmd=(%.3f,%.3f,%.3f) %s"
+                    "cmd=(%.3f,%.3f,%.3f) src=%s nf=%d dp=%.3f dy=%.3f%s %s"
                     % (now - t0, int(out.phase), float(out.err_pos),
                        float(out.err_yaw), str(getattr(controller, "mode", "-")),
-                       float(cvx), float(cvy), float(cwz), str(out.detail)))
+                       float(cvx), float(cvy), float(cwz),
+                       src, nf, dp, dy,
+                       (" why=" + reason) if reason else "",
+                       str(out.detail)))
             if out.done:
                 break
             # 用墙钟节拍保证控制周期；仿真时钟暂停时也不会卡死循环。
@@ -790,6 +804,11 @@ def main(args=None):
         executor.spin()
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except _RCLError as exc:
+        # 仿真收尾（Ctrl-C / SIGTERM / 外部 shutdown）时上下文可能先失效，
+        # spin 会在 wait set 上抛 "context not valid"。这属于正常退出路径，
+        # 不能让它把 traceback 打进仿真日志；真正异常仍由下面的 finally 兜底。
+        print(f"docking_node spin 退出：{exc}", flush=True)
     finally:
         # Ctrl-C / SIGTERM 时上下文可能已关闭，此处 publish 会抛 RCLError；
         # 退出路径的零速指令只做尽力而为，不能让 traceback 污染运行日志。

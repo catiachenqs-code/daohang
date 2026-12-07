@@ -1,0 +1,22 @@
+[INFO] [1796634511.313323249] [stationplan_node]: 已加载静态地图 /mnt/d/导航/ranger_mini_v3_nav2/maps/lab.yaml（202x93 格，0.050 m）
+[INFO] [1796634511.321476759] [stationplan_node]: 未配置 costmap_topic，按全自由空间规划
+[INFO] [1796634511.340957520] [stationplan_node]: stationplan_node 就绪：服务 plan_stations
+[INFO] [1796634521.138318108] [stationplan_node]: 计划成功：1 站，覆盖 4/4 个目标
+[INFO] [1796634580.062816813] [stationplan_node]: 计划成功：1 站，覆盖 1/1 个目标
+[INFO] [1796634764.795246051] [stationplan_node]: 计划成功：1 站，覆盖 4/4 个目标
+Traceback (most recent call last):
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_stationplan/lib/ranger_mini_v3_stationplan/stationplan_node", line 33, in <module>
+    sys.exit(load_entry_point('ranger-mini-v3-stationplan==0.1.0', 'console_scripts', 'stationplan_node')())
+  File "/home/<user>/ranger_ws/install/ranger_mini_v3_stationplan/lib/python3.10/site-packages/ranger_mini_v3_stationplan/node.py", line 149, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

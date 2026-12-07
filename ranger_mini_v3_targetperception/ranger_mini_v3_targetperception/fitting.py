@@ -52,6 +52,13 @@ class FitParams:
     ransac_iters: int = 200               # 假设值：确定性 RANSAC 迭代次数
     min_inliers: int = 15                 # 假设值：最少有效点数
     size_tol_ratio: float = 0.25          # 假设值：实测尺寸相对先验允许上浮比例
+    # 平放专用尺寸上浮上限（实锤值）：平放网片躺在 4 个角墩上，深度相机视点低于
+    # 网面 0.29 m，高度带必然同时收进角墩侧面/顶沿；角墩外缘 ±0.36 m 会把包围盒
+    # 撑到 0.72 m（=1.24 倍先验），沿用 0.25 的上浮比例就会放行，拟合中心随即被
+    # 角墩簇拉偏 0.10–0.42 m（M2-1 case_1 实测 103 帧回放复核）。
+    # 真实网片外轮廓 0.575 m，噪声下干净帧实测跨度 ≤0.63 m，故 0.12 既拦得住
+    # 角墩污染、又不会误杀正常帧。
+    flat_size_tol_ratio: float = 0.12
     min_visible_ratio: float = 0.40       # 假设值：最少可见长度占比（<0.4 判为看不清）
     partial_span_ratio: float = 0.88      # 假设值：低于该比例判为局部遮挡/只看到一半
     max_thickness_margin_m: float = 0.10  # 假设值：竖放目标法向厚度允许余量
@@ -498,12 +505,13 @@ def _fit_flat(
     span_u = max(0.0, u_hi - u_lo)
     span_v = max(0.0, v_hi - v_lo)
 
-    # 尺寸校验
-    max_u = prior.size_x * (1.0 + params.size_tol_ratio)
-    max_v = prior.size_y * (1.0 + params.size_tol_ratio)
+    # 尺寸校验：平放用更紧的上浮比例，把"网片 + 角墩"合成出来的胖包围盒挡在门外。
+    tol_ratio = params.flat_size_tol_ratio
+    max_u = prior.size_x * (1.0 + tol_ratio)
+    max_v = prior.size_y * (1.0 + tol_ratio)
     if span_u > max_u or span_v > max_v:
         return _fail(
-            "平放目标尺寸超限: (%.3f, %.3f) > (%.3f, %.3f)"
+            "平放目标尺寸超限（疑似混入角墩/支撑块）: (%.3f, %.3f) > (%.3f, %.3f)"
             % (span_u, span_v, max_u, max_v),
             n_pts,
         )

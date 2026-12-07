@@ -195,6 +195,14 @@ class DockingSequencer:
                 n_frames = 1
 
         if not valid:
+            if self._locked_hold(estimate):
+                # 大角度原位旋转时前视相机短时看不到目标，相对源在窗口内的
+                # 离散度会临时变大。只要"已锁定且方差未超限"，这属于传感瞬态
+                # 而不是真丢目标：停车保持、不计入 lost 计时（总超时仍在管总
+                # 时长），恢复后原地继续。未锁定 / 方差越限仍走下面的真丢失分支。
+                self._lost_since = None
+                self._detail = "估计暂不可信（已锁定，保持等待）"
+                return self._output((0.0, 0.0, 0.0), elapsed)
             # 估计丢失：停车等待，超过 lost_timeout 判失败。
             if self._lost_since is None:
                 self._lost_since = now
@@ -352,6 +360,29 @@ class DockingSequencer:
         return self._output((0.0, 0.0, 0.0), elapsed)
 
     # ------------------------------------------------------------------ 内部工具
+    def _locked_hold(self, estimate) -> bool:
+        """估计被离散度门限否掉时，判断是否属于"已锁定且方差未超限"的瞬态。
+
+        只看锁定类来源（``odom_locked`` / ``relative``）：任一有效且其自身离散度
+        仍在 ``max_fusion_*_dispersion`` 以内，就说明目标仍在跟踪中，只是融合
+        结果当下不可信，应当保持等待而不是判 ``FAIL_TARGET_LOST``。
+        """
+        components = getattr(estimate, "components", None)
+        if not components:
+            return False
+        for name in ("odom_locked", "relative"):
+            est = components.get(name)
+            if est is None or not bool(getattr(est, "valid", False)):
+                continue
+            if getattr(est, "pose", None) is None:
+                continue
+            if (float(getattr(est, "pos_dispersion", float("inf")))
+                    <= self.max_fusion_dispersion_m
+                    and float(getattr(est, "yaw_dispersion", float("inf")))
+                    <= self.max_fusion_yaw_dispersion):
+                return True
+        return False
+
     def _errors(self, pose):
         dx = self.target[0] - pose[0]
         dy = self.target[1] - pose[1]

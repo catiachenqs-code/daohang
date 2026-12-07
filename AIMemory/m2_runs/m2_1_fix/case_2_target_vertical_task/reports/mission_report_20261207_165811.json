@@ -1,0 +1,83 @@
+{
+  "map_id": "rebar_vertical_target_frame",
+  "completed": true,
+  "stations_planned": 2,
+  "stations_succeeded": 2,
+  "plan_coverage": 1.0,
+  "total_duration_s": 294.107222,
+  "results": [
+    {
+      "station_id": 0,
+      "success": true,
+      "failure_reason": 0,
+      "failure_name": "FAIL_NONE",
+      "attempts": 1,
+      "duration_s": 32.689999,
+      "detail": "保持 2.04s 通过，对接成功",
+      "final_pose": {
+        "x": 0.7881013201531041,
+        "y": -0.8703661101420729,
+        "yaw": 2.1281445946584077
+      },
+      "anchor_err_pos": 0.05294741690158844,
+      "anchor_err_yaw": 0.03374949097633362,
+      "truth_anchor_err_pos": 0.06713415083403278,
+      "truth_anchor_err_yaw": 0.03201630077242079,
+      "station_nominal": {
+        "x": 0.7649999999999999,
+        "y": -0.8227241335952168,
+        "yaw": 2.094395102393195
+      },
+      "tol_xy": 0.07999999821186066,
+      "tol_yaw": 0.0872659981250763,
+      "work_success": false,
+      "completed_node_ids": [
+        2,
+        4
+      ],
+      "unreachable_node_ids": [
+        1,
+        3
+      ],
+      "work_detail": "存在够不着节点: [1, 3]"
+    },
+    {
+      "station_id": 0,
+      "success": true,
+      "failure_reason": 0,
+      "failure_name": "FAIL_NONE",
+      "attempts": 2,
+      "duration_s": 52.5,
+      "detail": "保持 2.00s 通过，对接成功",
+      "final_pose": {
+        "x": 0.6811879583248992,
+        "y": -0.574628546220552,
+        "yaw": 2.6761131060424397
+      },
+      "anchor_err_pos": 0.030838927254080772,
+      "anchor_err_yaw": 0.05811922624707222,
+      "truth_anchor_err_pos": 0.2512498392949068,
+      "truth_anchor_err_yaw": 0.062186325687654254,
+      "station_nominal": {
+        "x": 0.6626279441628824,
+        "y": -0.5500000000000003,
+        "yaw": 2.617993877991494
+      },
+      "tol_xy": 0.07999999821186066,
+      "tol_yaw": 0.0872659981250763,
+      "work_success": true,
+      "completed_node_ids": [
+        1,
+        3
+      ],
+      "unreachable_node_ids": [],
+      "work_detail": "完成 2/2 个节点"
+    }
+  ],
+  "abort_reason": "",
+  "error": "",
+  "replan_count": 1,
+  "unreachable_node_ids": [],
+  "started_at": "2026-12-07T16:53:17+08:00",
+  "finished_at": "2026-12-07T16:58:11+08:00"
+}
