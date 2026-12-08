@@ -910,3 +910,36 @@ Nav2 实发预备目标 (5.64,2.86)，GT 卡死点 (5.5376,2.8320)，物理墙�
 2) **离线预检与实跑排站不一致**：预检预测 M2-2 为 7 站（staging_only）、M2-4 真值系站 1 为 (3.285,2.876)，
    实跑分别是 5 站与 (5.026,2.565)；预检未向 plan_stations 传 support_outer_half（节点会传）。
    需先对齐口径，才能把 p12_station_precheck.py 当作 M3 验收依据。
+### 2026-12-08 21:31 | doubao-exec-p0 | FILES_MOVED
+Task: 派工单 #16（M2 正式收官归档）｜第 2 项 清理归档 scripts/ 下 M2 阶段一次性探针脚本
+- D:\导航\scripts\* → D:\导航\archive\scripts_m2_probes\*（**git mv 57 个文件，内容零改动**）
+- 主题分组：M2-2/M2-4 单用例包装与证据（m2_*_case_run.sh / m2_case_evidence.sh）、隔断墙与地图诊断
+  （m2_map_wall_check.py / m2_wall_dist_diag.py / m2_stuck_pose_diag.py / m2_world_obstacles.py / pgm_south_audit.py）、
+  M2-2 离线可见性（m2_2_offline_visibility_check.py / _wl_m22_vis.sh）、P11/P12 单用例包装、flat_* 离线取证 20 个、
+  lock_* 4 个、点云/z 带/帧网格探针 9 个、排站裕量扫参 2 个、work.log 追加包装 3 个、旧版运行包装 2 个。
+- 归档前已做交叉引用扫描（scripts/ 内 157 个 .sh/.py/.md 逐一按文件名检索）：命中引用且**被保留脚本引用**的
+  3 个候选**故意不搬**——gate_probe.py（wsl_smoke_patcher.sh / wsl_voxel_check.sh）、offline_flat_repro.py
+  （wsl_cloud_capture.py）、wsl_m2_verify.sh（scripts/README.md / wsl_night2_1112.sh）。
+- scripts/ 保留核心运行 / 门禁 / 审计 / 预检 / 构建：wsl_m2_gazebo_verify.sh、wsl_m2_1_verify_run.sh、
+  wsl_gate_check.sh、wsl_unit_tests.sh、_wl_p14_gate.sh、_wl_p14_precheck.sh、audit_param_consistency.py、
+  audit_assumed_values.py、audit_msg_fields.py、audit_test_coverage.py、p12_station_precheck.py、
+  m2_error_decompose.py、summarize_mission_reports.py、wsl_fingerprint_now.sh、wsl_build_new_pkgs.sh；
+  非 M2 工作流（PPT / SLAM / lifelong / 夜批 / 四臂）一律未动。scripts/ 文件数 160 → 103。
+
+### 2026-12-08 21:31 | doubao-exec-p0 | FILES_CREATED
+- D:\导航\archive\scripts_m2_probes\README.md（归档说明：归档原则、57 项分组清单、故意保留清单及引用方、
+  已知陈旧引用、恢复命令）
+
+### 2026-12-08 21:31 | doubao-exec-p0 | FILES_MODIFIED
+- D:\导航\AIMemory\PROJECT_OVERVIEW.md（#16 第 3 项：标注 **M2 已正式关闭**（`65b1f94`，总调度签字）、
+  进入 **M3 实车阶段 0**；写入 Key decisions locked in / Major work completed / Active concerns 三节，
+  含三条带入 M3 的架构待办；Last rebuild 行更新为 2026-12-08 by doubao-exec-p0）
+- 未改动任何业务代码、未跑 Gazebo、未触碰受保护包与 lab.pgm；指纹 ddbf574aaccc / 16 应保持不变。
+
+### 2026-12-08 21:31 | doubao-exec-p0 | NOTE
+**#16 第 1 项尚未落盘（按派工单要求"先展示 diff 供确认再落盘"）**：`执行记录_2026-12.md` 的
+M2 终局实测与收官章节已起草为纯追加 diff（四组终局总表 + 已验证核心能力 + 三条 M3 待办），
+已向总调度展示，**等确认后才写入该文件**。第 2 / 3 项已完成并随本次提交推送。
+已知陈旧引用（未改保留脚本，遵守零改动红线）：`scripts/wsl_m2_gazebo_verify.sh:41` 注释举例
+`scripts/m2_4a_case_run.sh`，该文件已归档；`AIMemory/` 历史文档中的 `scripts/<已归档脚本>` 路径属历史快照，
+按 PROTOCOL 只追加不改写。
