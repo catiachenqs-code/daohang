@@ -943,3 +943,29 @@ M2 终局实测与收官章节已起草为纯追加 diff（四组终局总表 + 
 已知陈旧引用（未改保留脚本，遵守零改动红线）：`scripts/wsl_m2_gazebo_verify.sh:41` 注释举例
 `scripts/m2_4a_case_run.sh`，该文件已归档；`AIMemory/` 历史文档中的 `scripts/<已归档脚本>` 路径属历史快照，
 按 PROTOCOL 只追加不改写。
+### 2026-12-08 21:40 | doubao-exec-p0 | FILES_MODIFIED
+Task: 派工单 #16 第 1 项落盘（总调度验收通过"纯追加 diff 没问题"）
+- D:\导航\执行记录_2026-12.md：以 `git apply` 写入已验收的 `AIMemory/_draft_p16_exec_record.diff`
+  （**纯追加 75 行、0 删除 0 改写**，537 → 612 行），新增章节
+  `## M2 终局实测与收官  2026-12-08 21:35`：运行规矩与红线核验、四组终局总表、四笔账明细、
+  已验证核心能力（M2-1 双全项 / M2-3 首次实跑一次全过 / M2-4 锁定 5.4 mm + 站 0 14.8 s 收敛 /
+  staging_only 消除隔断墙停障 / require_perception_lock=true 拦截 2 站假成功）、
+  未达标如实记录（M2-2 零锁定、M2-4 站 1 FAIL_STAGING 根因）、三条带入 M3 的架构待办、产物路径。
+- D:\导航\AIMemory\_draft_p16_exec_record.diff：**已删除**（落盘后按总调度指令清理）。
+
+### 2026-12-08 21:40 | doubao-exec-p0 | WORK_END
+Task: 派工单 #16（M2 正式收官归档单）
+Status: **complete（三项全部落地）**
+- 第 1 项：执行记录 M2 收官章节已按验收 diff 落盘（纯追加）。
+- 第 2 项：57 个 M2 一次性探针脚本 git mv 至 archive/scripts_m2_probes/（零改动）+ README。
+- 第 3 项：PROJECT_OVERVIEW.md 标注 M2 关闭 / 进入 M3 实车阶段 0；work.log 按 PROTOCOL 追加。
+- 红线：全程未改业务代码、未跑 Gazebo、未碰受保护包与只读 lab.pgm；
+  指纹 sha256_12=ddbf574aaccc / n_files=16 复核不变；wsl_m2_gazebo_verify.sh:41 注释按指令保持不动。
+- **M2 里程碑正式画上句号；核心开发端进入 M3 待命状态。**
+
+### 2026-12-08 21:40 | doubao-exec-p0 | NOTE
+M3 阶段 0（卷尺实测台车/台面/相机高度、Orin 核查、录真实台车 Helios-16P / D435 rosbag）
+由总调度另行下发；届时需出"一页纸现场执行清单"。三条架构待办见
+AIMemory/PROJECT_OVERVIEW.md「Active concerns」与 执行记录_2026-12.md M2 收官章节。
+遗留（非本单范围）：support_consistency_check_enable 默认 false 与设计描述的差异未向总调度说明；
+离线预检 p12_station_precheck.py 未传 support_outer_half 导致与实跑排站不一致（M3 待对齐）。
