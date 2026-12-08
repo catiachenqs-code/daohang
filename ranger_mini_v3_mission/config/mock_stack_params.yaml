@@ -7,6 +7,7 @@ mock_taskmap:
     service_name: /get_task_map
     config_file: ""           # 任务文件路径；空 = 不用文件
     prior_topic: /target_prior
+    support_prior_topic: /target_support_prior   # 支撑外廓先验（方案 A）；任务未声明则不发布
 
 mock_planner:
   ros__parameters:

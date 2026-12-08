@@ -83,6 +83,27 @@ def test_on_cloud_queries_tf_at_cloud_stamp():
     assert defaults["tf_use_msg_stamp"] is True
 
 
+def test_node_declares_support_prior_interface():
+    """派工单 #11 第二段：节点必须订阅可选 latched 支撑外廓先验话题。
+
+    既有 ``.msg`` 一律不动，支撑先验走**新增**的 ``TargetSupportPrior``；
+    未声明支撑的任务不发该话题，感知侧 100% 走原有拟合路径。
+    """
+    defaults = params_from_source(NODE_SRC)
+    assert defaults.get("support_prior_topic") == "/target_support_prior"
+    assert defaults.get("support_path_enable") is True
+    for key in ("support_near_window_m", "support_c_range_m", "support_roi_extra_m",
+                "support_low_speed_v", "support_low_speed_w",
+                "support_lock_hold_gate_m"):
+        assert key in defaults, f"缺少支撑路径参数 {key}"
+
+    with open(NODE_SRC, "r", encoding="utf-8") as handle:
+        src = handle.read()
+    assert "TargetSupportPrior" in src
+    assert "def _on_support_prior" in src
+    assert "support_speed_ok" in src
+
+
 def test_lookup_mat44_falls_back_to_latest_tf():
     """按时间戳查失败时必须回退到最新 TF，避免偶发外推异常导致整帧被丢。"""
     with open(NODE_SRC, "r", encoding="utf-8") as handle:

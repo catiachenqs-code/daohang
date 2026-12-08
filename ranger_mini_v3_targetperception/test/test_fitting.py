@@ -19,12 +19,15 @@ from ranger_mini_v3_targetperception.fitting import (  # noqa: E402
     TYPE_FLAT,
     TYPE_VERTICAL,
     FitParams,
+    SupportPriorSpec,
     TargetPriorSpec,
     fit_target,
+    support_speed_ok,
 )
 from ranger_mini_v3_targetperception.se2 import angle_diff  # noqa: E402
 from ranger_mini_v3_targetperception.synthetic import (  # noqa: E402
     make_flat_mesh_points,
+    make_flat_support_points,
     make_vertical_mesh_points,
 )
 
@@ -354,3 +357,100 @@ def test_pointcloud2_unpack_roundtrip():
     out = unpack_pointcloud2_xyz(msg)
     assert out.shape == (2, 3)
     assert np.allclose(out, xyz[:2], atol=1e-6)
+
+
+# ---------------------------------------------------------------- 支撑竖直面反推中心（方案 A）
+
+_SUPPORT_TRUTH = (4.00, 1.85, 0.0)
+_SUPPORT_SENSOR_REL = (-1.25, 0.25)      # 目标系下传感器位置（低于网面、落在 +v 角墩 v 区间内）
+
+
+def _support_scene(prior_dx=0.10, prior_dy=0.05, prior_yaw=0.15):
+    pts = make_flat_support_points(_SUPPORT_TRUTH, sensor_xy=_SUPPORT_SENSOR_REL)
+    prior = TargetPriorSpec(
+        target_type=TYPE_FLAT,
+        rough_x=_SUPPORT_TRUTH[0] + prior_dx,
+        rough_y=_SUPPORT_TRUTH[1] + prior_dy,
+        rough_yaw=prior_yaw,
+        size_x=0.58, size_y=0.58, size_z=0.52, z_min=0.45, z_max=0.60,
+    )
+    sensor = (_SUPPORT_TRUTH[0] + _SUPPORT_SENSOR_REL[0],
+              _SUPPORT_TRUTH[1] + _SUPPORT_SENSOR_REL[1])
+    return pts, prior, sensor
+
+
+def _support_spec():
+    return SupportPriorSpec(outer_half_x=0.36, outer_half_y=0.36,
+                            inner_half_x=0.16, inner_half_y=0.16)
+
+
+def test_support_path_derives_center_from_vertical_faces():
+    """声明支撑外廓时，中心必须由竖直面反推得到（不走包围盒中点）。"""
+    pts, prior, sensor = _support_scene()
+    fit = fit_target(pts, prior, FitParams(), sensor_xy=sensor, support=_support_spec())
+    assert fit.ok, fit.reason
+    assert fit.reason == "ok_support"
+    assert fit.partial is False
+    err = math.hypot(fit.x - _SUPPORT_TRUTH[0], fit.y - _SUPPORT_TRUTH[1])
+    assert err <= 0.05, f"支撑反推中心误差 {err:.4f} m > 0.05 m"
+    assert abs(angle_diff(fit.yaw, _SUPPORT_TRUTH[2])) <= math.radians(6.0)
+
+
+def test_support_path_self_estimates_yaw_beyond_prior():
+    """朝向必须自估：先验 yaw 偏 15° 也不能把中心带偏。"""
+    pts, prior, sensor = _support_scene(prior_dx=0.0, prior_dy=0.0,
+                                        prior_yaw=math.radians(15.0))
+    fit = fit_target(pts, prior, FitParams(), sensor_xy=sensor, support=_support_spec())
+    assert fit.ok, fit.reason
+    err = math.hypot(fit.x - _SUPPORT_TRUTH[0], fit.y - _SUPPORT_TRUTH[1])
+    assert err <= 0.05, f"先验 yaw 偏 15° 时中心误差 {err:.4f} m > 0.05 m"
+
+
+@pytest.mark.parametrize("dx,dy", [(0.30, 0.0), (0.0, 0.30), (-0.30, -0.30)])
+def test_support_path_robust_to_m2_4_perturbed_prior(dx, dy):
+    """M2-4 扰动先验（±0.30 m / +15°）下仍须 ≤0.05 m（离线门禁同口径）。"""
+    pts, prior, sensor = _support_scene(prior_dx=dx, prior_dy=dy,
+                                        prior_yaw=math.radians(15.0))
+    fit = fit_target(pts, prior, FitParams(), sensor_xy=sensor, support=_support_spec())
+    assert fit.ok, fit.reason
+    err = math.hypot(fit.x - _SUPPORT_TRUTH[0], fit.y - _SUPPORT_TRUTH[1])
+    assert err <= 0.05, f"扰动先验 ({dx:+.2f},{dy:+.2f}) 中心误差 {err:.4f} m > 0.05 m"
+
+
+def test_support_declared_but_no_vertical_faces_never_falls_back():
+    """声明支撑但本帧没有竖直面 → ok=False，绝不退化去锁表面残片。"""
+    pts = make_flat_mesh_points(_SUPPORT_TRUTH, seed=7)
+    prior = TargetPriorSpec(
+        target_type=TYPE_FLAT, rough_x=4.10, rough_y=1.90, rough_yaw=0.15,
+        size_x=0.58, size_y=0.58, size_z=0.52, z_min=0.45, z_max=0.60,
+    )
+    fit = fit_target(pts, prior, FitParams(), sensor_xy=(2.75, 2.10),
+                     support=_support_spec())
+    assert not fit.ok
+    assert "支撑" in fit.reason, fit.reason
+
+
+def test_no_support_declared_keeps_legacy_path():
+    """未声明支撑（support=None）时必须 100% 走原有拟合路径。"""
+    pts, prior, sensor = _support_scene()
+    fit = fit_target(pts, prior, FitParams(), sensor_xy=sensor)
+    assert fit.reason != "ok_support"
+
+
+def test_support_path_can_be_disabled_by_param():
+    """support_path_enable=False 时即使收到支撑先验也走原路径。"""
+    pts, prior, sensor = _support_scene()
+    params = FitParams(support_path_enable=False)
+    fit = fit_target(pts, prior, params, sensor_xy=sensor, support=_support_spec())
+    assert fit.reason != "ok_support"
+
+
+@pytest.mark.parametrize("v,w,expected", [
+    (0.0, 0.0, True),
+    (0.049, 0.099, True),
+    (0.06, 0.0, False),
+    (0.0, 0.15, False),
+])
+def test_support_low_speed_gate(v, w, expected):
+    assert support_speed_ok(v, w, FitParams()) is expected
+

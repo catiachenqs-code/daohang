@@ -19,11 +19,12 @@ try:  # Humble 私有类型；其它版本退化为 RuntimeError，不影响导�
 except Exception:  # pragma: no cover
     _RCLError = RuntimeError
 
-from ranger_mini_v3_interfaces.msg import TargetPrior, TaskMap
+from ranger_mini_v3_interfaces.msg import TargetPrior, TargetSupportPrior, TaskMap
 from ranger_mini_v3_interfaces.srv import GetTaskMap
 
-from .taskmap_io import (TaskMapError, load_target_prior_yaml,
-                         load_taskmap_yaml, taskmap_to_msg, yaw_to_quaternion)
+from .taskmap_io import (TaskMapError, load_support_prior_yaml,
+                         load_target_prior_yaml, load_taskmap_yaml,
+                         taskmap_to_msg, yaw_to_quaternion)
 
 
 class MockTaskMap(Node):
@@ -36,6 +37,7 @@ class MockTaskMap(Node):
         self.declare_parameter('noise_seed', 0)
         self.declare_parameter('topic_name', '/task_map')
         self.declare_parameter('prior_topic', '/target_prior')
+        self.declare_parameter('support_prior_topic', '/target_support_prior')
         self.declare_parameter('service_name', '/get_task_map')
 
         config_file = self.get_parameter('config_file').value
@@ -63,6 +65,16 @@ class MockTaskMap(Node):
             self._prior_pub = self.create_publisher(
                 TargetPrior, self.get_parameter('prior_topic').value, qos)
             self._prior_pub.publish(self._build_prior_msg())
+
+        # 支撑外廓先验是**可选**的：任务未声明 support_prior 时不发布该话题，
+        # 感知侧 100% 走原有拟合路径（向后兼容）。
+        self._support_data = load_support_prior_yaml(config_file)
+        self._support_pub = None
+        if self._support_data is not None:
+            self._support_pub = self.create_publisher(
+                TargetSupportPrior,
+                self.get_parameter('support_prior_topic').value, qos)
+            self._support_pub.publish(self._build_support_msg())
 
         self.create_service(
             GetTaskMap, self.get_parameter('service_name').value, self._on_get_task_map)
@@ -95,6 +107,19 @@ class MockTaskMap(Node):
         msg.size.z = p['size']['z']
         msg.z_min = float(p['z_min'])
         msg.z_max = float(p['z_max'])
+        return msg
+
+    def _build_support_msg(self):
+        s = self._support_data
+        msg = TargetSupportPrior()
+        msg.header.frame_id = s['frame_id']
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.target_id = s['target_id']
+        msg.enabled = bool(s['enabled'])
+        msg.outer_half_x = float(s['outer_half_x'])
+        msg.outer_half_y = float(s['outer_half_y'])
+        msg.inner_half_x = float(s['inner_half_x'])
+        msg.inner_half_y = float(s['inner_half_y'])
         return msg
 
     def _on_get_task_map(self, request, response):

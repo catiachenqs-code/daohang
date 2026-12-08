@@ -82,6 +82,68 @@ def make_vertical_mesh_points(
     return world
 
 
+def make_flat_support_points(
+    pose_xy_yaw: Tuple[float, float, float],
+    outer_half: Tuple[float, float] = (0.36, 0.36),
+    inner_half: Tuple[float, float] = (0.16, 0.16),
+    sensor_xy: Tuple[float, float] = (-1.25, 0.25),
+    z_band: Tuple[float, float] = (0.45, 0.51),
+    n_along: int = 20,
+    n_z: int = 10,
+    include_surface: bool = True,
+    surface_z: float = 0.52,
+    size_xy: Tuple[float, float] = (0.58, 0.58),
+    noise_sigma: float = 0.0,
+    seed: int = 0,
+) -> np.ndarray:
+    """生成"平放网片 + 4 角墩"合成点云（目标系下建模，再变换到世界系）。
+
+    只保留**从 ``sensor_xy`` 几何可见**的角墩竖直面（面外法向朝向传感器一侧），
+    与真实深度相机的可见性一致；角墩顶面（水平面）不生成。
+    ``sensor_xy`` 为目标系下的传感器位置。
+    """
+    rng = np.random.default_rng(seed)
+    cx = 0.5 * (float(outer_half[0]) + float(inner_half[0]))
+    cy = 0.5 * (float(outer_half[1]) + float(inner_half[1]))
+    hx = 0.5 * (float(outer_half[0]) - float(inner_half[0]))
+    hy = 0.5 * (float(outer_half[1]) - float(inner_half[1]))
+    zs = np.linspace(float(z_band[0]), float(z_band[1]), n_z)
+    pts = []
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
+            bx, by = sx * cx, sy * cy
+            ys = np.linspace(by - hy, by + hy, n_along)
+            xs = np.linspace(bx - hx, bx + hx, n_along)
+            if float(sensor_xy[0]) < bx - hx:      # -x 面（外法向 -x）
+                for yv in ys:
+                    for zv in zs:
+                        pts.append((bx - hx, yv, zv))
+            if float(sensor_xy[0]) > bx + hx:      # +x 面（外法向 +x）
+                for yv in ys:
+                    for zv in zs:
+                        pts.append((bx + hx, yv, zv))
+            if float(sensor_xy[1]) < by - hy:      # -y 面（外法向 -y）
+                for xv in xs:
+                    for zv in zs:
+                        pts.append((xv, by - hy, zv))
+            if float(sensor_xy[1]) > by + hy:      # +y 面（外法向 +y）
+                for xv in xs:
+                    for zv in zs:
+                        pts.append((xv, by + hy, zv))
+    arr = np.asarray(pts, dtype=float).reshape(-1, 3)
+
+    if include_surface:
+        lx, ly = float(size_xy[0]), float(size_xy[1])
+        grid = np.linspace(-0.5, 0.5, 9)
+        surf = [(gx * lx, gy * ly, float(surface_z)) for gx in grid for gy in grid]
+        arr = np.vstack([arr, np.asarray(surf, dtype=float)])
+
+    if noise_sigma > 0.0 and arr.shape[0] > 0:
+        arr = arr + rng.normal(0.0, noise_sigma, size=arr.shape)
+
+    return _rotate_translate_xy(arr, pose_xy_yaw)
+
+
 def make_flat_mesh_points(
     pose_xy_yaw: Tuple[float, float, float],
     size_xy: Tuple[float, float] = (0.58, 0.58),

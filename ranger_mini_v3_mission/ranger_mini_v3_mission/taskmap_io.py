@@ -364,3 +364,58 @@ def load_target_prior_yaml(path):
         'z_min': _as_float(prior.get('z_min', 0.05), 'target_prior.z_min'),
         'z_max': _as_float(prior.get('z_max', 0.80), 'target_prior.z_max'),
     }
+
+
+def _parse_half_pair(raw, field):
+    """解析 ``outer_half`` / ``inner_half``：支持 [x, y] 或 {x, y}。"""
+    if isinstance(raw, dict):
+        values = []
+        for key in ('x', 'y'):
+            if key not in raw:
+                raise TaskMapError('%s 必须包含 x、y' % field)
+            values.append(_as_non_negative(raw[key], '%s.%s' % (field, key)))
+        return values
+    if isinstance(raw, (list, tuple)):
+        if len(raw) != 2:
+            raise TaskMapError('%s 序列长度必须为 2，实际为 %d' % (field, len(raw)))
+        return [_as_non_negative(v, '%s[%d]' % (field, i)) for i, v in enumerate(raw)]
+    raise TaskMapError('%s 必须是 {x,y} 或 [x,y]，实际为 %r' % (field, raw))
+
+
+def load_support_prior_yaml(path):
+    """从任务 YAML 可选读取 ``support_prior`` 块；不存在时返回 None。
+
+    几何模型为目标系下**同心双矩形面框**：外框半尺寸 ``outer_half``、内框半尺寸
+    ``inner_half``（单框场景填 0）。未声明支撑的任务不发布该话题，感知侧 100%
+    走原有拟合路径（向后兼容）。
+    """
+    import yaml
+
+    try:
+        with open(path, 'r', encoding='utf-8') as handle:
+            raw = yaml.safe_load(handle) or {}
+    except (FileNotFoundError, yaml.YAMLError):
+        return None
+    support = raw.get('support_prior')
+    if not isinstance(support, dict):
+        return None
+    outer = _parse_half_pair(support.get('outer_half'), 'support_prior.outer_half')
+    inner_raw = support.get('inner_half', [0.0, 0.0])
+    inner = _parse_half_pair(inner_raw, 'support_prior.inner_half')
+    for axis in (0, 1):
+        if inner[axis] >= outer[axis]:
+            raise TaskMapError(
+                'support_prior.inner_half 必须小于 outer_half（轴 %d：%.3f >= %.3f）'
+                % (axis, inner[axis], outer[axis]))
+    enabled = support.get('enabled', True)
+    if not isinstance(enabled, bool):
+        raise TaskMapError('support_prior.enabled 必须是布尔值，实际为 %r' % (enabled,))
+    return {
+        'frame_id': str(support.get('frame_id', 'map')).strip() or 'map',
+        'target_id': str(support.get('target_id', raw.get('map_id', 'target'))),
+        'enabled': enabled,
+        'outer_half_x': outer[0],
+        'outer_half_y': outer[1],
+        'inner_half_x': inner[0],
+        'inner_half_y': inner[1],
+    }

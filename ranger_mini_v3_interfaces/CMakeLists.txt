@@ -15,6 +15,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/DockingResult.msg"
   "msg/MissionReport.msg"
   "msg/TargetPrior.msg"
+  "msg/TargetSupportPrior.msg"
   "srv/GetTaskMap.srv"
   "srv/PlanStations.srv"
   "action/DockToStation.action"

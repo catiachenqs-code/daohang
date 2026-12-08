@@ -7,6 +7,7 @@ targetperception_node:
     # 话题与坐标系
     cloud_topic: "/depth/points"
     prior_topic: "/target_prior"
+    support_prior_topic: "/target_support_prior"
     odom_topic: "/odom"
     active_station_topic: "/docking/active_station"
     target_pose_topic: "/target_perception/target_pose"
@@ -40,6 +41,28 @@ targetperception_node:
     flat_surface_layer_below_m: 0.005 # 表面层下边界 = size_z - 0.005
     flat_surface_layer_above_m: 0.030 # 表面上边界 = size_z + 0.030
     flat_surface_layer_min_points: 12 # 门内点数不足则回退全带（不饿死）
+
+    # 支撑竖直面反推中心（方案 A，派工单 #11 第二段）
+    # 任务侧通过可选 latched 话题 /target_support_prior 声明支撑外廓时启用；
+    # 未声明支撑的任务完全走原有拟合路径（向后兼容）。
+    support_path_enable: true              # 总开关（关掉后即使收到支撑先验也不走支撑路径）
+    support_min_support_pts: 20            # 支撑高度带（z < size_z-0.005）内最少点数
+    support_min_face_pts: 8                # 单个竖直面峰最少点数
+    support_face_tol_m: 0.03               # 检出峰与声明面位置的匹配容差
+    support_bin_m: 0.02                    # 投影直方图 bin 宽
+    support_peak_sharp: 0.60               # 峰尖锐度下限（±1.5 bin 点数 / ±0.06 m 点数），剔平台伪峰
+    support_min_face_zspan_m: 0.02         # 峰内点 z 向跨度下限，剔水平面（角墩顶面）
+    support_normal_radius_m: 0.06          # 局部法向估计半径（正交平面聚类）
+    support_near_window_m: 1.20            # 峰检测先验邻域半宽；需 ≥ |先验误差| + outer_half
+    support_c_range_m: 0.90                # 候选中心搜索半宽；需 ≥ |先验误差|
+    support_roi_extra_m: 0.36              # ROI 额外半径；需覆盖 outer_half
+    support_min_yaw_margin: 1.15           # 朝向尖峰度显著性门（最优/次优），低于则本帧不产出
+    support_low_speed_v: 0.05              # 低速门控 |v| 上限 m/s（离线对照：关闭则锁定 0.097 m）
+    support_low_speed_w: 0.10              # 低速门控 |ω| 上限 rad/s
+    support_confidence: 0.80               # 支撑反推观测置信度（与离线门禁同值）
+    support_consistency_check_enable: false # 表面拟合一致性告警（额外一次拟合 CPU，默认关）
+    support_consistency_warn_m: 0.30       # 表面拟合与支撑反推差值告警门限
+    support_lock_hold_gate_m: 0.05         # 支撑路径锁后紧门限（防近距坏帧拖走锁点）
     min_visible_ratio: 0.40           # 假设值
     partial_span_ratio: 0.88          # 假设值
     max_thickness_margin_m: 0.10      # 假设值

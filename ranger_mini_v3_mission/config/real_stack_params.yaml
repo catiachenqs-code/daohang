@@ -9,6 +9,8 @@ mock_taskmap:
     # 任务文件路径由 launch 的 config_file:= 传入；空 = 不用文件
     config_file: ""
     prior_topic: /target_prior
+    # 支撑外廓先验（方案 A）；任务未声明 support_prior 时不发布该话题
+    support_prior_topic: /target_support_prior
 
 mission_manager:
   ros__parameters:

@@ -41,10 +41,12 @@ try:  # Humble 下 RCLError 只从 pybind11 模块导出，没有公开别名
 except Exception:  # pragma: no cover - 老版本 rclpy 没有该导出
     _RCLError = RuntimeError
 
-from ranger_mini_v3_interfaces.msg import Station, TargetPrior
+from ranger_mini_v3_interfaces.msg import (Station, TargetPrior,
+                                           TargetSupportPrior)
 
 from .cloud_ops import unpack_pointcloud2_xyz
-from .fitting import FitParams, TargetPriorSpec, fit_target
+from .fitting import (TYPE_FLAT, FitParams, SupportPriorSpec, TargetPriorSpec,
+                      fit_target, support_speed_ok)
 from .se2 import (between_se2, compose_se2, quat_to_yaw,
                   transform_to_matrix44, transform_points_3d, yaw_to_quat)
 from .tracker import OdomTargetTracker, TrackerParams
@@ -86,6 +88,27 @@ _PARAMS = [
     ("flat_surface_layer_below_m", 0.005),
     ("flat_surface_layer_above_m", 0.030),
     ("flat_surface_layer_min_points", 12),
+    # 支撑竖直面反推中心（方案 A）：任务侧通过可选 latched 话题声明支撑外廓时启用；
+    # 未声明支撑的任务完全走原有拟合路径。
+    ("support_prior_topic", "/target_support_prior"),
+    ("support_path_enable", True),
+    ("support_min_support_pts", 20),
+    ("support_min_face_pts", 8),
+    ("support_face_tol_m", 0.03),
+    ("support_bin_m", 0.02),
+    ("support_peak_sharp", 0.60),
+    ("support_min_face_zspan_m", 0.02),
+    ("support_normal_radius_m", 0.06),
+    ("support_near_window_m", 1.20),
+    ("support_c_range_m", 0.90),
+    ("support_roi_extra_m", 0.36),
+    ("support_min_yaw_margin", 1.15),
+    ("support_low_speed_v", 0.05),
+    ("support_low_speed_w", 0.10),
+    ("support_confidence", 0.80),
+    ("support_consistency_check_enable", False),
+    ("support_consistency_warn_m", 0.30),
+    ("support_lock_hold_gate_m", 0.05),
     ("min_visible_ratio", 0.40),
     ("partial_span_ratio", 0.88),
     ("max_thickness_margin_m", 0.10),
@@ -155,6 +178,24 @@ class TargetPerceptionNode(Node):
             flat_surface_layer_below_m=float(self._p("flat_surface_layer_below_m")),
             flat_surface_layer_above_m=float(self._p("flat_surface_layer_above_m")),
             flat_surface_layer_min_points=int(self._p("flat_surface_layer_min_points")),
+            support_path_enable=bool(self._p("support_path_enable")),
+            support_min_support_pts=int(self._p("support_min_support_pts")),
+            support_min_face_pts=int(self._p("support_min_face_pts")),
+            support_face_tol_m=float(self._p("support_face_tol_m")),
+            support_bin_m=float(self._p("support_bin_m")),
+            support_peak_sharp=float(self._p("support_peak_sharp")),
+            support_min_face_zspan_m=float(self._p("support_min_face_zspan_m")),
+            support_normal_radius_m=float(self._p("support_normal_radius_m")),
+            support_near_window_m=float(self._p("support_near_window_m")),
+            support_c_range_m=float(self._p("support_c_range_m")),
+            support_roi_extra_m=float(self._p("support_roi_extra_m")),
+            support_min_yaw_margin=float(self._p("support_min_yaw_margin")),
+            support_low_speed_v=float(self._p("support_low_speed_v")),
+            support_low_speed_w=float(self._p("support_low_speed_w")),
+            support_confidence=float(self._p("support_confidence")),
+            support_consistency_check_enable=bool(
+                self._p("support_consistency_check_enable")),
+            support_consistency_warn_m=float(self._p("support_consistency_warn_m")),
             min_visible_ratio=float(self._p("min_visible_ratio")),
             partial_span_ratio=float(self._p("partial_span_ratio")),
             max_thickness_margin_m=float(self._p("max_thickness_margin_m")),
@@ -187,6 +228,9 @@ class TargetPerceptionNode(Node):
         self._tracker = OdomTargetTracker(self._tracker_params)
         self._lock_logged = False
         self._lock = threading.Lock()
+        # 支撑外廓先验（可选 latched 话题）与当前底盘速度（低速门控用）
+        self._support: Optional[SupportPriorSpec] = None
+        self._speed: Tuple[float, float] = (0.0, 0.0)
         # 1 s 滑动窗口点云缓冲：odom 系下世界静止，可安全累积多帧提升点密度
         self._cloud_buf = deque()
         self._cloud_lock = threading.Lock()
@@ -207,6 +251,10 @@ class TargetPerceptionNode(Node):
         self.create_subscription(
             TargetPrior, self._p("prior_topic"),
             self._on_prior, latched_qos, callback_group=self._cb_group,
+        )
+        self.create_subscription(
+            TargetSupportPrior, self._p("support_prior_topic"),
+            self._on_support_prior, latched_qos, callback_group=self._cb_group,
         )
         self.create_subscription(
             Station, self._p("active_station_topic"),
@@ -319,6 +367,73 @@ class TargetPerceptionNode(Node):
             f"frame={frame} size=({spec.size_x:.2f},{spec.size_y:.2f})"
         )
 
+    def _rebuild_tracker(self, support_active: bool):
+        """按是否走支撑路径重建 tracker：支撑路径用更紧的锁后门限。
+
+        支撑反推观测本身很稳（103 帧离线锁定误差 0.004 m），锁后只允许低速且通过
+        紧门限的帧微调，避免被近距坏帧拖走（#10 实测末帧锁点会被拖到 0.068 m）。
+        """
+        base = self._tracker_params
+        if support_active:
+            gate = min(float(base.lock_hold_gate_m),
+                       float(self._p("support_lock_hold_gate_m")))
+            params = TrackerParams(
+                lock_confirm_frames=base.lock_confirm_frames,
+                min_lock_confidence=base.min_lock_confidence,
+                smooth_alpha=base.smooth_alpha,
+                update_gate_m=base.update_gate_m,
+                update_gate_yaw=base.update_gate_yaw,
+                odom_drift_xy_per_m=base.odom_drift_xy_per_m,
+                odom_drift_yaw_per_m=base.odom_drift_yaw_per_m,
+                odom_drift_yaw_per_rad=base.odom_drift_yaw_per_rad,
+                max_var_xy=base.max_var_xy,
+                max_var_yaw=base.max_var_yaw,
+                lock_consistency_m=base.lock_consistency_m,
+                lock_consistency_yaw_rad=base.lock_consistency_yaw_rad,
+                require_full_frame_for_lock=base.require_full_frame_for_lock,
+                lock_hold_gate_m=gate,
+                lock_hold_gate_yaw_rad=base.lock_hold_gate_yaw_rad,
+                drift_confirm_frames=base.drift_confirm_frames,
+            )
+        else:
+            params = base
+        self._tracker = OdomTargetTracker(params)
+
+    def _on_support_prior(self, msg: TargetSupportPrior):
+        """接收可选的支撑结构外廓先验（latched）。
+
+        ``enabled=False`` 或未收到该话题时，感知侧 100% 走原有拟合路径。
+        """
+        if not bool(msg.enabled):
+            with self._lock:
+                if self._support is not None:
+                    self._support = None
+                    self._rebuild_tracker(False)
+            self.get_logger().info("TargetSupportPrior enabled=false，支撑路径关闭")
+            return
+        outer_x = float(msg.outer_half_x)
+        outer_y = float(msg.outer_half_y)
+        inner_x = float(msg.inner_half_x)
+        inner_y = float(msg.inner_half_y)
+        if outer_x <= 0.0 or outer_y <= 0.0:
+            self.get_logger().warn("TargetSupportPrior 外框半尺寸必须为正，忽略")
+            return
+        if inner_x < 0.0 or inner_y < 0.0 or inner_x >= outer_x or inner_y >= outer_y:
+            self.get_logger().warn(
+                "TargetSupportPrior 内框半尺寸必须满足 0 <= inner < outer，忽略")
+            return
+        spec = SupportPriorSpec(outer_half_x=outer_x, outer_half_y=outer_y,
+                                inner_half_x=inner_x, inner_half_y=inner_y)
+        with self._lock:
+            changed = self._support != spec
+            self._support = spec
+            if changed:
+                self._rebuild_tracker(True)
+        self.get_logger().info(
+            f"收到 TargetSupportPrior id={msg.target_id} "
+            f"outer=({outer_x:.2f},{outer_y:.2f}) inner=({inner_x:.2f},{inner_y:.2f})"
+        )
+
     def _on_active_station(self, msg: Station):
         try:
             q = msg.nominal_pose.pose.orientation
@@ -354,6 +469,11 @@ class TargetPerceptionNode(Node):
         except ValueError:
             return
         with self._lock:
+            self._speed = (
+                math.hypot(float(msg.twist.twist.linear.x),
+                           float(msg.twist.twist.linear.y)),
+                abs(float(msg.twist.twist.angular.z)),
+            )
             self._tracker.update_odom(self._now_s(), pose)
 
     def _prior_in_odom(self, frame: str, spec: TargetPriorSpec) -> Optional[TargetPriorSpec]:
@@ -442,16 +562,51 @@ class TargetPerceptionNode(Node):
             stamp_s = self._now_s()
         self._push_cloud_frame(stamp_s, pts_odom)
         sensor_xy = (float(mat[0, 3]), float(mat[1, 3]))
-        fit = fit_target(pts_odom, prior_odom, self._fit_params, sensor_xy=sensor_xy)
-        if not fit.ok:
-            # 单帧稀疏导致拟合失败时，用 1 s 窗口累积帧重试一次：只在失败路径
-            # 付这份 CPU 代价，正常帧仍走单帧（RTF 已受 CPU 限制）。
-            accumulated = self._accumulated_cloud()
-            if accumulated is not None:
-                fit_acc = fit_target(
-                    accumulated, prior_odom, self._fit_params, sensor_xy=sensor_xy)
-                if fit_acc.ok:
-                    fit = fit_acc
+
+        with self._lock:
+            support = self._support
+            speed = self._speed
+        use_support = (
+            support is not None
+            and bool(self._p("support_path_enable"))
+            and int(prior_odom.target_type) == TYPE_FLAT
+        )
+        if use_support:
+            # 低速门控：运动帧的竖直面在掠射角下归属不稳（103 帧离线对照：关闭该门
+            # 锁定误差 0.097 m，开启 0.004 m）。运动帧直接不产出观测，由 tracker
+            # 保持既有锁定（预备位停稳后再锁）。
+            if not support_speed_ok(speed[0], speed[1], self._fit_params):
+                return
+            fit = fit_target(pts_odom, prior_odom, self._fit_params,
+                             sensor_xy=sensor_xy, support=support)
+            if not fit.ok:
+                accumulated = self._accumulated_cloud()
+                if accumulated is not None:
+                    fit_acc = fit_target(accumulated, prior_odom, self._fit_params,
+                                         sensor_xy=sensor_xy, support=support)
+                    if fit_acc.ok:
+                        fit = fit_acc
+            if fit.ok and bool(self._p("support_consistency_check_enable")):
+                # 表面拟合仅作一致性告警校验，不参与定位（默认关闭，避免额外 CPU）。
+                surf = fit_target(pts_odom, prior_odom, self._fit_params,
+                                  sensor_xy=sensor_xy)
+                if surf.ok:
+                    diff = math.hypot(surf.x - fit.x, surf.y - fit.y)
+                    if diff > float(self._p("support_consistency_warn_m")):
+                        self.get_logger().warn(
+                            "支撑反推与表面拟合不一致: %.3f m" % diff,
+                            throttle_duration_sec=5.0)
+        else:
+            fit = fit_target(pts_odom, prior_odom, self._fit_params, sensor_xy=sensor_xy)
+            if not fit.ok:
+                # 单帧稀疏导致拟合失败时，用 1 s 窗口累积帧重试一次：只在失败路径
+                # 付这份 CPU 代价，正常帧仍走单帧（RTF 已受 CPU 限制）。
+                accumulated = self._accumulated_cloud()
+                if accumulated is not None:
+                    fit_acc = fit_target(
+                        accumulated, prior_odom, self._fit_params, sensor_xy=sensor_xy)
+                    if fit_acc.ok:
+                        fit = fit_acc
 
         odom_pose = self._lookup_se2(odom_frame, self._p("base_frame"))
         now_s = self._now_s()

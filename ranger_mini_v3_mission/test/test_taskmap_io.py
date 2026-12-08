@@ -12,6 +12,7 @@ from ranger_mini_v3_interfaces.msg import TaskMap
 
 from ranger_mini_v3_mission.taskmap_io import (TaskMapError, apply_gaussian_noise,
                                                filter_taskmap_data, filter_taskmap_msg,
+                                               load_support_prior_yaml,
                                                load_target_prior_yaml, load_taskmap_yaml,
                                                msg_to_data, taskmap_to_msg,
                                                validate_taskmap_data, wrap_angle)
@@ -195,6 +196,39 @@ def test_load_target_prior_yaml_variants(tmp_path):
     # 无 target_prior 块及不存在的文件均返回 None
     assert load_target_prior_yaml(DEST_EXAMPLE) is None
     assert load_target_prior_yaml(str(tmp_path / 'missing.yaml')) is None
+
+
+def test_load_support_prior_yaml_variants(tmp_path):
+    """派工单 #11 第二段：可选支撑外廓先验（同心双矩形面框）。"""
+    flat_cfg = os.path.join(PKG_ROOT, 'config', 'target_flat_task.yaml')
+    support = load_support_prior_yaml(flat_cfg)
+    assert support is not None
+    assert support['enabled'] is True
+    assert support['outer_half_x'] == pytest.approx(0.36)
+    assert support['outer_half_y'] == pytest.approx(0.36)
+    assert support['inner_half_x'] == pytest.approx(0.16)
+    assert support['inner_half_y'] == pytest.approx(0.16)
+
+    # 未声明 support_prior 的任务返回 None（感知侧 100% 走原有拟合路径）
+    assert load_support_prior_yaml(DEST_EXAMPLE) is None
+    assert load_support_prior_yaml(str(tmp_path / 'missing.yaml')) is None
+
+    # 单框场景：inner_half 缺省为 0
+    single = _write_yaml(tmp_path, {
+        'map_id': 'single_frame',
+        'support_prior': {'outer_half': {'x': 0.80, 'y': 0.40}},
+    }, name='single.yaml')
+    data = load_support_prior_yaml(str(single))
+    assert data['inner_half_x'] == pytest.approx(0.0)
+    assert data['inner_half_y'] == pytest.approx(0.0)
+
+    # inner >= outer 必须报错
+    bad = _write_yaml(tmp_path, {
+        'map_id': 'bad',
+        'support_prior': {'outer_half': [0.36, 0.36], 'inner_half': [0.40, 0.16]},
+    }, name='bad.yaml')
+    with pytest.raises(TaskMapError):
+        load_support_prior_yaml(str(bad))
 
 
 def test_noise_sigma_negative_rejected():
