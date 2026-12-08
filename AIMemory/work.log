@@ -969,3 +969,31 @@ M3 阶段 0（卷尺实测台车/台面/相机高度、Orin 核查、录真实�
 AIMemory/PROJECT_OVERVIEW.md「Active concerns」与 执行记录_2026-12.md M2 收官章节。
 遗留（非本单范围）：support_consistency_check_enable 默认 false 与设计描述的差异未向总调度说明；
 离线预检 p12_station_precheck.py 未传 support_outer_half 导致与实跑排站不一致（M3 待对齐）。
+### 2026-12-08 21:48 | doubao-exec-p0 | FILES_CREATED
+Task: 派工单 #17｜编写正式实验报告（M2 闭环总结 + M3 实车完整执行方案）
+- D:\导航\experiments\2026-12-08_m2_navigation_docking.md（437 行 / 44,377 字节 / 28,849 字符，六章节 + 两附录）
+  上半篇（M2 复盘）：§一 实验目标/冻结基线/六项架构定案；§二 方法论（拆真值自证循环 + 四笔账 + 实验规矩）；
+  §三 四组终局总表（M2-1 平放 + M2-1 竖放 + M2-2 + M2-3 + M2-4）+ 四笔账明细 + 三张专项对照
+  （感知方案演进 / 差速 vs 全向 / 栅格四档）；§四 物理边界与未达标项（M2-2 零锁定、M2-4 站 1 撞墙）+ 口径差异 5 项。
+  下半篇（M3 手册）：§五 T1–T5 改造清单（负责包 + 验收标准 + 优先级）；§六 阶段 0–4 可勾选实操清单
+  （前置条件 / 动作 / 必录数据 / 通过门禁 / 安全红线）。
+- 数值口径：全部直引仓库原始 JSON / error_budget.json / .log / 执行记录；凡目标值一律标注【目标值·待实测】。
+
+### 2026-12-08 21:48 | doubao-exec-p0 | FILES_MODIFIED
+- D:\导航\AIMemory\INDEX.md（Other notable files 登记报告路径 + Last update 行更新）
+
+### 2026-12-08 21:48 | doubao-exec-p0 | WORK_END
+Task: 派工单 #17
+Status: **complete（报告已写、INDEX 已登记、work.log 已追加）**
+- 红线：零业务代码改动、零 Gazebo、未碰受保护包与 lab.pgm（指纹 ddbf574aaccc / 16 不变）。
+- 报告核心结论：M2-1 平放 2/2（truth 0.0347/0.0487、锁定 2.9 mm）、竖放 1/1（truth 0.0750、锁定 13.7 mm）；
+  M2-3 首次实跑 2/2（0.0587/0.0590、锁定 1.9 mm、0 PolygonStop）；M2-4 站 0 达标（14.8 s、0.0552、锁定 5.4 mm）
+  但站 1 FAIL_STAGING（先验系排站→锁定系执行，+0.40 m/23.6°，物理墙距 0.5356 < 0.6524）；
+  M2-2 零锁定（相机 0.23 m < 台面板 0.30–0.33 m；62 帧"未检出可用支撑竖直面"、可见点 219–2794）；
+  安全底线两条实跑验证（staging_only 消除隔断墙停障；require_perception_lock 拦截 2 站假成功）。
+
+### 2026-12-08 21:48 | doubao-exec-p0 | NOTE
+报告 §4.4 列 5 项待澄清、§5.6 列 T5 遗留项，均未在本次改动（零代码改动红线）。
+其中两项需总调度注意：① M2-4a 的 error_budget.truth_pos 0.08627 与 mission_report.truth_anchor_err_pos 0.05678
+两口径不一致（其余三组一致）；② #15 记录的"预检 M2-4 真值系站 1 = (3.285, 2.876)"在仓库内**无留存原始输出**，
+留存日志 p14_station_precheck.log 显示为 (5.026, 2.565)（与实跑一致），需核清出处后再谈口径对齐。
