@@ -997,3 +997,43 @@ Status: **complete（报告已写、INDEX 已登记、work.log 已追加）**
 其中两项需总调度注意：① M2-4a 的 error_budget.truth_pos 0.08627 与 mission_report.truth_anchor_err_pos 0.05678
 两口径不一致（其余三组一致）；② #15 记录的"预检 M2-4 真值系站 1 = (3.285, 2.876)"在仓库内**无留存原始输出**，
 留存日志 p14_station_precheck.log 显示为 (5.026, 2.565)（与实跑一致），需核清出处后再谈口径对齐。
+### 2026-12-08 21:54 | gemini-4-neon | NOTE
+Completed peer review of M2 closure (`experiments/2026-12-08_m2_navigation_docking.md`) against technical roadmap (`技术路线_导航停靠_2026-12-02.md`).
+Review verdict: Conditional pass for M2 closure (strong discipline on ground-truth auditing, 4-part error budget, Plan-A support-face perception 1.9-5.4 mm lock accuracy, omni lateral alignment -35.4% control residual, M2-3 overhang safety 2/2 pass, strict perception-lock gate); flagged 4 concrete gaps carried into M3: (1) prior-frame planning vs locked-frame execution mismatch (M2-4 station 1 hit partition wall), (2) M2-2 0/5 zero-lock fragility on low/wide cart (62 frames with 219-2794 points rejected without fallback), (3) M3 config hazards left open (`real_stack_params.yaml` `cmd_vel_topic` collision with collision_monitor and empty `work_action`), (4) n=1 sample size, missing partial-occlusion run, and `p12_station_precheck.py` / M2-4a metric discrepancies. Recommended prioritizing T1 + config fixes before hardware motion, demoting T3 custom EDT to P2/P3, and tuning low-speed docking control residual on real omni base. No code files modified.
+### 2026-12-08 22:15 | doubao-exec-p0 | FILES_MODIFIED
+Task: 派工单 #18（P0｜M3 动车前纯代码锁死 4 项硬雷；不动车、不跑 Gazebo、指纹 ddbf574aaccc / 16 不变）
+- T1 锁定后重排站：ranger_mini_v3_mission/ranger_mini_v3_mission/mission_logic.py
+  （MissionConfig 新增 replan_on_perception_lock=True + bool 校验；__init__ 新增 is_perception_locked 回调与 _lock_replan_done；
+   run() 主循环改 index 循环，每次 attempt 前调 _maybe_replan_on_lock()；新增 _task_node_ids()；
+   fail-safe：重排失败/空计划 → abort_reason=lock_replan_failed，绝不执行先验系站位；重排后未覆盖节点并入既有补站；
+   报告新增 replan_on_perception_lock / lock_replan_count / lock_replan_events）
+- T1 节点侧：mission_manager.py（声明 replan_on_perception_lock=True、传入 is_perception_locked=lambda: _perception_lock_snapshot()[0]）
+- 配置地雷：mission_manager.py cmd_vel_topic 默认 /cmd_vel → /cmd_vel_raw（方案 B）；work_action 为空时启动显式 WARN（不再静默禁用）；
+  real_stack_params.yaml + mock_stack_params.yaml 同步 cmd_vel_topic=/cmd_vel_raw 与 replan_on_perception_lock=true；
+  smoke_l2_l5_chain.sh / smoke_real_chain.sh 显式 -p cmd_vel_topic:=/cmd_vel（该链路无 collision_monitor）
+- 口径统一：MissionConfig.require_perception_lock dataclass 默认值 False → True（与 ROS 侧一致）
+- 工具口径：scripts/p12_station_precheck.py 三处（首轮 plan_stations / 补站 plan_stations / generate_candidates）透传 support_outer_half，
+  解析复用 mission 包 load_support_prior_yaml（同 stationplan_node._on_support_prior 口径）；
+  scripts/m2_error_decompose.py 按报告 attempts 逐次枚举保持窗口、规范值取最终成功尝试（与 mission_report 同口径），
+  新增 attempts_detail / caliber / report_* 与 Δ 告警；默认不覆盖已归档 error_budget.json（--out / --force）
+- 报告：experiments/2026-12-08_m2_navigation_docking.md（§1.2 门禁复核、§4.4 状态、§5.1 总表、§5.2 T1 已清零、§5.4 T3 降级 P2/P3、
+  §5.5 T4 已清零、§5.6 状态列、§六 阶段 1「防 58° 窄视场饿死预案」/ 阶段 2「4WS 低速死区标定」【评审给定·待实测】、附录 A/B）
+
+### 2026-12-08 22:15 | doubao-exec-p0 | FILES_CREATED
+- ranger_mini_v3_mission/test/test_lock_replan.py（9 项纯 Python 单测：先验偏差 +0.30 m/+15° 排站 → 行驶中锁定 → 锁定系重排并剔除不安全旧站位；
+  首次 attempt 前锁定 → 全部重排；重排失败/空计划 → 中止且零 dock；开始即锁定 → 不多余重排；开关关闭复现 M2-4 站 1；未覆盖节点走补站；bool 校验）
+
+### 2026-12-08 22:15 | doubao-exec-p0 | WORK_END
+Task: 派工单 #18
+Status: **complete（4 项硬雷全部纯代码清零；T3 降级 P2/P3 暂缓）**
+- 门禁（WSL，bash scripts/wsl_build_new_pkgs.sh ranger_mini_v3_mission → bash scripts/wsl_gate_check.sh）：
+  targetperception 63 / stationplan 128 / docking 93 / mission 88（原 79 + 新增 9）/ sim_ext 8 = **380 全绿、0 跳过**；
+  audit_param_consistency.py **0 问题**；受保护包指纹 **sha256_12=ddbf574aaccc / n_files=16 未变**。
+- 口径复核（WSL，未改动任何已归档 JSON）：
+  p12_station_precheck.py 退出码 0 / PASS，四任务 support_outer_half = (0.36,0.36)/(0.77,0.37)/(0.20,0.20)/(0.36,0.36)，
+  均 ≤ extent/2 → 现有四场景数值不变（口径漏洞封闭）；
+  m2_error_decompose.py：M2-4a 站 0 规范值 est 0.0569 / truth 0.0568（Δest 1.3e-9），首次尝试窗口 [37.9,60.48] 另列（0.0821/0.0863）；
+  M2-4 站 0 0.0580/0.0552；M2-3 0.0605/0.0587 与 0.0646/0.0590 → **3 cm 口径打架消除**。
+- 红线：未动车、未跑 Gazebo、未碰受保护包与只读 lab.pgm、未改 fitting.py、未在 scripts/ 新建一次性脚本。
+- 未在本单范围：M2-4 站 1 的 Gazebo 复跑（0 PolygonStop 待实跑验证）；work_action 配置值仍为空（阶段 4 前按书面锁定填入）；
+  (3.285, 2.876) 出处仍未核清；support_consistency_check_enable 口径未说明。

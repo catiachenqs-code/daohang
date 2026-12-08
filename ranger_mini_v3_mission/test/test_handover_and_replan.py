@@ -29,6 +29,11 @@ def _station(sid, node_ids=(1, 2)):
     )
 
 
+def _locked_ok():
+    """派工单 #18 第 2 项后 require_perception_lock 默认 True，成功站必须带锁定字段。"""
+    return DockOutcome(True, perception_locked=True, perception_locked_ever=True)
+
+
 def test_unstowed_arm_outputs_zero_vel_and_aborts_when_timeout():
     """机械臂没收起时输出零速，并阻止底盘启动直到超时安全中止。"""
     zero_calls = []
@@ -45,7 +50,7 @@ def test_unstowed_arm_outputs_zero_vel_and_aborts_when_timeout():
         get_task_map=lambda: (True, "m1", {"nodes": [1, 2]}, "ok"),
         get_robot_pose=lambda: (-1.5, 0.0, 0.0),
         plan_stations=lambda _tm, _rp: (True, [_station(0, (1, 2))], 1.0, "ok"),
-        dock=lambda s, a: (dock_calls.append((s.id, a)) or DockOutcome(True)),
+        dock=lambda s, a: (dock_calls.append((s.id, a)) or _locked_ok()),
         config=MissionConfig(arm_stow_timeout_s=0.30, arm_poll_interval_s=0.10),
         report_callback=lambda _r: None,
         is_arm_stowed=lambda: False,
@@ -96,7 +101,7 @@ def test_unreachable_nodes_trigger_replan_and_succeed():
         get_task_map=lambda: (True, "m1", base_map, "ok"),
         get_robot_pose=lambda: (-1.5, 0.0, 0.0),
         plan_stations=plan,
-        dock=lambda s, a: (dock_calls.append(s.id) or DockOutcome(True)),
+        dock=lambda s, a: (dock_calls.append(s.id) or _locked_ok()),
         config=MissionConfig(max_replans=2),
         report_callback=lambda _r: None,
         work_at_station=work,
@@ -142,7 +147,7 @@ def test_replan_exceeds_limit_reports_failure():
         get_task_map=lambda: (True, "m1", base_map, "ok"),
         get_robot_pose=lambda: (-1.5, 0.0, 0.0),
         plan_stations=plan,
-        dock=lambda _s, _a: DockOutcome(True),
+        dock=lambda _s, _a: _locked_ok(),
         config=MissionConfig(max_replans=2),
         report_callback=lambda _r: None,
         work_at_station=work,

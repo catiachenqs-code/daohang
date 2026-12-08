@@ -53,7 +53,10 @@ class Harness:
 
 
 def _ok(_station_info, _attempt, _logic):
-    return DockOutcome(True, duration_s=0.5, anchor_err_pos=0.01, anchor_err_yaw=0.02)
+    # 派工单 #18 第 2 项：require_perception_lock 默认 True，成功站必须带锁定字段，
+    # 否则会被严格门控判 FAIL_TARGET_LOST（这正是实车红线）。
+    return DockOutcome(True, duration_s=0.5, anchor_err_pos=0.01, anchor_err_yaw=0.02,
+                       perception_locked=True, perception_locked_ever=True)
 
 
 def test_all_stations_succeed():
@@ -75,7 +78,7 @@ def test_retry_then_success():
     def dock(s, attempt, _logic):
         if s.id == 1 and attempt == 1:
             return DockOutcome(False, FAIL_TIMEOUT, detail='first try')
-        return DockOutcome(True)
+        return DockOutcome(True, perception_locked=True, perception_locked_ever=True)
 
     h = Harness([station(1)], dock, MissionConfig(max_retries=1))
     report = h.run()
@@ -90,7 +93,7 @@ def test_retry_exhausted_skip_continues():
     def dock(s, _attempt, _logic):
         if s.id == 1:
             return DockOutcome(False, FAIL_TIMEOUT, detail='always')
-        return DockOutcome(True)
+        return DockOutcome(True, perception_locked=True, perception_locked_ever=True)
 
     h = Harness([station(1), station(2)], dock,
                 MissionConfig(max_retries=1, on_fail='skip'))

@@ -67,14 +67,19 @@ def test_locked_station_reports_locked():
     assert entry['degraded_prior_only'] is False
     assert report['stations_degraded_prior_only'] == 0
     assert report['perception_locked_all'] is True
-    assert report['require_perception_lock'] is False
+    # 派工单 #18 第 2 项：dataclass 默认值统一为严格门控（与 ROS 侧一致）
+    assert report['require_perception_lock'] is True
 
 
 def test_unlocked_success_is_flagged_not_silent():
-    """核心红线：成功但未锁定 → 必须打降级标记，且顶层汇总可见。"""
-    report = Harness([station(1), station(2)], _ok_unlocked, MissionConfig()).run()
+    """核心红线：成功但未锁定 → 必须打降级标记，且顶层汇总可见。
+
+    派工单 #18 第 2 项后默认是严格门控，这里显式关掉门控只验"记录+告警"语义。
+    """
+    cfg = MissionConfig(require_perception_lock=False)
+    report = Harness([station(1), station(2)], _ok_unlocked, cfg).run()
     for entry in report['results']:
-        assert entry['success'] is True           # 默认不改变成功判定
+        assert entry['success'] is True           # 关闭门控时不改变成功判定
         assert entry['perception_locked'] is False
         assert entry['perception_locked_ever'] is False
         assert entry['degraded_prior_only'] is True
@@ -101,7 +106,8 @@ def test_mixed_stations_summary():
         if s.id == 1:
             return _ok_locked(s, _a, _l)
         return _ok_unlocked(s, _a, _l)
-    report = Harness([station(1), station(2)], _fn, MissionConfig()).run()
+    cfg = MissionConfig(require_perception_lock=False)
+    report = Harness([station(1), station(2)], _fn, cfg).run()
     assert report['results'][0]['degraded_prior_only'] is False
     assert report['results'][1]['degraded_prior_only'] is True
     assert report['stations_degraded_prior_only'] == 1
@@ -155,17 +161,33 @@ def test_strict_gate_does_not_touch_failed_station():
     assert '严格门控拒收' not in entry['detail']
 
 
-def test_default_is_record_only():
-    """默认开关必须只记录不拒收，避免影响既有仿真回归。"""
+def test_default_is_strict():
+    """派工单 #18 第 2 项：dataclass 默认值必须与 ROS 侧一致（严格门控）。
+
+    旧的"默认只记录不拒收"已作废 —— 未锁定静默判成功是实车红线。
+    需要旧行为时必须显式传 require_perception_lock=False。
+    """
     cfg = MissionConfig()
-    assert cfg.require_perception_lock is False
-    report = Harness([station(1)], _ok_unlocked, cfg).run()
+    assert cfg.require_perception_lock is True
+    report = Harness([station(1)], _ok_unlocked,
+                     MissionConfig(max_retries=0)).run()
+    assert report['results'][0]['success'] is False
+    assert report['results'][0]['failure_reason'] == FAIL_TARGET_LOST
+
+
+def test_record_only_still_available_explicitly():
+    """显式关闭严格门控时保留"只记录+告警"的旧语义（用于复现 M2-2 现象）。"""
+    report = Harness([station(1)], _ok_unlocked,
+                     MissionConfig(require_perception_lock=False)).run()
     assert report['results'][0]['success'] is True
+    assert report['results'][0]['degraded_prior_only'] is True
 
 
 def test_config_rejects_non_bool():
     with pytest.raises(ValueError):
         MissionConfig(require_perception_lock='yes')
+    with pytest.raises(ValueError):
+        MissionConfig(replan_on_perception_lock='yes')
 
 
 def test_outcome_defaults_are_safe():

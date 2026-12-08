@@ -33,10 +33,13 @@ mission_manager:
     report_topic: /mission/report
     # L5 机械臂交接（M1 新增）。work_action 为空 = 不启用交接，只做导航+对接；
     # 跑 L2-L5 闭环时用 -p work_action:=/work_at_station 覆盖。
+    # 派工单 #18 第 2 项：为空时 mission_manager 启动会**显式告警**（不再静默禁用）。
     work_action: ""
     work_timeout_s: 60.0          # 假设值：单站作业超时
     arm_stowed_topic: /arm/stowed
-    cmd_vel_topic: /cmd_vel
+    # 派工单 #18 第 2 项：接入方案 B 安全链 —— 零速联锁发 /cmd_vel_raw，
+    # 由 collision_monitor 转发 /cmd_vel；严禁与 collision_monitor 争抢 /cmd_vel。
+    cmd_vel_topic: /cmd_vel_raw
     max_replans: 2                # 假设值：够不着节点后的补站次数上限
     arm_stow_timeout_s: 10.0      # 假设值：等待机械臂收起超时
     # 派工单 #14 第 3 项：感知锁定可观测性 + 严格门控。
@@ -50,3 +53,9 @@ mission_manager:
     # “规划保证”不等于“物理安全”，必须靠本开关兜底。
     # 需要旧行为（只记录+告警）时用 -p require_perception_lock:=false 覆盖。
     require_perception_lock: true
+    # 派工单 #18 第 1 项：感知首次锁定后用**锁定系**重排未执行站位。
+    # 根治"先验系排站 → 18.4 s 后锁定 → 在锁定系下执行旧站位"撞隔断墙
+    # （M2-4 站 1：先验系墙距 0.8611 m PASS、锁定系 0.6321 m FAIL）。
+    # 重排失败时任务**中止**，绝不退回执行先验系站位。
+    # 仅复现 M2-4 站 1 旧行为时用 -p replan_on_perception_lock:=false。
+    replan_on_perception_lock: true

@@ -46,8 +46,11 @@ PIDS+=($!)
 ros2 run ranger_mini_v3_docking docking_node --ros-args \
   --params-file "$DK_PARAMS" -p use_sim_time:=false >"$OUT/docking.log" 2>&1 &
 PIDS+=($!)
+# 派工单 #18 第 2 项：mission_manager 默认 cmd_vel_topic=/cmd_vel_raw（方案 B）。
+# 本冒烟链路没有 collision_monitor，零速联锁直发 /cmd_vel 才能到 fake_base。
 ros2 run ranger_mini_v3_mission mission_manager --ros-args \
   -p report_dir:="$OUT/reports" -p max_retries:=1 -p truth_topic:=/odom \
+  -p cmd_vel_topic:=/cmd_vel \
   >"$OUT/manager.log" 2>&1 &
 PIDS+=($!)
 

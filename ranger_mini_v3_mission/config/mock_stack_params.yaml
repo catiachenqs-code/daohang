@@ -54,10 +54,15 @@ mission_manager:
     work_action: ""
     work_timeout_s: 60.0          # 假设值
     arm_stowed_topic: /arm/stowed
-    cmd_vel_topic: /cmd_vel
+    # 派工单 #18 第 2 项：与 real_stack_params.yaml / mission_manager 默认值同步，
+    # 零速联锁发 /cmd_vel_raw（方案 B 安全链），由 collision_monitor 转发 /cmd_vel。
+    # mock 链路若没有 collision_monitor，用 -p cmd_vel_topic:=/cmd_vel 覆盖。
+    cmd_vel_topic: /cmd_vel_raw
     max_replans: 2                # 假设值
     arm_stow_timeout_s: 10.0      # 假设值
     # 派工单 #14 第 3 项：感知锁定可观测性 + 严格门控（mock 链路同样暴露）
     perception_locked_topic: /target_perception/locked
     # 总调度 2026-12-08 拍板设为 true（派工单 #15），与 real_stack_params.yaml 同步。
     require_perception_lock: true
+    # 派工单 #18 第 1 项：感知首次锁定后用锁定系重排未执行站位（与 real 同步）。
+    replan_on_perception_lock: true

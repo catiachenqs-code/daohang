@@ -88,7 +88,10 @@ class MissionManager(Node):
         self.declare_parameter('work_action', '')         # 非空时启用 L5 机械臂交接
         self.declare_parameter('work_timeout_s', 60.0)
         self.declare_parameter('arm_stowed_topic', '/arm/stowed')
-        self.declare_parameter('cmd_vel_topic', '/cmd_vel')
+        # 派工单 #18 第 2 项：接入方案 B 安全链。mission_manager 只在联锁/取消时
+        # 发零速，必须发到 /cmd_vel_raw，由 collision_monitor 转发到 /cmd_vel；
+        # 直发 /cmd_vel 会与 collision_monitor 争抢同一话题（实车必踩）。
+        self.declare_parameter('cmd_vel_topic', '/cmd_vel_raw')
         self.declare_parameter('max_replans', 2)
         self.declare_parameter('arm_stow_timeout_s', 10.0)
         # 派工单 #14 第 3 项：感知锁定可观测性 + 严格门控
@@ -99,6 +102,9 @@ class MissionManager(Node):
         # 实测站位物理距离可掉到 0.5718 m（< 0.65 m）→ 必须靠本开关兜底。
         # 需要旧行为（只记录+告警）时用 -p require_perception_lock:=false 覆盖。
         self.declare_parameter('require_perception_lock', True)
+        # 派工单 #18 第 1 项：感知首次锁定后用锁定系重排未执行站位（默认开）。
+        # 关掉等于回到"先验系排站 → 锁定系执行"的撞墙隐患，仅用于复现 M2-4 站 1。
+        self.declare_parameter('replan_on_perception_lock', True)
 
         self._map_frame = str(self.get_parameter('map_frame').value)
         self._plan_frame = self._map_frame
@@ -159,6 +165,13 @@ class MissionManager(Node):
             self._work_client = ActionClient(
                 self, WorkAtStation, self._work_action_name,
                 callback_group=self._callback_group)
+        else:
+            # 派工单 #18 第 2 项：work_action 为空 = L5 机械臂交接被**静默禁用**
+            # （对接完机械臂永远不干活，报告里也看不出原因）。必须显式告警。
+            self.get_logger().warn(
+                'work_action 为空：L5 机械臂交接**已禁用**（对接成功后不会触发作业）。'
+                '实车绑定前必须配置为真实 WorkAtStation 动作名（如 /work_at_station）；'
+                '纯停靠验证可保持为空。')
 
         report_qos = QoSProfile(depth=1,
                                 reliability=ReliabilityPolicy.RELIABLE,
@@ -242,7 +255,9 @@ class MissionManager(Node):
                 max_replans=int(self.get_parameter('max_replans').value),
                 arm_stow_timeout_s=float(self.get_parameter('arm_stow_timeout_s').value),
                 require_perception_lock=bool(
-                    self.get_parameter('require_perception_lock').value))
+                    self.get_parameter('require_perception_lock').value),
+                replan_on_perception_lock=bool(
+                    self.get_parameter('replan_on_perception_lock').value))
             logic = MissionLogic(
                 get_task_map=self._get_task_map,
                 get_robot_pose=self._get_robot_pose,
@@ -254,7 +269,9 @@ class MissionManager(Node):
                 work_at_station=(self._work_at_station if self._work_client is not None else None),
                 is_arm_stowed=self._is_arm_stowed,
                 publish_zero_vel=self._publish_zero_vel,
-                filter_task_map=filter_taskmap_msg)
+                filter_task_map=filter_taskmap_msg,
+                # 派工单 #18 第 1 项：锁定后重排站需要知道"当前是否已锁定"
+                is_perception_locked=lambda: self._perception_lock_snapshot()[0])
             self._logic = logic
             self._worker = threading.Thread(target=self._run_mission, args=(logic,),
                                             name='mission-worker', daemon=True)

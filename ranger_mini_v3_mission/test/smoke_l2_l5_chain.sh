@@ -125,9 +125,12 @@ ros2 run ranger_mini_v3_mission fake_arm_node --ros-args \
 PIDS+=($!)
 
 # 8) MissionManager
+# 派工单 #18 第 2 项：mission_manager 默认 cmd_vel_topic=/cmd_vel_raw（方案 B）。
+# 本冒烟链路**没有 collision_monitor**，零速联锁必须直发 /cmd_vel 才能到 fake_base。
 ros2 run ranger_mini_v3_mission mission_manager --ros-args \
   -p report_dir:="$OUT/reports" -p max_retries:=1 -p max_replans:=2 \
   -p work_action:=/work_at_station -p truth_topic:=/odom \
+  -p cmd_vel_topic:=/cmd_vel \
   >"$OUT/manager.log" 2>&1 &
 PIDS+=($!)
 

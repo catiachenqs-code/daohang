@@ -32,6 +32,12 @@ M2-3（派工单 #13）改为直接读任务 YAML
 
 用法：
     python3 scripts/p12_station_precheck.py
+
+派工单 #18 第 3 项：
+- 任务 YAML 的 ``support_prior.outer_half`` 解析复用 mission 包
+  ``load_support_prior_yaml``，并按 ``stationplan_node._on_support_prior`` 的口径
+  （未声明 / enabled=false / 半尺寸 <=0 → None）透传给首轮 ``plan_stations``、
+  补站 ``plan_stations`` 与 ``generate_candidates``（三处），使预检与实跑同口径。
 """
 import math
 import os
@@ -40,9 +46,14 @@ import sys
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PKG_ROOT = os.path.join(REPO, "ranger_mini_v3_stationplan")
 sys.path.insert(0, PKG_ROOT)
+# 派工单 #18 第 3 项：支撑外廓先验的解析必须与实跑节点**完全同口径**，
+# 直接复用 mission 包的 load_support_prior_yaml（不另写一份解析逻辑）。
+MISSION_PKG_ROOT = os.path.join(REPO, "ranger_mini_v3_mission")
+sys.path.insert(0, MISSION_PKG_ROOT)
 
 import yaml  # noqa: E402
 
+from ranger_mini_v3_mission.taskmap_io import load_support_prior_yaml  # noqa: E402
 from ranger_mini_v3_stationplan.candidates import (CandidateParams,  # noqa: E402
                                                    Target,
                                                    generate_candidates)
@@ -97,6 +108,25 @@ def task_from_yaml(path):
     )
 
 
+def support_outer_half_from_yaml(path):
+    """任务 YAML 的 ``support_prior.outer_half``；与 stationplan_node 实跑同口径。
+
+    实跑口径（``stationplan_node._on_support_prior``）：
+    - 任务未声明 ``support_prior`` → 不发布话题 → ``support_outer_half=None``；
+    - ``enabled=false`` 或任一半尺寸 <= 0 → ``None``；
+    - 否则 ``(outer_half_x, outer_half_y)``。
+    解析与校验（inner 必须小于 outer）复用 ``load_support_prior_yaml``。
+    """
+    prior = load_support_prior_yaml(path)
+    if prior is None or not prior.get("enabled", True):
+        return None
+    hx = float(prior["outer_half_x"])
+    hy = float(prior["outer_half_y"])
+    if hx <= 0.0 or hy <= 0.0:
+        return None
+    return (hx, hy)
+
+
 def to_map_frame(task, truth):
     """把目标系任务按真值位姿 truth=(x, y, yaw) 变换到 map 系。"""
     tx, ty, tyaw = truth
@@ -147,13 +177,16 @@ def build_params(mapping, rotation_on=True, grid_mode=None, grid_margin=None):
 def run_scenario(name, task_local, truth, obst_half, mapping, occupancy,
                  rotation_on=True, need_min=NEED_MIN_M,
                  grid_mode=None, grid_margin=None, verbose=True,
-                 obst_pose=None):
+                 obst_pose=None, support_outer_half=None):
     """排站预检。
 
     truth      —— 排站所依据的 target 系位姿（实跑口径：已锁定→真值系，未锁定→先验系）
     obst_pose  —— 障碍物**物理**位姿（永远是真值）；默认与 truth 相同。
                  未锁定场景下 truth 是先验、与物理障碍物有偏差，障碍距离必须
                  按物理位置度量，否则会低估撞墙风险。
+    support_outer_half —— 支撑外廓半尺寸（派工单 #18 第 3 项）。必须与
+                 stationplan_node 实跑一致地透传给 plan_stations / generate_candidates，
+                 否则预检会按"只有网片本体"的窄外廓排站，结论与实跑不可比。
     """
     reach, params = build_params(mapping, rotation_on, grid_mode, grid_margin)
     need = (params.candidate.rotation_clearance_radius
@@ -169,8 +202,11 @@ def run_scenario(name, task_local, truth, obst_half, mapping, occupancy,
     box = box_phys
     tag = "旋转包络 ON " if rotation_on else "旋转包络 OFF"
     mode_tag = "栅格包络=%s" % (params.candidate.rotation_grid_mode)
+    sup_tag = ("支撑外廓=%s" % (tuple(support_outer_half),)
+               if support_outer_half else "支撑外廓=None")
     if verbose:
-        print(f"\n=== {name} | {tag} | {mode_tag} | 需求距离={need:.4f} m ===")
+        print(f"\n=== {name} | {tag} | {mode_tag} | {sup_tag} "
+              f"| 需求距离={need:.4f} m ===")
 
     # --- 全候选性质：任何候选都不允许突破距离约束 ---
     target_obb = None
@@ -179,7 +215,8 @@ def run_scenario(name, task_local, truth, obst_half, mapping, occupancy,
                              task.destination_yaw),
                       0.5 * task.extent[0], 0.5 * task.extent[1])
     cands = generate_candidates(task.nodes, reach, params.candidate, occupancy,
-                               target_obb=target_obb)
+                               target_obb=target_obb,
+                               support_outer_half=support_outer_half)
     if cands:
         def _cand_min(b):
             return min(
@@ -208,7 +245,8 @@ def run_scenario(name, task_local, truth, obst_half, mapping, occupancy,
             print("  候选总数=0")
 
     # --- 首轮排站：一次性拿到全部站位 ---
-    result = plan_stations(task, Pose2D(*ROBOT_START), reach, params, occupancy)
+    result = plan_stations(task, Pose2D(*ROBOT_START), reach, params, occupancy,
+                           support_outer_half=support_outer_half)
     if not result.ok or not result.stations:
         if verbose:
             print(f"  规划失败：{result.message}")
@@ -231,7 +269,8 @@ def run_scenario(name, task_local, truth, obst_half, mapping, occupancy,
                        extent=task.extent)
         last = stations[-1]
         res2 = plan_stations(sub, Pose2D(last.x, last.y, last.yaw), reach,
-                             params, occupancy)
+                             params, occupancy,
+                             support_outer_half=support_outer_half)
         if not res2.ok or not res2.stations:
             if verbose:
                 print(f"  补站第 {replan_rounds} 轮失败：{res2.message}")
@@ -296,11 +335,24 @@ def main():
     else:
         print(f"警告：未找到静态图 {LAB_MAP}，按全自由空间规划")
 
-    flat = task_from_yaml(os.path.join(MISSION_CFG, "target_flat_task.yaml"))
-    table = task_from_yaml(os.path.join(MISSION_CFG, "target_rebar_table_task.yaml"))
-    m3 = task_from_yaml(os.path.join(MISSION_CFG,
-                                     "target_recessed_supports_task.yaml"))
-    m24 = task_from_yaml(os.path.join(MISSION_CFG, "target_flat_task_m2_4.yaml"))
+    flat_path = os.path.join(MISSION_CFG, "target_flat_task.yaml")
+    table_path = os.path.join(MISSION_CFG, "target_rebar_table_task.yaml")
+    m3_path = os.path.join(MISSION_CFG, "target_recessed_supports_task.yaml")
+    m24_path = os.path.join(MISSION_CFG, "target_flat_task_m2_4.yaml")
+
+    flat = task_from_yaml(flat_path)
+    table = task_from_yaml(table_path)
+    m3 = task_from_yaml(m3_path)
+    m24 = task_from_yaml(m24_path)
+
+    # 派工单 #18 第 3 项：支撑外廓半尺寸按任务 YAML 读取并透传（与实跑同口径）
+    flat_sup = support_outer_half_from_yaml(flat_path)
+    table_sup = support_outer_half_from_yaml(table_path)
+    m3_sup = support_outer_half_from_yaml(m3_path)
+    m24_sup = support_outer_half_from_yaml(m24_path)
+    print("支撑外廓先验（support_prior.outer_half，与 stationplan_node 同口径）：")
+    print("  M2-1 平放=%s  M2-2 台车=%s  M2-3 角墩=%s  M2-4=%s"
+          % (flat_sup, table_sup, m3_sup, m24_sup))
 
     flat_truth = (4.00, 1.85, 0.0)     # rebar_flat 真值
     table_truth = (3.60, 1.85, 0.0)    # rebar_tying_table 真值
@@ -319,30 +371,32 @@ def main():
 
     scenarios = (
         ("M2-1 平放网片（真值系，实跑已锁定）", flat, flat_truth,
-         (0.36, 0.36), NEED_MIN_M, flat_truth),
+         (0.36, 0.36), NEED_MIN_M, flat_truth, flat_sup),
         ("M2-2 矮台车（先验系，实跑未锁定）", table, table_prior,
-         (0.80, 0.40), NEED_MIN_M, table_phys),
+         (0.80, 0.40), NEED_MIN_M, table_phys, table_sup),
         ("M2-3 角墩缩进悬挑（真值系，预期锁定）", m3, flat_truth,
-         (M3_PHYS_HALF, M3_PHYS_HALF), NEED_MIN_M_M3, flat_truth),
+         (M3_PHYS_HALF, M3_PHYS_HALF), NEED_MIN_M_M3, flat_truth, m3_sup),
         ("M2-4 扰动先验（真值系，实跑口径：已锁定）", m24, flat_truth,
-         (0.36, 0.36), NEED_MIN_M, m24_phys),
+         (0.36, 0.36), NEED_MIN_M, m24_phys, m24_sup),
         ("M2-4 扰动先验（先验系，最坏情况：未锁定）", m24, m24_prior,
-         (0.36, 0.36), NEED_MIN_M, m24_phys),
+         (0.36, 0.36), NEED_MIN_M, m24_phys, m24_sup),
     )
 
     results = {}
     grid_table = {}
-    for name, task_local, truth, half, need_min, phys in scenarios:
+    for name, task_local, truth, half, need_min, phys, sup in scenarios:
         _, worst_off, extra_off = run_scenario(name, task_local, truth, half,
                                                mapping, occupancy,
                                                rotation_on=False,
                                                need_min=need_min,
-                                               obst_pose=phys)
+                                               obst_pose=phys,
+                                               support_outer_half=sup)
         _, worst_on, extra_on = run_scenario(name, task_local, truth, half,
                                              mapping, occupancy,
                                              rotation_on=True,
                                              need_min=need_min,
-                                             obst_pose=phys)
+                                             obst_pose=phys,
+                                             support_outer_half=sup)
         results[name] = (worst_off, extra_off, worst_on, extra_on, need_min)
         # ── 占据栅格旋转包络四档对照（#14 第 2 项，待拍板）──
         grid_table[name] = {}
@@ -352,7 +406,7 @@ def main():
                 rotation_on=True, need_min=need_min,
                 grid_mode=mode,
                 grid_margin=float(mapping.get("rotation_grid_margin_m", 0.0)),
-                verbose=False, obst_pose=phys)
+                verbose=False, obst_pose=phys, support_outer_half=sup)
             grid_table[name][mode] = extra
 
     print("\n=== 判定（当前默认配置：目标外廓旋转包络 ON + 栅格包络 %s）==="
