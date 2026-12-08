@@ -162,15 +162,16 @@ class OdomTargetTracker:
             ):
                 # 可疑漂移帧：只入缓冲、不平滑；连续一致才重锁。
                 self._drift_buf.append(meas)
-                if len(self._drift_buf) >= max(2, int(self.params.drift_confirm_frames)):
+                n_confirm = max(2, int(self.params.drift_confirm_frames))
+                if len(self._drift_buf) > n_confirm:
                     self._drift_buf.pop(0)
-                    if self._drift_buf_consistent():
-                        self._target_in_odom = self._drift_buf_median()
-                        self._drift_buf = []
-                        self._traveled_m = 0.0
-                        self._turned_rad = 0.0
-                        self._last_fit_stamp = float(stamp_s)
-                        return True
+                if len(self._drift_buf) >= n_confirm and self._drift_buf_consistent():
+                    self._target_in_odom = self._drift_buf_median()
+                    self._drift_buf = []
+                    self._traveled_m = 0.0
+                    self._turned_rad = 0.0
+                    self._last_fit_stamp = float(stamp_s)
+                    return True
                 return False
             self._drift_buf = []
 
@@ -196,7 +197,13 @@ class OdomTargetTracker:
 
         if (not self._locked
                 and self._confirm_count >= self.params.lock_confirm_frames):
-            self._locked = self._lock_quality_ok()
+            if self._lock_quality_ok():
+                self._locked = True
+                # 锁定瞬间用通过质量门的干净帧覆写锁点：锁定前的 EMA 里还残留着
+                # partial 残片帧（err 0.3~0.4 m）的历史污染，若沿用，锁点会被毒化，
+                # 且锁定后紧门限（lock_hold_gate）会把真正的好帧挡在外面，无法自愈。
+                self._target_in_odom = self._lock_window_pose()
+                self._drift_buf = []
 
         self._traveled_m = 0.0
         self._turned_rad = 0.0
@@ -234,6 +241,24 @@ class OdomTargetTracker:
             return False
         self._lock_frame_info = self._lock_window[-1][3:]
         return True
+
+    def _lock_window_pose(self) -> Tuple[float, float, float]:
+        """锁定窗口内干净帧的均值位姿（航向取圆均值）。
+
+        方差取「拟合方差 EMA」与「窗口离散度」的较大者：两帧窗口的离散度
+        本身不是方差估计，不能用它替代拟合方差。
+        """
+        w = self._lock_window
+        n = float(len(w))
+        x = sum(f[0] for f in w) / n
+        y = sum(f[1] for f in w) / n
+        yaw = math.atan2(sum(math.sin(f[2]) for f in w),
+                         sum(math.cos(f[2]) for f in w))
+        disp_xy = sum((f[0] - x) ** 2 + (f[1] - y) ** 2 for f in w) / n
+        disp_yaw = sum(angle_diff(f[2], yaw) ** 2 for f in w) / n
+        self._locked_var_xy = max(self._locked_var_xy, disp_xy)
+        self._locked_var_yaw = max(self._locked_var_yaw, disp_yaw)
+        return (x, y, wrap_angle(yaw))
 
     @property
     def lock_frame_info(self):

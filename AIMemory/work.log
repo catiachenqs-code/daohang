@@ -444,3 +444,14 @@ Capability used: filesystem-read, shell-exec (wsl.exe), python3 offline replay
 - Traceback（fix6 原始）：manager 0、其余节点 0、taskmap.log 1+1（`ExternalShutdownException`，已补捕获并重编译，待下轮确认 0）。
 - 门禁：tp 35 / sp 75 / dock 93 / mission 67 / sim 8 全过零跳过；审计 0；指纹 `ddbf574aaccc`（16 文件）。
 - 结论：case_2 全达标；case_1 真值超标**完全来自平放网片锁定偏差 0.07～0.13 m**（fix5 0.070 / fix6 0.127，轮次间波动），与里程计漂移（仿真中为 0）、对接控制（0.034）、坐标系约定（0）无关——不能按"已知轮式 odom 漂移"豁免。维持扣留 M2-2～M2-4，待总调度拍板。
+
+### 2026-12-08 07:10 | doubao-exec-p0 | WORK_END
+【派工单 #7 交付：tracker 锁定前 EMA 污染 + off-by-one 已修并过门禁；case_1 复测 m2_1_fix7 锁定偏差仍 0.12 m，P3 全节点 0 Traceback】
+- FILES_MODIFIED：`ranger_mini_v3_targetperception/.../tracker.py`（① 首次 `_locked=True` 时用 `_lock_window` 干净帧均值+航向圆均值覆写 `_target_in_odom`，方差取拟合方差 EMA 与窗口离散度较大者；② `_drift_buf` 改为 `> n_confirm` 弹出、`>= n_confirm` 才校验，严格满 12 帧）、`test/test_tracker.py`（+2 回归：`test_lock_resets_prelock_partial_pollution`、`test_drift_relock_uses_full_confirm_window`）、`scripts/lock_drift_hold_check.py`（修正误差基准为逐帧 odom 系 truth）
+- FILES_CREATED：`scripts/full_frame_bias_check.py`（完整帧偏差矢量分析）、`scripts/lock_postlock_frames.py`（锁定后被平滑帧清单）、`scripts/wsl_m2_1_case1_rerun.sh`（编译+门禁+仅 case_1 定向复测）
+- 门禁：tp 37 / sp 75 / dock 93 / mission 67 / sim 8 全过零跳过；审计 0；指纹 `ddbf574aaccc`（16 文件）。已确认 install 内 tracker.py 含修复。
+- 环境事故：首次 m2_1_fix7 用例未启动（`Package 'ranger_mini_v3_mission' not found`，install 内 docking/mission 缺失），重新编译恢复；第二次复测中途本机离线约 6.5 h（manager.log 时间戳 1796659668→1796682905），第 3 站与 `FAIL_STAGING` 数据不可信，站 0/1 数据在离线前有效。
+- m2_1_fix7 case_1（平放）：planned 3 / succeeded 2；truth_pos 0.165 / 0.219（离线前两站），est 0.054 / 0.039；**锁定偏差 0.120 / 0.123 m（与 fix6 的 0.117/0.127 一致，修复未改变该项）**；被锁帧 `partial=False span=(0.61,0.52)`，锁定 1 次无重锁。
+- P3：全节点 **0 Traceback**（docking/fake_arm/gazebo/initpose/nav2_safe/stationplan/targetperception/manager/taskmap/telemetry 均 0），`mock_taskmap` 干净退出。
+- 根因修正（关键）：103 帧离线拆解显示**完整帧自身**偏差 0.061/0.086/0.116/0.117/0.120（均值 0.100），且 y 向系统性偏负（-0.059/-0.075/-0.115/-0.098）——锁定在干净完整帧上底噪也压不进 0.08 m；EMA 污染在本数据里不是主项（离线锁点 0.073 vs 修复前 0.065）。剩余 0.12 m 在 `_fit_flat` 的完整帧中心估计内（角墩/边缘提取），非 tracker 层。
+- 结论：case_1 未达标（锁定偏差 0.12 m），维持扣留 M2-2～M2-4；下一步需总调度批准触碰 `_fit_flat`（本轮按指令未动）。不附放行提示词。

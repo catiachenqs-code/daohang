@@ -178,3 +178,34 @@ def test_locked_tracker_small_corrections_still_smooth():
     tracker = _locked_tracker()
     assert tracker.update_perception(0.2, _good_fit(4.06, 2.00, 0.0), (2.5, 2.0, 0.0))
     assert tracker.target_in_odom[0] == pytest.approx(4.0 + 0.35 * 0.06, abs=1e-9)
+
+
+def test_lock_resets_prelock_partial_pollution():
+    """回归（m2_1_fix5/fix6 的 0.12 m 底噪）：锁定前 3 帧偏 0.35 m 的 partial 残片
+    会进 EMA；锁定瞬间必须用窗口内干净帧覆写锁点，且锁定后好帧不得被紧门限挡住。"""
+    tracker = OdomTargetTracker(TrackerParams(lock_confirm_frames=2))
+    for i in range(3):
+        assert tracker.update_perception(0.1 * i, _fit_partial(4.35, 2.00, 0.0), (2.5, 2.0, 0.0))
+    assert not tracker.locked
+    polluted = tracker.target_in_odom[0]
+    assert polluted > 4.10                      # 旧实现：EMA 已被残片污染
+    assert tracker.update_perception(0.4, _good_fit(4.00, 2.00, 0.0), (2.5, 2.0, 0.0))
+    assert not tracker.locked                   # 第 1 个干净帧：窗口 [残片, 干净] 不一致
+    assert tracker.update_perception(0.5, _good_fit(4.00, 2.00, 0.0), (2.5, 2.0, 0.0))
+    assert tracker.locked
+    assert tracker.target_in_odom[0] == pytest.approx(4.00, abs=0.01)
+    # 锁定后真正的好帧仍被接受（不再被紧门限当成漂移挡掉）
+    assert tracker.update_perception(0.6, _good_fit(4.00, 2.00, 0.0), (2.5, 2.0, 0.0))
+    assert tracker.target_in_odom[0] == pytest.approx(4.00, abs=0.01)
+
+
+def test_drift_relock_uses_full_confirm_window():
+    """off-by-one 回归：重锁必须由满 drift_confirm_frames 帧一致触发，中位数取全部帧。"""
+    tracker = _locked_tracker()
+    n = tracker.params.drift_confirm_frames
+    for i in range(n - 1):
+        assert not tracker.update_perception(0.2 + 0.1 * i, _good_fit(4.24, 2.00, 0.0), (2.5, 2.0, 0.0))
+    assert tracker.target_in_odom[0] == pytest.approx(4.00, abs=1e-9)
+    # 第 n 帧到来时缓冲恰好满 n 帧 → 重锁
+    assert tracker.update_perception(0.2 + 0.1 * (n - 1), _good_fit(4.24, 2.00, 0.0), (2.5, 2.0, 0.0))
+    assert tracker.target_in_odom[0] == pytest.approx(4.24, abs=1e-9)

@@ -36,7 +36,8 @@ for label, params in (("hold_on (默认)", TrackerParams()),
             else:
                 held += 1
             prev = tr.target_in_odom
+    last_truth = frames[-1]["truth"]   # 拟合在 odom 系，真值取逐帧 truth（同一段回放里为常量）
     tx, ty = tr.target_in_odom[0], tr.target_in_odom[1]
-    final_err = ((tx - 4.0) ** 2 + (ty - 1.85) ** 2) ** 0.5
+    final_err = ((tx - last_truth[0]) ** 2 + (ty - last_truth[1]) ** 2) ** 0.5
     print("%-16s lock_idx=%s post-lock: accepted=%d held=%d relocks=%d final_err=%.3f m" % (
         label, locked_at, accepted, held, relocks, final_err))
