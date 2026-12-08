@@ -23,6 +23,7 @@ targetperception_node:
     base_height_m: 0.31               # 假设值：2D odom->base_link z=0 时还原点云离地高度
     publish_hz: 20.0
     tf_timeout_s: 0.10
+    tf_use_msg_stamp: true            # 按点云 msg.header.stamp 查 TF（消除 +0.05~0.09 s 运动错位），失败回退最新 TF
     cloud_stride: 2
     stale_perception_s: 0.30          # 假设值
 
@@ -35,6 +36,10 @@ targetperception_node:
     min_inliers: 15                   # 假设值
     size_tol_ratio: 0.25              # 假设值
     flat_size_tol_ratio: 0.12         # 实锤值：平放上浮上限，防"网片+角墩"0.72 m 胖盒被放行
+    flat_surface_layer_enable: false  # 默认关：离线实锤开门会饿死（v 轴跨度达不到完整帧判据），待方案 A 拍板
+    flat_surface_layer_below_m: 0.005 # 表面层下边界 = size_z - 0.005
+    flat_surface_layer_above_m: 0.030 # 表面上边界 = size_z + 0.030
+    flat_surface_layer_min_points: 12 # 门内点数不足则回退全带（不饿死）
     min_visible_ratio: 0.40           # 假设值
     partial_span_ratio: 0.88          # 假设值
     max_thickness_margin_m: 0.10      # 假设值

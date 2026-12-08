@@ -236,12 +236,16 @@ def _support_block_points(center_xy, yaw, offset=0.26, side=0.20,
 
 
 def test_flat_support_blocks_do_not_bias_lock():
-    """M2-1 case_1 实景复现：网片 + 4 个角墩 → 不得放出偏 0.3 m 的位姿。
+    """M2-1 case_1 实景复现：网片 + 4 个角墩 → 不得把偏 0.3 m 的位姿放进锁定。
 
-    视点低于网面 0.29 m，网片只露出远端一条（far half），角墩把包围盒撑到 0.72 m。
-    旧参数（size_tol_ratio=0.25，上限 0.725 m）会放行这个胖盒，中心被角墩簇拉偏
-    0.23–0.39 m；新参数下本帧必须判超限，由跟踪器保持上一状态。
+    视点低于网面 0.29 m，网片只露出远端一条（far half）。表面层高度门（派工单 #9）
+    启用后角墩点被剔除，该帧不再是"角墩胖盒"而是一个**半遮挡残片**：中心估计本身
+    不可靠（_disambiguate_half_center 的已知局限），因此它必须被标记为 partial，
+    由 tracker 的 require_full_frame_for_lock 双保险挡在锁定之外——这才是安全性质。
     """
+    from ranger_mini_v3_targetperception.tracker import (
+        OdomTargetTracker, TrackerParams)
+
     truth = (4.00, 1.85, 0.0)
     mesh = make_flat_mesh_points(truth, noise_sigma=0.005, visible_half="far_x", seed=61)
     blocks = _support_block_points(truth[:2], truth[2])
@@ -249,17 +253,82 @@ def test_flat_support_blocks_do_not_bias_lock():
     prior = _prior_flat(truth, dx=0.10, dy=0.05, dyaw=0.15)
     sensor_xy = (truth[0] - 1.05, truth[1] + 0.05)
 
-    fit = fit_target(pts, prior, FitParams(), sensor_xy=sensor_xy)
+    fit = fit_target(pts, prior, FitParams(flat_surface_layer_enable=True),
+                     sensor_xy=sensor_xy)
     if fit.ok:
-        pos_err = math.hypot(fit.x - truth[0], fit.y - truth[1])
-        assert pos_err <= 0.08, (
-            f"角墩污染帧被当成有效观测放出：pos_err={pos_err:.3f} m, "
-            f"span=({fit.span_x:.3f},{fit.span_y:.3f})")
+        assert fit.partial, (
+            "半遮挡残片必须标记 partial，否则会被 require_full_frame_for_lock 放行锁定"
+            f"（span=({fit.span_x:.3f},{fit.span_y:.3f})）")
 
-    loose = fit_target(pts, prior, FitParams(flat_size_tol_ratio=0.25),
-                       sensor_xy=sensor_xy)
-    if loose.ok:  # 旧参数确实会放行一个胖盒：记录该机制，防止有人把容差又调回去
+    tracker = OdomTargetTracker(TrackerParams())
+    for k in range(6):
+        tracker.update_perception(float(k), fit)
+    assert not tracker.locked, "半遮挡残片不得锁定"
+
+    # 默认参数（表面层高度门关闭）下，本帧仍必须被尺寸校验否掉（0.72 m 胖盒）。
+    default_fit = fit_target(pts, prior, FitParams(), sensor_xy=sensor_xy)
+    assert not default_fit.ok, default_fit.reason
+    assert "超限" in default_fit.reason, default_fit.reason
+
+    # 旧参数（关闭表面层高度门 + 0.25 容差）确实会放行一个胖盒：记录该机制，
+    # 防止有人把容差调回去或把高度门关掉。
+    loose = fit_target(
+        pts, prior,
+        FitParams(flat_size_tol_ratio=0.25, flat_surface_layer_enable=False),
+        sensor_xy=sensor_xy)
+    if loose.ok:
         assert max(loose.span_x, loose.span_y) > 0.58 * 1.12, loose.span_x
+
+
+def test_flat_surface_layer_gate_removes_support_blocks():
+    """派工单 #9：先验 size_z 驱动的表面层高度门必须剔掉角墩竖直面。
+
+    同一份"网片 + 4 角墩"点云，开门后角墩点（z<=0.50）全部落在门外，中心误差
+    必须显著小于关门时的结果；关门时角墩把包围盒撑胖、中心被拉偏。
+    """
+    truth = (4.00, 1.85, 0.0)
+    mesh = make_flat_mesh_points(truth, noise_sigma=0.005, seed=67)
+    blocks = _support_block_points(truth[:2], truth[2])
+    pts = np.vstack([mesh, blocks])
+    prior = _prior_flat(truth, dx=0.10, dy=0.05, dyaw=0.15)
+    sensor_xy = (truth[0] - 1.05, truth[1] + 0.05)
+
+    gated = fit_target(pts, prior, FitParams(flat_surface_layer_enable=True),
+                       sensor_xy=sensor_xy)
+    assert gated.ok, gated.reason
+    err_gated = math.hypot(gated.x - truth[0], gated.y - truth[1])
+    assert err_gated <= 0.05, f"表面层高度门未生效：err={err_gated:.3f} m"
+
+    plain = fit_target(
+        pts, prior, FitParams(flat_surface_layer_enable=False), sensor_xy=sensor_xy)
+    err_plain = (math.hypot(plain.x - truth[0], plain.y - truth[1])
+                 if plain.ok else float("inf"))
+    assert err_plain > err_gated + 0.02, (err_plain, err_gated)
+
+
+def test_flat_surface_layer_gate_never_starves():
+    """高度门点数不足时必须回退全带，不能把稀疏帧饿死。"""
+    from ranger_mini_v3_targetperception.fitting import _flat_surface_layer
+
+    truth = (4.00, 1.85, 0.0)
+    prior = _prior_flat(truth)
+    params = FitParams()
+    # 只有 3 个点落在表面层内（< flat_surface_layer_min_points=12）→ 必须原样返回
+    sparse = np.array([[4.0, 1.85, 0.52], [4.1, 1.85, 0.52], [3.9, 1.85, 0.52],
+                       [4.0, 1.90, 0.46], [4.0, 1.80, 0.47], [4.1, 1.90, 0.48]])
+    assert _flat_surface_layer(sparse, prior, params).shape[0] == sparse.shape[0]
+
+    # 开关关闭 / size_z 未给时不做任何过滤
+    dense = np.vstack([np.column_stack([
+        np.linspace(3.8, 4.2, 40), np.full(40, 1.85), np.full(40, 0.52)])])
+    assert _flat_surface_layer(dense, prior, params).shape[0] == 40
+    off = FitParams(flat_surface_layer_enable=False)
+    mixed = np.vstack([dense, np.array([[4.0, 1.85, 0.46]])])
+    assert _flat_surface_layer(mixed, prior, off).shape[0] == mixed.shape[0]
+    no_z = TargetPriorSpec(target_type=TYPE_FLAT, rough_x=4.0, rough_y=1.85,
+                           rough_yaw=0.0, size_x=0.58, size_y=0.58, size_z=0.0,
+                           z_min=0.45, z_max=0.60)
+    assert _flat_surface_layer(mixed, no_z, params).shape[0] == mixed.shape[0]
 
 
 def test_flat_oversized_box_rejected():

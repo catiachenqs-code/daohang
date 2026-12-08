@@ -67,6 +67,10 @@ _PARAMS = [
     ("base_height_m", 0.31),            # 假设值：2D 里程计 odom->base_link z=0 时底盘中心离地高度
     ("publish_hz", 20.0),
     ("tf_timeout_s", 0.10),
+    # 用点云消息头时间戳查 TF（而非最新 TF）：旧实现用 Time() 取最新 TF，点云比它
+    # 早 0.05~0.09 s（103 帧离线实锤），0.2 m/s 下整帧点云被带偏约 2 cm。
+    # 查不到时回退到最新 TF，避免偶发外推异常导致丢帧。
+    ("tf_use_msg_stamp", True),
     ("cloud_stride", 2),
     ("stale_perception_s", 0.30),       # 假设值
     # 拟合参数（均为假设值）
@@ -78,6 +82,10 @@ _PARAMS = [
     ("min_inliers", 15),
     ("size_tol_ratio", 0.25),
     ("flat_size_tol_ratio", 0.12),
+    ("flat_surface_layer_enable", False),
+    ("flat_surface_layer_below_m", 0.005),
+    ("flat_surface_layer_above_m", 0.030),
+    ("flat_surface_layer_min_points", 12),
     ("min_visible_ratio", 0.40),
     ("partial_span_ratio", 0.88),
     ("max_thickness_margin_m", 0.10),
@@ -143,6 +151,10 @@ class TargetPerceptionNode(Node):
             min_inliers=int(self._p("min_inliers")),
             size_tol_ratio=float(self._p("size_tol_ratio")),
             flat_size_tol_ratio=float(self._p("flat_size_tol_ratio")),
+            flat_surface_layer_enable=bool(self._p("flat_surface_layer_enable")),
+            flat_surface_layer_below_m=float(self._p("flat_surface_layer_below_m")),
+            flat_surface_layer_above_m=float(self._p("flat_surface_layer_above_m")),
+            flat_surface_layer_min_points=int(self._p("flat_surface_layer_min_points")),
             min_visible_ratio=float(self._p("min_visible_ratio")),
             partial_span_ratio=float(self._p("partial_span_ratio")),
             max_thickness_margin_m=float(self._p("max_thickness_margin_m")),
@@ -249,18 +261,30 @@ class TargetPerceptionNode(Node):
             return None
 
     def _lookup_mat44(self, target_frame: str,
-                      source_frame: str):
+                      source_frame: str,
+                      stamp: Optional[Time] = None):
+        """查 ``target_frame -> source_frame`` 的 4x4 变换。
+
+        ``stamp`` 非 None 时先按该时刻查（点云时间戳对齐），失败再回退到最新 TF，
+        保证偶发外推异常不会让整帧点云被丢弃。
+        """
         if target_frame == source_frame:
             return transform_to_matrix44(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0)
-        try:
-            tf = self._tf_buffer.lookup_transform(
-                target_frame, source_frame, Time(),
-                timeout=Duration(seconds=float(self._p("tf_timeout_s"))))
+        queries = [stamp, Time()] if stamp is not None else [Time()]
+        for query in queries:
+            try:
+                tf = self._tf_buffer.lookup_transform(
+                    target_frame, source_frame, query,
+                    timeout=Duration(seconds=float(self._p("tf_timeout_s"))))
+            except (TransformException, ValueError):
+                continue
             t = tf.transform.translation
             q = tf.transform.rotation
+            if stamp is not None and query is not stamp:
+                self.get_logger().warn(
+                    "按点云时间戳查 TF 失败，已回退到最新 TF", throttle_duration_sec=5.0)
             return transform_to_matrix44(t.x, t.y, t.z, q.x, q.y, q.z, q.w)
-        except (TransformException, ValueError):
-            return None
+        return None
 
     def _on_prior(self, msg: TargetPrior):
         try:
@@ -391,7 +415,12 @@ class TargetPerceptionNode(Node):
 
         odom_frame = self._p("odom_frame")
         cloud_frame = (msg.header.frame_id or odom_frame).strip()
-        mat = self._lookup_mat44(odom_frame, cloud_frame)
+        stamp_s = float(msg.header.stamp.sec) + 1e-9 * float(msg.header.stamp.nanosec)
+        query_time: Optional[Time] = None
+        if bool(self._p("tf_use_msg_stamp")) and stamp_s > 0.0:
+            query_time = Time(seconds=int(msg.header.stamp.sec),
+                              nanoseconds=int(msg.header.stamp.nanosec))
+        mat = self._lookup_mat44(odom_frame, cloud_frame, query_time)
         if mat is None:
             return
 
@@ -405,11 +434,10 @@ class TargetPerceptionNode(Node):
 
         pts_odom = transform_points_3d(pts, mat)
         if cloud_frame != odom_frame:
-            base_mat = self._lookup_mat44(odom_frame, self._p("base_frame"))
+            base_mat = self._lookup_mat44(odom_frame, self._p("base_frame"), query_time)
             if base_mat is not None and abs(float(base_mat[2, 3])) < 0.05:
                 pts_odom = pts_odom.copy()
                 pts_odom[:, 2] += float(self._p("base_height_m"))
-        stamp_s = float(msg.header.stamp.sec) + 1e-9 * float(msg.header.stamp.nanosec)
         if stamp_s <= 0.0:
             stamp_s = self._now_s()
         self._push_cloud_frame(stamp_s, pts_odom)

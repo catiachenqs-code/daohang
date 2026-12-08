@@ -44,3 +44,70 @@ def test_targetperception_yaml_matches_code_defaults():
             assert float(actual) == pytest.approx(float(expected)), f"{key}: {actual} != {expected}"
         else:
             assert str(actual) == str(expected), f"{key}: {actual} != {expected}"
+
+
+def _on_cloud_lookup_calls():
+    """返回 ``_on_cloud`` 里所有 ``self._lookup_mat44(...)`` 调用的 AST 节点。"""
+    with open(NODE_SRC, "r", encoding="utf-8") as handle:
+        tree = ast.parse(handle.read())
+    calls = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef) and node.name == "_on_cloud":
+            for sub in ast.walk(node):
+                if (isinstance(sub, ast.Call)
+                        and isinstance(sub.func, ast.Attribute)
+                        and sub.func.attr == "_lookup_mat44"):
+                    calls.append(sub)
+    return calls
+
+
+def test_on_cloud_queries_tf_at_cloud_stamp():
+    """派工单 #9-1：点云变换必须按 msg.header.stamp 查 TF，而不是最新 TF。
+
+    旧实现用 ``Time()``（最新 TF）变换点云，点云比 TF 早 0.05~0.09 s
+    （103 帧离线实锤），0.2 m/s 下整帧被带偏约 2 cm。这里做静态检查：
+    ``_on_cloud`` 里的每次 ``_lookup_mat44`` 都必须带第三个（时间戳）实参，
+    且参数表里必须有 ``tf_use_msg_stamp`` 开关。
+    """
+    calls = _on_cloud_lookup_calls()
+    assert len(calls) >= 2, "未找到 _on_cloud 里的 _lookup_mat44 调用"
+    for call in calls:
+        assert len(call.args) >= 3, (
+            "点云 TF 查询未传时间戳实参（仍在用最新 TF）：line %d" % call.lineno)
+        assert not (isinstance(call.args[2], ast.Constant)
+                    and call.args[2].value is None), (
+            "点云 TF 查询的时间戳实参是 None：line %d" % call.lineno)
+
+    defaults = params_from_source(NODE_SRC)
+    assert "tf_use_msg_stamp" in defaults
+    assert defaults["tf_use_msg_stamp"] is True
+
+
+def test_lookup_mat44_falls_back_to_latest_tf():
+    """按时间戳查失败时必须回退到最新 TF，避免偶发外推异常导致整帧被丢。"""
+    with open(NODE_SRC, "r", encoding="utf-8") as handle:
+        tree = ast.parse(handle.read())
+    fn = None
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef) and node.name == "_lookup_mat44":
+            fn = node
+            break
+    assert fn is not None, "找不到 _lookup_mat44"
+
+    has_latest = any(
+        isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name)
+        and sub.func.id == "Time" and not sub.args
+        for sub in ast.walk(fn)
+    )
+    assert has_latest, "回退路径里没有最新 TF 查询 Time()"
+    handlers = [
+        h for sub in ast.walk(fn) if isinstance(sub, ast.ExceptHandler)
+        for h in ([sub.type] if sub.type is not None else [])
+    ]
+    names = set()
+    for h in handlers:
+        if isinstance(h, ast.Name):
+            names.add(h.id)
+        elif isinstance(h, ast.Tuple):
+            names.update(e.id for e in h.elts if isinstance(e, ast.Name))
+    assert "TransformException" in names, "回退路径必须捕获 TransformException"

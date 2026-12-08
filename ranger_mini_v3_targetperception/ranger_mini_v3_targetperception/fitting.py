@@ -59,6 +59,24 @@ class FitParams:
     # 真实网片外轮廓 0.575 m，噪声下干净帧实测跨度 ≤0.63 m，故 0.12 既拦得住
     # 角墩污染、又不会误杀正常帧。
     flat_size_tol_ratio: float = 0.12
+    # 平放目标"表面层高度门"（通用，不含任何场景坐标）：
+    # 平放目标自身是水平薄层，支撑结构（角墩/台车腿/悬挑梁）必在其**下方**且呈竖直面。
+    # 实测（M2-1 case_1，103 帧真实点云）：先验高度带 0.45~0.60 内约 85% 的点是角墩
+    # 竖直面（帧 16：131 点中 116 点 z<0.515），角墩外侧面 ±0.36 m 会把该侧边界外推
+    # 7.2 cm，被遮挡侧网片最外筋线又丢失 6~23 cm，两侧同向把分位中点拉向相机侧
+    # 0.10~0.13 m。因此按先验 size_z 只保留 [size_z-below, size_z+above] 的薄层，
+    # 剔除下方支撑结构。剩余点数不足时回退全带（不饿死）。
+    #
+    # 【默认关闭 —— 派工单 #9 离线结论】门确实把裸分位中点误差压到 mean 0.093
+    # （≤0.05 帧 25/58），但接进完整 `_fit_flat` 链路后：门剔掉角墩点后 v 轴可见跨度
+    # 只剩 0.24~0.47 m（真实 0.577 m），永远达不到 partial_span_ratio*size 的"完整帧"
+    # 判据 → 全部帧被标 partial → require_full_frame_for_lock 直接饿死（ok 帧 13→0）；
+    # 即便放开完整帧要求，锁定误差仍为 0.128~0.140 m（差于关门基线 0.118 m）。
+    # 机制保留可配，等总调度拍板（方案 A：支撑结构外廓先验）后再决定是否启用。
+    flat_surface_layer_enable: bool = False
+    flat_surface_layer_below_m: float = 0.005
+    flat_surface_layer_above_m: float = 0.030
+    flat_surface_layer_min_points: int = 12
     min_visible_ratio: float = 0.40       # 假设值：最少可见长度占比（<0.4 判为看不清）
     partial_span_ratio: float = 0.88      # 假设值：低于该比例判为局部遮挡/只看到一半
     max_thickness_margin_m: float = 0.10  # 假设值：竖放目标法向厚度允许余量
@@ -595,6 +613,31 @@ def _fit_flat(
     )
 
 
+def _flat_surface_layer(
+    cropped: np.ndarray,
+    prior: TargetPriorSpec,
+    params: FitParams,
+) -> np.ndarray:
+    """平放目标表面层高度门：只保留先验 ``size_z`` 附近的薄层，剔除下方支撑结构。
+
+    通用原理：平放目标自身表面是水平薄层，支撑结构（角墩/台车腿/悬挑梁）一定在它
+    下方且呈竖直面。门内点数不足 ``flat_surface_layer_min_points`` 时原样返回全带，
+    保证不会因为高度门饿死（远处稀疏帧尤其重要）。
+    """
+    if not params.flat_surface_layer_enable or prior.size_z <= 0.0:
+        return cropped
+    if cropped.shape[0] == 0:
+        return cropped
+    z = cropped[:, 2]
+    lo = float(prior.size_z) - float(params.flat_surface_layer_below_m)
+    hi = float(prior.size_z) + float(params.flat_surface_layer_above_m)
+    mask = (z >= lo) & (z <= hi)
+    min_keep = max(int(params.flat_surface_layer_min_points), int(params.min_inliers))
+    if int(np.sum(mask)) < min_keep:
+        return cropped
+    return cropped[mask]
+
+
 def fit_target(
     pts_xyz: np.ndarray,
     prior: TargetPriorSpec,
@@ -632,5 +675,13 @@ def fit_target(
     if int(prior.target_type) == TYPE_VERTICAL:
         return _fit_vertical(clean_xy, raw_xy, prior, params, sensor_xy)
     if int(prior.target_type) == TYPE_FLAT:
+        layered = _flat_surface_layer(cropped, prior, params)
+        if layered.shape[0] != cropped.shape[0]:
+            raw_xy = layered[:, :2]
+            clean_xy = denoise_xy(
+                raw_xy,
+                cell_size=params.denoise_cell_m,
+                min_neighbors=params.denoise_min_pts,
+            )
         return _fit_flat(clean_xy, raw_xy, prior, params, sensor_xy)
     return _fail(f"未知目标类型: {prior.target_type}")

@@ -489,3 +489,39 @@ Capability used: filesystem-read, shell-exec (wsl.exe), python3 offline replay
   通用"带内竖直面 → 中心"融合）在运动帧的精度**未验证**（角墩反推中心在运动帧抖动 ±7 cm，且两种独立参考估计器
   在近距离帧均不可靠；静止帧 26 的放置精度为 2 mm）。方案 B（放宽门禁到锁定误差 ≤0.08）预期 0.12→0.06–0.09。
 - 约束遵守：未触碰受保护包（指纹 ddbf574aaccc/16 未动）、未改 `_fit_flat`、未跑 Gazebo、未改任何算法源码。
+
+### 2026-12-08 | doubao-exec-p0 | WORK_END
+【派工单 #9 第 1~3 项交付：TF 时间戳对齐已落地启用；表面层高度门机制已落地但默认关闭（离线实锤开门饿死）；离线门禁未过线，按红线停在离线，未跑 Gazebo】
+- FILES_MODIFIED：
+  `ranger_mini_v3_targetperception/ranger_mini_v3_targetperception/node.py`（点云 TF 改按 `msg.header.stamp` 查询，
+  失败回退最新 TF；新增 `tf_use_msg_stamp` 开关并接入 `_PARAMS`/`FitParams` 构造）、
+  `.../fitting.py`（新增 `_flat_surface_layer()` + `FitParams` 四个可配字段，默认 `flat_surface_layer_enable=False`）、
+  `config/targetperception.yaml`（同步 5 个新参数）、
+  `test/test_config_consistency.py`（新增 2 项 AST 静态测试：点云 TF 必须传时间戳实参、回退路径必须捕获 TransformException）、
+  `test/test_fitting.py`（新增 2 项：高度门剔除角墩、点数不足回退不饿死；改造角墩用例为"半遮挡残片必须 partial 且不得锁定"）
+- FILES_CREATED：`scripts/flat_gate_p9.py`（103 帧离线门禁，含 TF 时间错位离线补偿）、
+  `scripts/flat_gate_p9_probe.py`（门内逐帧统计 + 可见性门限/完整帧要求扫描）
+- TF 时间戳错位离线补偿原理：录制 TF 为 `Time()`（最新），点云早 dt；相机相对底盘姿态固定，故
+  `M_corr = D·M_rec`，D 为绕 z 转 Δyaw 的平面刚体变换（严格成立），用相邻帧插值取 `Q(stamp-dt)`。
+- **离线门禁结果（H_const 真值口径，决策门 = tracker 锁定误差 ≤0.06 且无饿死）**：
+  | dt | 高度门 | 完整帧均值 | ≤0.05 占比 | 首锁 idx | 锁定误差 |
+  |---|---|---|---|---|---|
+  | 0.000 | 关 | 0.132 | 0/5 | 31 | 0.127 |
+  | 0.048 | 关 | 0.114 | 0/5 | 31 | **0.118** |
+  | 0.090 | 关 | 0.115 | 0/4 | 31 | 0.111 |
+  | 0.000/0.048/0.090 | 开 | — | 0/0 | — | **饿死（ok 帧 13→0~1）** |
+  dt=0 关门基线与 #8-1 完全一致（0.132 / 锁 0.127），口径自洽。
+- **高度门饿死根因（新事实）**：门剔掉角墩点后 v 轴可见跨度只剩 0.24~0.47 m（真实 0.577 m），
+  永远达不到 `partial_span_ratio*size`（0.51 m）的"完整帧"判据 → 全部帧被标 partial →
+  `require_full_frame_for_lock=true` 直接饿死。#8-1 的"25/58 帧 ≤0.05"是**裸分位中点**口径，
+  未过 `_fit_flat` 的尺寸/可见性校验，两者不可比。
+  放宽扫描（高度门=开）：`partial_span_ratio` 0.88/0.75/0.65/0.55 × `min_visible_ratio` 0.40/0.25
+  → 完整帧始终为 0；再放开 `require_full_frame_for_lock=false` → 首锁 idx 37/18，锁定误差
+  **0.128~0.140 m**，差于关门基线 0.118 m。
+- 结论：增强版方案 B（时间戳对齐 + 表面层高度门 + gate_N2）**离线未过线**（最好 0.111~0.118 > 0.06）。
+  按总调度红线**未跑 Gazebo**；高度门默认关闭以免真机/仿真饿死，机制保留可配。
+- 门禁：五包单测 41/75/93/67/8 全绿、参数审计 0 问题、受保护包指纹 `ddbf574aaccc`/16 未变。
+- 待拍板：是否转入方案 A（任务先验声明支撑结构外廓偏移 + 通用"带内竖直面 → 中心"融合）。
+  备注：#8-1 记录的"运动帧角墩反推中心抖动 ±7 cm"有相当部分可能来自 TF 时间错位，
+  时间戳修复后可先离线复测该抖动（`scripts/flat_block_derived_center.py` 加 dt 补偿）再决定 A 的精度预期。
+- 约束遵守：未触碰受保护包、未改 `_fit_flat` 中心估计逻辑、未跑 Gazebo、M2-2~M2-4 维持扣留。
