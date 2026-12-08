@@ -1,0 +1,68 @@
+# 目标坐标系下的**角墩缩进悬挑**平放网片任务文件（M2-3 防撞专项，派工单 #13）。
+# 几何**全部**取自世界文件 ranger_mini_v3_sim_ext/worlds/laboratory_recessed_supports.sdf
+# （不是估算值，实车复核只需比对同一组数）：
+#   - rebar_flat = model://rebar_mesh_5x5，<pose> 4.0 1.85 0.52 → 网面中心高 z = 0.52 m，
+#     实际半宽 ±0.288 m（= 0.58 m 标称外廓 / 2），四边**悬挑**在角墩之外。
+#   - flat_rebar_supports：4 个角墩 <size> 0.12 x 0.12 x 0.50 m，中心 ±0.14 m
+#     → 外沿 ±0.20 m、内沿 ±0.08 m，墩顶 0.50 m；
+#     悬挑量 = 0.288 - 0.20 = 0.088 m（2D 激光扫不到，需 3D 点云/禁入区兜底）。
+#
+# 与 M2-1（laboratory.sdf）的唯一差别就是支撑缩进：
+#   M2-1 角墩 0.20x0.20 中心 ±0.26 → 外沿 ±0.36（extent 0.72，支撑是最外沿）；
+#   M2-3 角墩 0.12x0.12 中心 ±0.14 → 外沿 ±0.20（**网片才是最外沿**，extent 0.58）。
+# 因此本文件 extent 必须按含悬挑的物理外廓声明，stationplan 的禁入区与
+# 原地旋转安全包络才不会按 ±0.20 的小外廓放出贴墩站位。
+map_id: rebar_recessed_target_frame
+frame_id: target
+destination:
+  x: 0.0
+  y: 0.0
+  yaw: 0.0
+# extent = 目标**物理外廓**包围盒（米）。x/y = 0.576（±0.288）向上取整到 0.58，
+# 与 target_prior.size、节点 pitch（±0.29）对齐并留 2 mm 保险；z = 网面中心高 0.52。
+extent: [0.58, 0.58, 0.52]
+pitch_x: 0.29
+pitch_y: 0.29
+nodes:
+  - id: 1
+    position: {x: -0.29, y: -0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+  - id: 2
+    position: {x: 0.29, y: -0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+  - id: 3
+    position: {x: -0.29, y: 0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+  - id: 4
+    position: {x: 0.29, y: 0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+
+# L2 目标感知先验：真值 4.00, 1.85, 0.00（SDF <pose> 4.0 1.85），
+# 与 target_flat_task.yaml 用同一组故意带偏的 rough_pose，便于 M2-1/M2-3 对照。
+target_prior:
+  frame_id: map
+  target_id: rebar_recessed
+  target_type: flat
+  rough_pose: {x: 4.10, y: 1.90, yaw: 0.15}
+  size: {x: 0.58, y: 0.58, z: 0.52}
+  z_min: 0.45
+  z_max: 0.60
+
+# 支撑结构外廓先验（同心双矩形面框）：角墩实体占 |x|,|y| ∈ [0.08, 0.20]，
+# 外框面 ±0.20（外法向朝外）、内框面 ±0.08（外法向朝中心，即缩进后暴露的墩内侧面）。
+# 用途 = 感知侧按竖直墩面反推目标中心（悬挑网片包围盒会被悬空边缘撑大）。
+# 注意：outer_half 0.20 < extent/2 0.29，所以 stationplan 的物理外廓仍由 extent 主导，
+# 这里是**兜底**——若后续把 extent 收窄到角墩外沿 0.40，旋转包络不会漏掉悬挑。
+support_prior:
+  enabled: true
+  target_id: rebar_recessed
+  outer_half: [0.20, 0.20]
+  inner_half: [0.08, 0.08]

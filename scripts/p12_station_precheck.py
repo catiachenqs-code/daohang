@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""派工单 #12 离线排站预检（秒级，不进 Gazebo）。
+"""派工单 #12/#13 离线排站预检（秒级，不进 Gazebo）。
 
 对齐 #11 实跑条件：
 - 在 **map 系**排站（把任务按目标真值位姿变换到 map），并加载实跑同款静态图
@@ -7,12 +7,18 @@
 - 模拟 mission 的"排站 -> 执行首站 -> 补站重规划"循环（实跑 replan_count=2）。
 
 核验：
-1. 每个站位到障碍物**物理外廓**的最小距离 >= 0.65 m
-   （PolygonStop 外接圆半径 0.6124 m + 裕量；路线 1 硬要求）；
+1. 每个站位到障碍物**物理外廓**的最小距离 >= 需求值
+   （PolygonStop 外接圆半径 0.6124 m + 裕量；路线 1 硬要求）：
+   M2-1/M2-2 取 0.65 m，M2-3 取 0.6524 m（= 0.6124 + 0.04 精确值）；
 2. 节点覆盖 plan_coverage = 1.0（M2-1 尤其节点 2 不能掉）；
-3. 关闭旋转安全包络（rotation_clearance_radius=0）时能复现 < 0.65 m 的站位，
+3. 关闭旋转安全包络（rotation_clearance_radius=0）时能复现 < 需求值的站位，
    证明该约束确实命中 #11 实跑被 PolygonStop 卡死的站位；
 4. 全部候选站位（不只是被选中的）都满足距离约束。
+
+M2-3（派工单 #13）改为直接读任务 YAML
+``ranger_mini_v3_mission/config/target_recessed_supports_task.yaml``，
+障碍物物理外廓按 worlds/laboratory_recessed_supports.sdf 的真实几何取
+±0.288 m（rebar_mesh_5x5 悬挑边缘；角墩外沿只有 ±0.20 m）。
 
 用法：
     python3 scripts/p12_station_precheck.py
@@ -42,8 +48,12 @@ MISSION_CFG = os.path.join(REPO, "ranger_mini_v3_mission", "config")
 LAB_MAP = os.path.join(REPO, "ranger_mini_v3_nav2", "maps", "lab.yaml")
 
 NEED_MIN_M = 0.65          # 总调度要求：站位到障碍物物理外廓最小距离
+NEED_MIN_M_M3 = 0.6524     # M2-3 精确门：rotation_clearance_radius + margin
 ROBOT_START = (2.3, 2.4, 1.5708)   # 实跑 INIT 位姿（map 系）
 MAX_STATIONS = 5
+# M2-3 障碍物物理外廓半尺寸：laboratory_recessed_supports.sdf 的 rebar_mesh_5x5
+# 实际半宽 ±0.288（角墩外沿仅 ±0.20，被悬挑网片盖过）。
+M3_PHYS_HALF = 0.288
 
 
 def load_mapping():
@@ -110,7 +120,7 @@ def build_params(mapping, rotation_on=True):
 
 
 def run_scenario(name, task_local, truth, obst_half, mapping, occupancy,
-                 rotation_on=True):
+                 rotation_on=True, need_min=NEED_MIN_M):
     reach, params = build_params(mapping, rotation_on)
     need = (params.candidate.rotation_clearance_radius
             + params.candidate.rotation_clearance_margin)
@@ -177,7 +187,7 @@ def run_scenario(name, task_local, truth, obst_half, mapping, occupancy,
         d_sg = obstacle_distance(st.staging_x, st.staging_y, box)
         d = min(d_st, d_sg)
         worst = min(worst, d)
-        flag = "OK " if d >= NEED_MIN_M else "!! "
+        flag = "OK " if d >= need_min else "!! "
         print(f"  {flag}站 {i}: map=({st.x:+.3f},{st.y:+.3f}) yaw={st.yaw:+.3f} "
               f"nodes={list(st.node_ids)} d_obst(站)={d_st:.4f} d_obst(预备)={d_sg:.4f}")
     coverage = len(covered) / max(1, len(task.nodes))
@@ -207,41 +217,43 @@ def main():
 
     flat = task_from_yaml(os.path.join(MISSION_CFG, "target_flat_task.yaml"))
     table = task_from_yaml(os.path.join(MISSION_CFG, "target_rebar_table_task.yaml"))
-    m3 = TaskSpec(map_id="rebar_recessed_target_frame", frame_id="target",
-                  destination=(0.0, 0.0, 0.0), nodes=flat.nodes,
-                  destination_yaw=0.0, extent=flat.extent)
+    m3 = task_from_yaml(os.path.join(MISSION_CFG,
+                                     "target_recessed_supports_task.yaml"))
 
     flat_truth = (4.00, 1.85, 0.0)     # rebar_flat 真值
     table_truth = (3.60, 1.85, 0.0)    # rebar_tying_table 真值
 
     scenarios = (
-        ("M2-1 平放网片", flat, flat_truth, (0.36, 0.36)),
-        ("M2-2 矮台车", table, table_truth, (0.80, 0.40)),
-        ("M2-3 缩进角墩悬挑（合成 spec）", m3, flat_truth, (0.29, 0.29)),
+        ("M2-1 平放网片", flat, flat_truth, (0.36, 0.36), NEED_MIN_M),
+        ("M2-2 矮台车", table, table_truth, (0.80, 0.40), NEED_MIN_M),
+        ("M2-3 角墩缩进悬挑（真实任务 YAML）", m3, flat_truth,
+         (M3_PHYS_HALF, M3_PHYS_HALF), NEED_MIN_M_M3),
     )
 
     results = {}
-    for name, task_local, truth, half in scenarios:
+    for name, task_local, truth, half, need_min in scenarios:
         _, worst_off, extra_off = run_scenario(name, task_local, truth, half,
                                                mapping, occupancy,
-                                               rotation_on=False)
+                                               rotation_on=False,
+                                               need_min=need_min)
         _, worst_on, extra_on = run_scenario(name, task_local, truth, half,
                                              mapping, occupancy,
-                                             rotation_on=True)
-        results[name] = (worst_off, extra_off, worst_on, extra_on)
+                                             rotation_on=True,
+                                             need_min=need_min)
+        results[name] = (worst_off, extra_off, worst_on, extra_on, need_min)
 
     print("\n=== 判定 ===")
     ok = True
-    for name, (worst_off, extra_off, worst_on, extra_on) in results.items():
+    for name, (worst_off, extra_off, worst_on, extra_on, need_min) in results.items():
         if worst_on is None or extra_on is None:
             print(f"FAIL: {name} 排站失败"); ok = False
             continue
         cand_on, cov_on = extra_on
         cand_off, cov_off = extra_off if extra_off else (None, None)
-        if worst_on < NEED_MIN_M:
-            print(f"FAIL: {name} 站位障碍距离 {worst_on:.4f} < {NEED_MIN_M:.2f} m")
+        if worst_on < need_min:
+            print(f"FAIL: {name} 站位障碍距离 {worst_on:.4f} < {need_min:.4f} m")
             ok = False
-        if cand_on is not None and cand_on < NEED_MIN_M:
+        if cand_on is not None and cand_on < need_min:
             print(f"FAIL: {name} 存在突破距离约束的候选 {cand_on:.4f} m")
             ok = False
         if cov_off is not None and cov_on < cov_off - 1e-9:
@@ -250,12 +262,13 @@ def main():
         if cov_on < 1.0:
             print(f"WARN: {name} 覆盖率 {cov_on:.3f} < 1.0"
                   f"（关闭旋转包络时为 {cov_off}，需确认是否本次调整引入）")
-        print(f"  {name}: 候选最小距离 OFF={cand_off} ON={cand_on}；"
+        print(f"  {name}: 需求 {need_min:.4f} m；"
+              f"候选最小距离 OFF={cand_off} ON={cand_on}；"
               f"站位最小距离 OFF={worst_off} ON={worst_on}；"
               f"覆盖 OFF={cov_off} ON={cov_on}")
     if ok:
-        print("PASS: 旋转包络 ON 后所有站位/候选障碍距离 >= %.2f m，"
-              "且未降低任何场景覆盖率" % NEED_MIN_M)
+        print("PASS: 旋转包络 ON 后所有站位/候选障碍距离 >= 各场景需求值"
+              "（M2-1/M2-2 0.65 m，M2-3 0.6524 m），且未降低任何场景覆盖率")
     return 0 if ok else 1
 
 
