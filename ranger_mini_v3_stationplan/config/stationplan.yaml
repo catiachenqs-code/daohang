@@ -8,6 +8,10 @@ stationplan_node:
   ros__parameters:
     # 占据栅格话题；空字符串 = 不用栅格，按全自由空间规划。
     costmap_topic: ""
+    # 可选订阅支撑外廓先验（latched，与目标感知同一话题 /target_support_prior）；
+    # 空字符串 = 不订阅。订阅后物理障碍外廓取 max(extent/2, support.outer_half)，
+    # 用于原地旋转安全包络（任务 extent 只写网片本体时不会漏掉角墩外沿）。
+    support_prior_topic: "/target_support_prior"
     # 静态地图（map_server 风格 yaml）。非空时启动即加载，实时栅格到达后覆盖。
     # 实验室图：/mnt/d/导航/ranger_mini_v3_nav2/maps/lab.yaml
     # 注意 lab.pgm 是 2026-10 建图时的静态图，不含钢筋笼。

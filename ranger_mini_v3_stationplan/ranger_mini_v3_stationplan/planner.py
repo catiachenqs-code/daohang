@@ -296,7 +296,8 @@ def _failure(task, message, uncovered=()):
 
 def plan_stations(task: TaskSpec, robot_pose: Pose2D,
                   reach_model: ReachModel, params: PlanParams,
-                  occupancy: Optional[object] = None) -> PlanResult:
+                  occupancy: Optional[object] = None,
+                  support_outer_half: Optional[Tuple[float, float]] = None) -> PlanResult:
     """生成有序站位计划。
 
     ``task.nodes`` 为空时以目的地为唯一目标（Station.node_ids 留空）；
@@ -329,7 +330,7 @@ def plan_stations(task: TaskSpec, robot_pose: Pose2D,
 
     candidates = generate_candidates(
         targets, reach_model, params.candidate, occupancy,
-        target_obb=target_obb)
+        target_obb=target_obb, support_outer_half=support_outer_half)
     if not candidates:
         return _failure(
             task,

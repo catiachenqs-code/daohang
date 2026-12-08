@@ -138,11 +138,15 @@ def _rotation_sweep_violates(pose, targets, keepout_box, need):
 def generate_candidates(targets, reach_model: ReachModel,
                         params: CandidateParams,
                         occupancy: Optional[object] = None,
-                        target_obb: Optional[Tuple[Pose2D, float, float]] = None):
+                        target_obb: Optional[Tuple[Pose2D, float, float]] = None,
+                        support_outer_half: Optional[Tuple[float, float]] = None):
     """围绕每个目标采样并过滤候选站位，返回列表（顺序确定）。
 
     ``target_obb`` 可选为 ``(box_pose, half_x, half_y)``，用于描述目标外轮廓禁入区，
     防止机械臂或车体撞到悬空平放网片边缘。
+    ``support_outer_half`` 可选为支撑结构外廓半尺寸 ``(hx, hy)``：任务 extent 只写了
+    网片本体时，物理障碍外廓取 ``max(extent/2, support_outer_half)``，避免旋转包络
+    按偏小的外廓度量而放出贴角墩的站位。
     """
     yaw_bias = math.radians(params.yaw_bias_deg)
     targets = tuple(targets)
@@ -154,7 +158,11 @@ def generate_candidates(targets, reach_model: ReachModel,
         if box_hx > 0.0 or box_hy > 0.0:
             # 物理外廓（extent 原值）：原地旋转外接圆按它度量，
             # 避免把 target_box_clearance 再叠一次导致过度约束。
-            outline_box = (box_pose, float(box_hx), float(box_hy))
+            sup_hx = float(support_outer_half[0]) if support_outer_half else 0.0
+            sup_hy = float(support_outer_half[1]) if support_outer_half else 0.0
+            outline_box = (box_pose,
+                           max(float(box_hx), sup_hx),
+                           max(float(box_hy), sup_hy))
             keepout_box = (
                 box_pose,
                 float(box_hx) + params.target_box_clearance,

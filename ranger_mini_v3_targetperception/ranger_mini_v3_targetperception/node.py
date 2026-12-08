@@ -230,6 +230,7 @@ class TargetPerceptionNode(Node):
         self._lock = threading.Lock()
         # 支撑外廓先验（可选 latched 话题）与当前底盘速度（低速门控用）
         self._support: Optional[SupportPriorSpec] = None
+        self._support_target_id: str = ""
         self._speed: Tuple[float, float] = (0.0, 0.0)
         # 1 s 滑动窗口点云缓冲：odom 系下世界静止，可安全累积多帧提升点密度
         self._cloud_buf = deque()
@@ -361,6 +362,13 @@ class TargetPerceptionNode(Node):
                 self._prior_id = msg.target_id
                 # 换了目标就丢掉上一目标的累积点云，避免短时串帧
                 self._reset_cloud_buffer()
+                # 跨目标切换时清掉属于旧目标的支撑先验，避免新目标静默继承
+                if (self._support is not None
+                        and self._support_target_id
+                        and self._support_target_id != msg.target_id):
+                    self._support = None
+                    self._support_target_id = ""
+                    self._rebuild_tracker(False)
             self._prior = (frame, spec)
         self.get_logger().info(
             f"收到 TargetPrior id={msg.target_id} type={spec.target_type} "
@@ -397,17 +405,32 @@ class TargetPerceptionNode(Node):
             )
         else:
             params = base
+        old_odom = getattr(self._tracker, "_odom_pose", None)
+        old_stamp = getattr(self._tracker, "_last_odom_stamp", None)
         self._tracker = OdomTargetTracker(params)
+        if old_odom is not None:
+            # 重建不能丢已缓存的里程计位姿，否则锁后预测会跳变
+            self._tracker.update_odom(
+                old_stamp if old_stamp is not None else self._now_s(), old_odom)
+        self._lock_logged = False
 
     def _on_support_prior(self, msg: TargetSupportPrior):
         """接收可选的支撑结构外廓先验（latched）。
 
         ``enabled=False`` 或未收到该话题时，感知侧 100% 走原有拟合路径。
         """
+        support_tid = str(msg.target_id or "").strip()
+        with self._lock:
+            if support_tid and self._prior_id and support_tid != self._prior_id:
+                self.get_logger().warn(
+                    "忽略不匹配的 TargetSupportPrior id=%s（当前目标=%s）"
+                    % (support_tid, self._prior_id))
+                return
         if not bool(msg.enabled):
             with self._lock:
                 if self._support is not None:
                     self._support = None
+                    self._support_target_id = ""
                     self._rebuild_tracker(False)
             self.get_logger().info("TargetSupportPrior enabled=false，支撑路径关闭")
             return
@@ -425,8 +448,10 @@ class TargetPerceptionNode(Node):
         spec = SupportPriorSpec(outer_half_x=outer_x, outer_half_y=outer_y,
                                 inner_half_x=inner_x, inner_half_y=inner_y)
         with self._lock:
-            changed = self._support != spec
+            changed = (self._support != spec
+                       or self._support_target_id != support_tid)
             self._support = spec
+            self._support_target_id = support_tid
             if changed:
                 self._rebuild_tracker(True)
         self.get_logger().info(
@@ -526,11 +551,24 @@ class TargetPerceptionNode(Node):
     def _on_cloud(self, msg: PointCloud2):
         with self._lock:
             prior_entry = self._prior
+            support = self._support
+            speed = self._speed
         if prior_entry is None:
             return
         prior_frame, prior_spec = prior_entry
         prior_odom = self._prior_in_odom(prior_frame, prior_spec)
         if prior_odom is None:
+            return
+
+        use_support = (
+            support is not None
+            and bool(self._p("support_path_enable"))
+            and int(prior_odom.target_type) == TYPE_FLAT
+        )
+        if use_support and not support_speed_ok(speed[0], speed[1], self._fit_params):
+            # 低速门控必须拦在解包与 _push_cloud_frame() 之前：否则停稳后的首帧
+            # 一旦回退 _accumulated_cloud()，1 s 滑窗里会混入停稳前的高速运动帧，
+            # 等于绕过门控（#11 第一段实测运动帧把锁定误差从 0.004 拖到 0.097 m）。
             return
 
         odom_frame = self._p("odom_frame")
@@ -563,20 +601,7 @@ class TargetPerceptionNode(Node):
         self._push_cloud_frame(stamp_s, pts_odom)
         sensor_xy = (float(mat[0, 3]), float(mat[1, 3]))
 
-        with self._lock:
-            support = self._support
-            speed = self._speed
-        use_support = (
-            support is not None
-            and bool(self._p("support_path_enable"))
-            and int(prior_odom.target_type) == TYPE_FLAT
-        )
         if use_support:
-            # 低速门控：运动帧的竖直面在掠射角下归属不稳（103 帧离线对照：关闭该门
-            # 锁定误差 0.097 m，开启 0.004 m）。运动帧直接不产出观测，由 tracker
-            # 保持既有锁定（预备位停稳后再锁）。
-            if not support_speed_ok(speed[0], speed[1], self._fit_params):
-                return
             fit = fit_target(pts_odom, prior_odom, self._fit_params,
                              sensor_xy=sensor_xy, support=support)
             if not fit.ok:
@@ -626,17 +651,18 @@ class TargetPerceptionNode(Node):
                 station_in_target=self._station_in_target,
                 stale_perception_s=float(self._p("stale_perception_s")),
             )
+            locked_now = bool(est is not None and est.locked)
+            lock_info = None
+            if locked_now and not self._lock_logged:
+                self._lock_logged = True
+                lock_info = self._tracker.lock_frame_info
 
-        locked_now = bool(est is not None and est.locked)
         self._locked_pub.publish(Bool(data=locked_now))
-        if locked_now and not self._lock_logged:
-            self._lock_logged = True
-            info = self._tracker.lock_frame_info
-            if info is not None:
-                partial, sx, sy = info
-                self.get_logger().info(
-                    "目标锁定：被锁帧 partial=%s span=(%.2f, %.2f) m"
-                    % (partial, sx, sy))
+        if lock_info is not None:
+            partial, sx, sy = lock_info
+            self.get_logger().info(
+                "目标锁定：被锁帧 partial=%s span=(%.2f, %.2f) m"
+                % (partial, sx, sy))
         if est is None or not est.valid:
             self._conf_pub.publish(Float32(data=0.0))
             if bool(self._p("publish_tf")) and bool(self._p("publish_prior_tf_until_locked")):

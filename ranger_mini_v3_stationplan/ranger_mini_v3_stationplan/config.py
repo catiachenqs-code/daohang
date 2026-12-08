@@ -15,6 +15,9 @@ PARAM_DEFAULTS = {
     "costmap_topic": "",
     # 静态地图 yaml（map_server 风格）。非空时启动即加载，作为规划用栅格；
     # costmap_topic 有数据时以实时栅格为准。空字符串 = 不加载。
+    # 可选订阅支撑外廓先验（latched，与目标感知同一话题）；空字符串 = 不订阅。
+    # 订阅后物理障碍外廓取 max(extent/2, support.outer_half)，用于原地旋转安全包络。
+    "support_prior_topic": "/target_support_prior",
     "map_yaml": "",
     "map_frame": "map",
     "tf_timeout_s": 0.20,

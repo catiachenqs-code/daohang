@@ -13,8 +13,10 @@ import rclpy
 from nav_msgs.msg import OccupancyGrid
 from rclpy.duration import Duration
 from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.qos import (DurabilityPolicy, QoSProfile, ReliabilityPolicy,
+                       qos_profile_sensor_data)
 from rclpy.time import Time
+from ranger_mini_v3_interfaces.msg import TargetSupportPrior
 from ranger_mini_v3_interfaces.srv import PlanStations
 from tf2_ros import Buffer, TransformException, TransformListener
 
@@ -80,8 +82,32 @@ class StationPlanNode(Node):
         else:
             self.get_logger().info("未配置 costmap_topic，按全自由空间规划")
 
+        # 可选支撑外廓先验（latched）：任务 extent 只写网片本体时，用它补全物理外廓。
+        self._support_outer_half = None
+        support_topic = str(mapping.get("support_prior_topic", "") or "").strip()
+        if support_topic:
+            latched_qos = QoSProfile(
+                depth=1,
+                reliability=ReliabilityPolicy.RELIABLE,
+                durability=DurabilityPolicy.TRANSIENT_LOCAL,
+            )
+            self.create_subscription(
+                TargetSupportPrior, support_topic, self._on_support_prior,
+                latched_qos)
+            self.get_logger().info("订阅支撑外廓先验: %s" % support_topic)
+
         self.create_service(PlanStations, "plan_stations", self._handle_plan)
         self.get_logger().info("stationplan_node 就绪：服务 plan_stations")
+
+    def _on_support_prior(self, msg):
+        """缓存支撑外廓半尺寸；enabled=false 或半尺寸非正时清空。"""
+        if (not bool(msg.enabled)
+                or float(msg.outer_half_x) <= 0.0
+                or float(msg.outer_half_y) <= 0.0):
+            self._support_outer_half = None
+            return
+        self._support_outer_half = (float(msg.outer_half_x),
+                                    float(msg.outer_half_y))
 
     def _on_grid(self, msg):
         """缓存最新栅格；节点为单线程执行器，服务回调不会与其交错。"""
@@ -135,7 +161,8 @@ class StationPlanNode(Node):
 
         occupancy = self._occupancy_for_frame(frame)
         result = plan_stations(
-            task, robot, self._reach, self._params, occupancy)
+            task, robot, self._reach, self._params, occupancy,
+            support_outer_half=self._support_outer_half)
 
         response.success = bool(result.ok)
         response.message = result.message

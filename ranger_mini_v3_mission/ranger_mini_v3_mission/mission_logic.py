@@ -61,6 +61,7 @@ class DockOutcome:
     duration_s: float = 0.0
     detail: str = ''
     final_pose: Optional[Tuple[float, float, float]] = None
+    final_pose_frame: str = ''
     anchor_err_pos: float = 0.0
     anchor_err_yaw: float = 0.0
     truth_anchor_err_pos: Optional[float] = None
@@ -351,6 +352,7 @@ class MissionLogic:
             'duration_s': round(float(outcome.duration_s), 6),
             'detail': outcome.detail,
             'final_pose': _pose_dict(outcome.final_pose),
+            'final_pose_frame': str(getattr(outcome, 'final_pose_frame', '') or ''),
             'anchor_err_pos': float(outcome.anchor_err_pos),
             'anchor_err_yaw': float(outcome.anchor_err_yaw),
             'truth_anchor_err_pos': (None if outcome.truth_anchor_err_pos is None

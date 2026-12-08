@@ -393,15 +393,19 @@ class MissionManager(Node):
 
         result_future = goal_handle.get_result_async()
         timed_out = False
+        cancel_sent = False
         try:
             while not result_future.done():
                 logic = self._logic
-                if logic is not None and logic.is_cancelled():
+                if logic is not None and logic.is_cancelled() and not cancel_sent:
                     goal_handle.cancel_goal_async()
+                    cancel_sent = True
                 if self._dock_timeout > 0.0 and \
                         time.monotonic() - wall_start > self._dock_timeout:
                     timed_out = True
-                    goal_handle.cancel_goal_async()
+                    if not cancel_sent:
+                        goal_handle.cancel_goal_async()
+                        cancel_sent = True
                     break
                 time.sleep(0.02)
             if timed_out:
@@ -516,8 +520,9 @@ class MissionManager(Node):
     @staticmethod
     def _outcome_from_result(station, docking, truth_pos, truth_yaw):
         final_pose = None
+        final_pose_frame = str(docking.final_pose.header.frame_id or '').strip()
         fp = docking.final_pose.pose
-        if docking.final_pose.header.frame_id:
+        if final_pose_frame:
             final_pose = (fp.position.x, fp.position.y,
                           quaternion_to_yaw(fp.orientation.x, fp.orientation.y,
                                             fp.orientation.z, fp.orientation.w))
@@ -527,6 +532,7 @@ class MissionManager(Node):
             duration_s=float(docking.duration_s),
             detail=str(docking.detail),
             final_pose=final_pose,
+            final_pose_frame=final_pose_frame,
             anchor_err_pos=float(docking.anchor_err_pos),
             anchor_err_yaw=float(docking.anchor_err_yaw),
             truth_anchor_err_pos=truth_pos,
@@ -555,7 +561,7 @@ class MissionManager(Node):
 
     def _publish_report(self, report):
         msg = MissionReport()
-        msg.header.frame_id = self._map_frame
+        msg.header.frame_id = self._plan_frame or self._map_frame
         msg.header.stamp = self.get_clock().now().to_msg()
         msg.map_id = str(report.get('map_id', ''))
         msg.completed = bool(report.get('completed', False))
@@ -574,7 +580,9 @@ class MissionManager(Node):
 
     def _result_msg(self, entry, stamp):
         docking = DockingResult()
-        docking.header.frame_id = self._map_frame
+        frame_id = str(entry.get('final_pose_frame')
+                       or self._plan_frame or self._map_frame)
+        docking.header.frame_id = frame_id
         docking.header.stamp = stamp
         docking.station_id = int(entry.get('station_id', 0))
         docking.success = bool(entry.get('success', False))
@@ -586,7 +594,7 @@ class MissionManager(Node):
         final_pose = entry.get('final_pose')
         if final_pose:
             docking.final_pose = _pose_stamped(
-                self._map_frame, stamp,
+                frame_id, stamp,
                 (final_pose['x'], final_pose['y'], final_pose['yaw']))
         return docking
 
