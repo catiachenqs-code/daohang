@@ -1,0 +1,53 @@
+# 【派生测试配置｜M2-4 扰动先验】由 target_flat_task.yaml 复制，仅改 target_prior.rough_pose。
+# 口径与 #11 第一段离线门禁（scripts/flat_a_datadriven_p11.py 组 2）完全一致：
+#   正常先验 rough=(4.10, 1.90, 0.15)  →  M2-4 扰动 rough=(4.40, 1.90, 0.15+15°)
+#   即在正常先验基础上 x 向 +0.30 m、yaw +15°（真值 4.00, 1.85, 0.00）。
+# 其余字段（extent / nodes / size / z 门 / support_prior）与 target_flat_task.yaml 逐字一致。
+# 本文件为新增派生文件，未修改任何既有源码或参数文件。
+map_id: rebar_flat_target_frame
+frame_id: target
+destination:
+  x: 0.0
+  y: 0.0
+  yaw: 0.0
+extent: [0.72, 0.72, 0.52]
+pitch_x: 0.29
+pitch_y: 0.29
+nodes:
+  - id: 1
+    position: {x: -0.29, y: -0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+  - id: 2
+    position: {x: 0.29, y: -0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+  - id: 3
+    position: {x: -0.29, y: 0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+  - id: 4
+    position: {x: 0.29, y: 0.29, z: 0.52}
+    approach: {x: 0.0, y: 0.0, z: -1.0}
+    state: 0
+    confidence: 1.0
+
+# L2 目标感知先验：M2-4 扰动（+0.30 m x / +15°）
+target_prior:
+  frame_id: map
+  target_id: rebar_flat
+  target_type: flat
+  rough_pose: {x: 4.40, y: 1.90, yaw: 0.4117994}
+  size: {x: 0.58, y: 0.58, z: 0.52}
+  z_min: 0.45
+  z_max: 0.60
+
+# 支撑结构外廓先验（方案 A）：与 target_flat_task.yaml 一致
+support_prior:
+  enabled: true
+  target_id: rebar_flat
+  outer_half: [0.36, 0.36]
+  inner_half: [0.16, 0.16]
