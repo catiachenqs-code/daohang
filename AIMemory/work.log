@@ -839,3 +839,31 @@ M2-4 先验系排站时站位**物理**距离仅 0.5718 m（< 0.65），候选�
 
 待总调度拍板：① 栅格包络档位（建议 staging_only + 0.10）；② M2-2 零观测修法方向；
 ③ require_perception_lock 默认值；④ M2-2 在 staging_only 下站数 6->7 是否接受。
+
+### 2026-12-08 20:52 | doubao-exec-p0 | FILES_MODIFIED
+Task: 派工单 #15（M2 终局收官单）｜第 1 项 三处纯配置落盘 + 门禁闭合
+- D:\导航\ranger_mini_v3_stationplan\config\stationplan.yaml（rotation_grid_mode: staging_only，margin 0.10）
+- D:\导航\ranger_mini_v3_stationplan\ranger_mini_v3_stationplan\config.py（PARAM_DEFAULTS["rotation_grid_mode"] -> "staging_only"，附四档对照依据注释）
+- D:\导航\ranger_mini_v3_mission\config\real_stack_params.yaml（require_perception_lock: true）
+- D:\导航\ranger_mini_v3_mission\config\mock_stack_params.yaml（require_perception_lock: true）
+- D:\导航\ranger_mini_v3_mission\ranger_mini_v3_mission\mission_manager.py（declare_parameter('require_perception_lock', True)）
+- D:\导航\ranger_mini_v3_mission\config\target_rebar_table_task.yaml（V5：prior size 1.54/0.74/0.30、z 0.10-0.34 + support_prior outer [0.77,0.37] / inner [0.0,0.0] / target_id rebar_tying_table）
+- D:\导航\ranger_mini_v3_mission\test\test_taskmap_io.py（按 V5 更新 size/z 断言 + 新增 support_prior 断言）
+- D:\导航\ranger_mini_v3_sim_ext\test\test_sim_ext.py（改为核对 SDF cart_frame 几何而非写死 1.60/0.80/0.41；新增 support_prior 断言）
+- D:\导航\scripts\wsl_m2_gazebo_verify.sh（新增 REQUIRE_PERCEPTION_LOCK env 并下发到 mission_manager 启动行）
+
+### 2026-12-08 20:53 | doubao-exec-p0 | NOTE
+Task: 派工单 #15 第 1 项 **已闭合**（配置落盘 + 门禁全绿），下一步进入 #15-2/3/4 三组终局 Gazebo 会话。
+- 门禁复跑结果（scripts/_wl_p14_gate.sh）：targetperception 63 / stationplan 128 / docking 93 / mission 79 /
+  sim_ext 8 **全绿零跳过**；audit_param_consistency **0 问题**（含 docking_l2.yaml 的 4 条值不一致为既有基线，不计入合计）；
+  受保护包指纹 **ddbf574aaccc / 16** 不变；五包重建 build_rc=0。
+- 本轮额外发现（已修）：门禁的 test_config_consistency / test_yaml_and_defaults_consistent / audit 要求
+  **yaml 值必须等于代码 PARAM_DEFAULTS**，因此 rotation_grid_mode 与 require_perception_lock 的
+  代码默认值必须同步为 staging_only / True，否则门禁与审计必红。
+- 实跑生效性关键点：wsl_m2_gazebo_verify.sh 启动 mission_manager 时**不带 --params-file**，
+  real_stack_params.yaml 的 require_perception_lock 原本在实跑中不生效；已补
+  `-p require_perception_lock:="$REQUIRE_PERCEPTION_LOCK"`（默认 true），本轮终局回归将真正启用严格门控。
+- 预期风险（已向总调度报备）：V5 落盘后 M2-2 站 0-2 离线仍零观测（相机离地 0.23 m < 台面板 0.30 m），
+  在 require_perception_lock=true 下这些站会被判 FAIL_TARGET_LOST 拒收；按硬死线**不调参二跑**，
+  如实列原始日志与节流拒收原因后直接归档收口。
+- 红线遵守：未改 fitting.py、未在 scripts/ 新建一次性脚本、未碰受保护包与 lab.pgm。

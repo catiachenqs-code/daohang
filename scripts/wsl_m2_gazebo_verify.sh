@@ -41,6 +41,10 @@ USE_OMNI_BASE="${USE_OMNI_BASE:-true}"
 # 差速对照显式 LATERAL_ENABLED=false（如 scripts/m2_4a_case_run.sh）。
 # 注意：本变量会**覆盖** docking_l2.yaml 的 lateral_enabled，两者必须同向。
 LATERAL_ENABLED="${LATERAL_ENABLED:-true}"
+# 感知锁定严格门控（派工单 #15 拍板 true）：对接成功但感知从未锁定 → 拒收该站。
+# 注意：mission_manager 启动时**不带 --params-file**，real_stack_params.yaml 的同名键
+# 在实跑里不生效，必须在这里显式下发，否则拍板的严格门控等于没开。
+REQUIRE_PERCEPTION_LOCK="${REQUIRE_PERCEPTION_LOCK:-true}"
 ENABLE_3D_COSTMAP="${ENABLE_3D_COSTMAP:-true}"
 OCCLUDE_AXIS="${OCCLUDE_AXIS:-}"          # 可选: "x_gt" 或 "y_gt" 半遮挡点云过滤
 OCCLUDE_CUTOFF="${OCCLUDE_CUTOFF:-0.0}"   # odom 系裁剪阈值
@@ -299,6 +303,7 @@ for SPEC in $TASK_SPECS; do
     -p report_dir:="$CASE_DIR/reports" -p max_retries:=1 -p max_replans:=2 \
     -p work_action:=/work_at_station -p truth_topic:=/ground_truth/odom \
     -p "truth_to_station_frame_tf:=$INV_TF" \
+    -p require_perception_lock:="$REQUIRE_PERCEPTION_LOCK" \
     -p dock_timeout_s:=150.0 -p use_sim_time:=true >"$CASE_DIR/manager.log" 2>&1 &
   MM_PID=$!
 

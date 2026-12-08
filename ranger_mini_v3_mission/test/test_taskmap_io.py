@@ -191,7 +191,24 @@ def test_load_target_prior_yaml_variants(tmp_path):
     assert p_vert is not None and p_vert['target_type'] == 0
 
     p_table = load_target_prior_yaml(table_cfg)
-    assert p_table is not None and p_table['size'] == pytest.approx({'x': 1.60, 'y': 0.80, 'z': 0.41})
+    # V5 方案（总调度 2026-12-08 拍板，派工单 #15）：感知目标改为**台车下方金属框**
+    # （cart_frame box 1.54x0.74x0.20，世界 z 0.100-0.300），不再用台面/网片尺寸。
+    # 依据：AIMemory/m2_2_offline_visibility_bz0.31.log —— 相机离地 0.23 m 低于台面板
+    # z 0.300-0.330 m，台面板遮挡导致原高度带（0.28-0.48）内零有效观测。
+    assert p_table is not None and p_table['size'] == pytest.approx(
+        {'x': 1.54, 'y': 0.74, 'z': 0.30})
+    assert p_table['z_min'] == pytest.approx(0.10)
+    assert p_table['z_max'] == pytest.approx(0.34)
+
+    # V5 同时声明 support_prior（方案 A 支撑反推，outer 0.77/0.37，inner 0 = 无中空支撑面）
+    table_support = load_support_prior_yaml(table_cfg)
+    assert table_support is not None
+    assert table_support['enabled'] is True
+    assert table_support['target_id'] == 'rebar_tying_table'
+    assert table_support['outer_half_x'] == pytest.approx(0.77)
+    assert table_support['outer_half_y'] == pytest.approx(0.37)
+    assert table_support['inner_half_x'] == pytest.approx(0.0)
+    assert table_support['inner_half_y'] == pytest.approx(0.0)
 
     # 无 target_prior 块及不存在的文件均返回 None
     assert load_target_prior_yaml(DEST_EXAMPLE) is None

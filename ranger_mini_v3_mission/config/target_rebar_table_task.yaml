@@ -51,11 +51,31 @@ nodes:
   - {id: 32, position: {x:  0.70, y:  0.30, z: 0.41}, approach: {x: 0.0, y: 0.0, z: -1.0}, state: 0, confidence: 1.0}
 
 # L2 目标感知先验（rough_pose 为 map 系下的粗略标定，真值 3.60, 1.85, 0.0，此处故意带偏测试鲁棒性）
+# 【V5 方案｜总调度 2026-12-08 拍板（派工单 #15）】：
+#   离线可见性核查（scripts/m2_2_offline_visibility_check.py，权威结果
+#   AIMemory/m2_2_offline_visibility_bz0.31.log）实锤：零观测真根因是**相机离地 0.23 m
+#   低于台面板 z 0.300-0.330 m → 台面板遮挡**，既非 size 不匹配（假设①证伪），
+#   也非 require_full_frame_for_lock 为主因（假设②仅端部站位成立）。
+#   现状带（size 1.60x0.80 / z 0.28-0.48）在站 0-2 一律 ok=False。
+#   V5 = 把感知目标改到**台车下方金属框**（cart_frame box 1.54x0.74x0.20，世界 z 0.100-0.300，
+#   是该目标唯一"高"竖直面）+ 方案 A 支撑反推（support_prior outer 0.77/0.37）。
+#   离线结果：端部站位（站 3，站距中心 1.586 m）V5 = ok_support、中心误差 0.0054 m 且可锁；
+#   站 0-2（长边斜视，站距中心 1.10-1.25 m）仍 ok=False —— 四角全进 FOV 需站距 >=1.85 m，
+#   与 reach_r_max=1.15 冲突，感知可观测性与臂可达在 M2-2 上几何互斥（物理约束，非配置可解）。
+#   红线：未改 fitting.py、未放宽 reach_r_max、未抬高相机。
 target_prior:
   frame_id: map
   target_id: rebar_tying_table
   target_type: flat
   rough_pose: {x: 3.65, y: 1.90, yaw: 0.08}
-  size: {x: 1.60, y: 0.80, z: 0.41}
-  z_min: 0.28
-  z_max: 0.48
+  # V5：size 改为车框外廓 1.54 x 0.74，高度带下移到车框 z 0.10-0.34
+  size: {x: 1.54, y: 0.74, z: 0.30}
+  z_min: 0.10
+  z_max: 0.34
+
+# 支撑结构外廓先验（方案 A）：台车下方金属框外廓，inner=0 表示无中空支撑面
+support_prior:
+  enabled: true
+  target_id: rebar_tying_table
+  outer_half: [0.77, 0.37]
+  inner_half: [0.0, 0.0]

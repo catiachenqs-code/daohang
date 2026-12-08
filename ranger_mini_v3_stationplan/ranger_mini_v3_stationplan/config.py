@@ -62,7 +62,11 @@ PARAM_DEFAULTS = {
     # 短 10 cm），因此在 rotation_clearance_radius + margin 之外再加地图误差裕量。
     "rotation_grid_margin_m": 0.10,
     # 强制范围：off / all（全站位强制）/ staging_only（仅预备位）/ layered（分层裕量）
-    "rotation_grid_mode": "off",
+    # 默认 staging_only：总调度 2026-12-08 拍板（派工单 #15）。离线预检四档对照见
+    # AIMemory/p14_station_precheck.log：off 会放出墙距 0.48-0.57 m 的位姿（PolygonStop 停障），
+    # all 会把 M2-1/M2-3/M2-4 覆盖率打到 0.750、M2-2 打到 0.875；
+    # staging_only 是唯一"五场景覆盖率全 1.000 且墙距全 >= 0.861 m"的档位。
+    "rotation_grid_mode": "staging_only",
     # 假设值
     "staging_offset": 0.60,
     "tol_xy": 0.08,

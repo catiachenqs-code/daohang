@@ -59,4 +59,5 @@ mission_manager:
     arm_stow_timeout_s: 10.0      # 假设值
     # 派工单 #14 第 3 项：感知锁定可观测性 + 严格门控（mock 链路同样暴露）
     perception_locked_topic: /target_perception/locked
-    require_perception_lock: false
+    # 总调度 2026-12-08 拍板设为 true（派工单 #15），与 real_stack_params.yaml 同步。
+    require_perception_lock: true

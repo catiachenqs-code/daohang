@@ -93,7 +93,12 @@ class MissionManager(Node):
         self.declare_parameter('arm_stow_timeout_s', 10.0)
         # 派工单 #14 第 3 项：感知锁定可观测性 + 严格门控
         self.declare_parameter('perception_locked_topic', '/target_perception/locked')
-        self.declare_parameter('require_perception_lock', False)
+        # 默认 true：总调度 2026-12-08 拍板（派工单 #15）——严禁未锁定静默降级判成功。
+        # 理由见 AIMemory/p14_offline_closure.doubao-exec-p0.md §2.4：旋转安全包络只保证
+        # 到**规划系外廓**的距离，未锁定时先验与物理偏差最大 0.30 m / 15°，
+        # 实测站位物理距离可掉到 0.5718 m（< 0.65 m）→ 必须靠本开关兜底。
+        # 需要旧行为（只记录+告警）时用 -p require_perception_lock:=false 覆盖。
+        self.declare_parameter('require_perception_lock', True)
 
         self._map_frame = str(self.get_parameter('map_frame').value)
         self._plan_frame = self._map_frame

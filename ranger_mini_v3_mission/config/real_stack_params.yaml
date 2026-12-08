@@ -43,6 +43,10 @@ mission_manager:
     # 未锁定时 docking 靠 targetperception 广播的先验 TF 判“对接成功”，
     # anchor_err_* 不代表看见目标 —— 必须显式暴露，禁止静默降级。
     perception_locked_topic: /target_perception/locked
-    # false = 只记录 + 告警（保持现有仿真回归行为）；
-    # true  = 对接成功但感知从未锁定 → 拒收该站（FAIL_TARGET_LOST）。实车建议 true。
-    require_perception_lock: false
+    # 总调度 2026-12-08 拍板设为 true（派工单 #15）：严禁未锁定静默降级判成功。
+    # true = 对接成功但感知**从未锁定** → 拒收该站（FAIL_TARGET_LOST）。
+    # 理由（#14 §2.4）：旋转安全包络只保证到**规划系外廓**的距离，未锁定时先验与物理
+    # 偏差最大 0.30 m / 15°，实测站位物理距离可掉到 0.5718 m（< 0.65 m）→
+    # “规划保证”不等于“物理安全”，必须靠本开关兜底。
+    # 需要旧行为（只记录+告警）时用 -p require_perception_lock:=false 覆盖。
+    require_perception_lock: true

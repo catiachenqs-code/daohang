@@ -186,8 +186,26 @@ def test_rebar_table_world_and_taskmap_match_video_dimensions():
     assert task["extent"] == pytest.approx([1.60, 0.80, 0.41])
     assert len(task["nodes"]) == 32  # 4x8 交点
     assert task["target_prior"]["target_type"] == "flat"
-    assert task["target_prior"]["size"] == pytest.approx({"x": 1.60, "y": 0.80, "z": 0.41})
-    assert task["target_prior"]["z_min"] < 0.33 < 0.41 < task["target_prior"]["z_max"]
+    # V5 方案（总调度 2026-12-08 拍板，派工单 #15）：感知目标改为**台车下方金属框**，
+    # 不再用台面/网片尺寸 —— 相机离地 0.23 m 低于台面板 z 0.300-0.330 m 会被台面板遮挡
+    # （AIMemory/m2_2_offline_visibility_bz0.31.log）。因此这里改为核对**车框**几何。
+    frame_pose = [float(v) for v in links["cart_frame"].find("./pose").text.split()]
+    frame_size = [float(v) for v in links["cart_frame"].find("./collision/geometry/box/size").text.split()]
+    assert task["target_prior"]["size"] == pytest.approx(
+        {"x": frame_size[0], "y": frame_size[1], "z": 0.30})
+    # 高度带必须罩住车框竖直面（世界 z 0.100-0.300），而不是台面板
+    frame_bottom = frame_pose[2] - 0.5 * frame_size[2]
+    frame_top = frame_pose[2] + 0.5 * frame_size[2]
+    assert task["target_prior"]["z_min"] == pytest.approx(frame_bottom)
+    assert task["target_prior"]["z_max"] > frame_top
+    assert task["target_prior"]["z_min"] == pytest.approx(0.10)
+    assert task["target_prior"]["z_max"] == pytest.approx(0.34)
+    # 方案 A 支撑外廓先验（V5）：外框半尺寸略小于车框半尺寸，inner=0 无中空支撑面
+    assert task["support_prior"]["enabled"] is True
+    assert task["support_prior"]["target_id"] == "rebar_tying_table"
+    assert task["support_prior"]["outer_half"] == pytest.approx(
+        [0.5 * frame_size[0] - 0.0, 0.5 * frame_size[1] - 0.0])
+    assert task["support_prior"]["inner_half"] == pytest.approx([0.0, 0.0])
 
 
 def test_depth_projection_flu_axes_and_encodings():

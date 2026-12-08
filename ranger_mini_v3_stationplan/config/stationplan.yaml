@@ -84,9 +84,14 @@ stationplan_node:
     #   all          = 站位与预备位姿都强制（全站位强制）
     #   staging_only = 仅预备位姿强制
     #   layered      = 分层裕量：站位按 need，预备位姿按 need + rotation_grid_margin_m
-    # 当前默认 off：M2-2（32 节点）覆盖率影响尚未拍板，见 AIMemory/work.log #14 预检表。
+    # 当前默认 staging_only：总调度 2026-12-08 拍板（派工单 #15）。
+    # 离线预检（scripts/p12_station_precheck.py，AIMemory/p14_station_precheck.log）四档对照：
+    #   off          -> M2-1/M2-4 预备位墙距 0.5676 m、M2-2 0.4806 m（< 0.6524，PolygonStop 停障）
+    #   all          -> 覆盖率下降（M2-1/M2-3/M2-4 1.000->0.750，M2-2 1.000->0.875）
+    #   staging_only -> **五场景覆盖率全 1.000 且被选中位姿墙距全 >= 0.861 m**（M2-2 站数 6->7，总调度已接受）
+    #   layered      -> M2-4 先验系掉到 0.750
     rotation_grid_margin_m: 0.10
-    rotation_grid_mode: "off"
+    rotation_grid_mode: "staging_only"
 
     # staging pose 沿车头反方向后退距离。【假设值】
     staging_offset: 0.60
