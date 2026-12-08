@@ -715,3 +715,33 @@ Status: **complete**
           站2 truth 0.0487 = 控制残差 0.0454 + 锁定偏差 0.0028 + odom 0.0000（残差 0.0031）。
 - 未处理（审查中优先级/低优先级，留待后续派工）：fitting.py 支撑反推 O(N^2) 与 size_z 校验、
   mission cmd_vel_topic 与方案 B 接线、sim_ext 两处实现细节、SE(2) 工具重复实现、未用消息字段、scripts 归档。
+
+### 2026-12-08 19:29 | doubao-m2-3 | WORK_START
+Task: 派工单 #13（P1）— 仅补齐 M2-3 角墩缩进悬挑任务 YAML，离线预检 + 参数审计；感知算法（fitting.py 等）与受保护包冻结。
+
+### 2026-12-08 19:29 | doubao-m2-3 | FILES_CREATED
+- D:\导航\ranger_mini_v3_mission\config\target_recessed_supports_task.yaml
+  几何全部取自 ranger_mini_v3_sim_ext/worlds/laboratory_recessed_supports.sdf：
+  rebar_mesh_5x5 实际半宽 ±0.288（0.576）→ extent 0.58（上取整 2 mm，与 size/pitch 对齐）；
+  角墩 0.12x0.12x0.50、中心 ±0.14 → support_prior outer_half 0.20 / inner_half 0.08；
+  网面中心 z=0.52，悬挑量 0.288-0.20=0.088 m。
+
+### 2026-12-08 19:29 | doubao-m2-3 | FILES_MODIFIED
+- D:\导航\scripts\p12_station_precheck.py：M2-3 由"合成 spec（extent 沿用 flat 0.72 / 障碍 0.29）"
+  改为读真实任务 YAML，障碍物物理外廓按 SDF 取 ±0.288；新增 M2-3 精确门 0.6524 m（按场景判定）。
+
+### 2026-12-08 19:31 | doubao-m2-3 | WORK_END
+Task: 派工单 #13 — M2-3 任务 YAML 收口（纯离线，未进 Gazebo）。
+Status: **complete**
+- 预检 scripts/p12_station_precheck.py：PASS
+  M2-3：覆盖 4/4 = 1.0；站位最小距离到物理外廓 **0.7020 m**（>= 0.6524）；候选最小 0.6671 m。
+  M2-1 ON 0.7548 / M2-2 ON 0.6526（回归未退化，三场景覆盖均 1.0）。
+- audit_param_consistency.py：合计问题条目 **0**。
+- 受保护包 ranger_mini_v3_navigation 指纹 **ddbf574aaccc / 16 文件**（未变，scripts/wsl_fingerprint_now.sh 复核）。
+- 回归：pytest ranger_mini_v3_mission/test/test_taskmap_io.py + ranger_mini_v3_stationplan/test = **132 passed**。
+- 冻结遵守：未改 fitting.py / node.py / synthetic.py，未新增一次性探针脚本，未触碰受保护包。
+- 提交并推送：**65be21c**（fix/four-arm-2026-10-17，已与 origin 同步）。
+- 复跑参数：WORLD_FILE=laboratory_recessed_supports.sdf；
+  TASK_SPECS="<repo>/ranger_mini_v3_mission/config/target_recessed_supports_task.yaml|4.00|1.85|0.00|0.58|0.58"。
+- NOTE：M2-3 的 extent(0.58) 已覆盖悬挑，support_prior.outer_half(0.20) 不改变物理外廓
+  （值小于 extent/2 0.29），只作感知反推支撑面 + 后续若收窄 extent 到 0.40 时的兜底。
