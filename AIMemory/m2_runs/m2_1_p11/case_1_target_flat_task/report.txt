@@ -1,0 +1,97 @@
+header:
+  stamp:
+    sec: 154
+    nanosec: 100000000
+  frame_id: map
+map_id: rebar_flat_target_frame
+completed: true
+stations_planned: 3
+stations_succeeded: 2
+plan_coverage: 1.0
+total_duration_s: 382.48651123046875
+results:
+- header:
+    stamp:
+      sec: 154
+      nanosec: 100000000
+    frame_id: map
+  station_id: 0
+  success: true
+  final_pose:
+    header:
+      stamp:
+        sec: 154
+        nanosec: 100000000
+      frame_id: map
+    pose:
+      position:
+        x: -1.0623975494350624
+        y: 0.17465858755460134
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.2890115182650979
+        w: 0.9573256197919823
+  anchor_err_pos: 0.05374708026647568
+  anchor_err_yaw: 0.06278948485851288
+  failure_reason: 0
+  duration_s: 19.354999542236328
+  detail: 保持 2.02s 通过，对接成功
+- header:
+    stamp:
+      sec: 154
+      nanosec: 100000000
+    frame_id: map
+  station_id: 0
+  success: true
+  final_pose:
+    header:
+      stamp:
+        sec: 154
+        nanosec: 100000000
+      frame_id: map
+    pose:
+      position:
+        x: -0.1528571583364816
+        y: 1.0688818375232285
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.4755102378298153
+        w: 0.8797101873452601
+  anchor_err_pos: 0.04633914679288864
+  anchor_err_yaw: 0.056109655648469925
+  failure_reason: 0
+  duration_s: 28.979999542236328
+  detail: 保持 2.04s 通过，对接成功
+- header:
+    stamp:
+      sec: 154
+      nanosec: 100000000
+    frame_id: map
+  station_id: 0
+  success: false
+  final_pose:
+    header:
+      stamp:
+        sec: 154
+        nanosec: 100000000
+      frame_id: map
+    pose:
+      position:
+        x: 0.831380984892147
+        y: 0.7236103595794606
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.7897849029745588
+        w: 0.613383898576957
+  anchor_err_pos: 0.06158849224448204
+  anchor_err_yaw: 0.27347859740257263
+  failure_reason: 3
+  duration_s: 57.31999969482422
+  detail: 精对准超时，误差 0.062 m / 0.273 rad
+---

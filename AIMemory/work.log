@@ -598,3 +598,41 @@ Capability used: filesystem-read, shell-exec (wsl.exe), python3 offline replay
 - 下一步（第二段，待总调度确认首锁时机口径后执行）：TargetSupportPrior.msg + latched /target_support_prior、
   任务 YAML 声明 outer_half/inner_half、fitting.py 落地法向分族反推 + 低速门控、补单测、全量门禁、
   单跑 1 轮干净 case_1 并交四笔账 + 0 Traceback。
+
+### 2026-12-08 17:53 | doubao-exec-p0 | FILES_CREATED
+- D:\导航\ranger_mini_v3_interfaces\msg\TargetSupportPrior.msg
+- D:\导航\scripts\p11_prod_replay.py（生产代码路径 103 帧回放）
+- D:\导航\scripts\p11_case1_run.sh（case_1 单跑包装，TASK_SPECS 仅平放）
+- D:\导航\AIMemory\m2_runs\m2_1_p11\（case_1 独立会话全部产物）
+- D:\导航\AIMemory\m2_runs\p11_case1_run.log
+
+### 2026-12-08 17:53 | doubao-exec-p0 | FILES_MODIFIED
+- ranger_mini_v3_interfaces/CMakeLists.txt（注册新 msg，既有 .msg 未动）
+- ranger_mini_v3_mission/ranger_mini_v3_mission/{taskmap_io.py,mock_taskmap.py}
+- ranger_mini_v3_mission/config/{target_flat_task.yaml,mock_stack_params.yaml,real_stack_params.yaml}
+- ranger_mini_v3_mission/test/test_taskmap_io.py
+- ranger_mini_v3_targetperception/ranger_mini_v3_targetperception/{fitting.py,node.py,synthetic.py}
+- ranger_mini_v3_targetperception/config/targetperception.yaml
+- ranger_mini_v3_targetperception/test/{test_fitting.py,test_config_consistency.py}
+提交：4212c9c（#11 第二段源码）；2cdbf49（#11 第一段）仍在本地未推送（GitHub 网络超时）。
+
+### 2026-12-08 17:53 | doubao-exec-p0 | WORK_END
+Task: 派工单 #11 第二段（方案 A 落地 + 全量门禁 + case_1 定向复测）
+Status: **partial** —— 代码/单测/全量门禁全绿并已提交；case_1 实跑**未达标**，按门禁停在回报。
+门禁：五包单测 54/75/93/68/8 全绿；参数审计 0 问题（先前 2 条 = mock_taskmap 缺
+support_prior_topic，已在两份 stack yaml 补齐）；受保护包指纹 ddbf574aaccc / 16 未变。
+生产路径回放（103 帧）：5 组先验锁定瞬间/末帧 0.004~0.010 m，首锁 idx=27，无饿死。
+case_1 实跑（m2_1_p11，独立会话，0 Traceback）：
+- 感知锁定 err_pos 0.0069 m / yaw 0.5°（方案 A 生效，锁定偏差 0.004~0.007 m）
+- 三站 truth_pos 0.0514 / 0.0474 / 0.0551（全部 <= 0.08 m）
+- **未达标项**：stations_succeeded 2/3（站 3 FAIL_OUT_OF_TOLERANCE，精对准超时
+  err 0.062 m / 0.273 rad）；true_reach 3/4（节点 2 仅站 3 可达）
+- 站 3 失败根因（几何冲突，非感知）：docking 在站 3 需原地转 0.273 rad，
+  collision_monitor 在 t=38.0s 起持续 PolygonStop（nav2_safe.log），机器人 19 s 不动。
+  站 3 名义位姿 (0.84,0.6626) 距最近角墩外角 (0.36,0.36) 仅 0.5675 m，
+  而 PolygonStop 角点旋转半径 hypot(0.48,0.38)=0.6124 m > 0.5675 m → 原地旋转必触发停车。
+  站 1/2 最近角墩距离 0.703 / 0.830 m > 0.6124 m，故未触发。
+  该冲突此前被 0.12 m 锁定偏差"意外避开"，方案 A 修正中心后暴露。
+- 另注：站 3 精对准前段 yaw 误差由 0.099 增至 0.557（diff_drive 边走边转），加剧原地修正量。
+下一步（待总调度拍板，均在 #11 范围外）：站 3 站位外扩 / PolygonStop 收缩 / 对接先在远端对齐 yaw。
+约束遵守：未触碰受保护包；M2-2~M2-4 维持扣留；未针对单场景写死坐标。
