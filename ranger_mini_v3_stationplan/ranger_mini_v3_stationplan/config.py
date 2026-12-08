@@ -28,6 +28,13 @@ PARAM_DEFAULTS = {
     "reach_r_max": 1.15,
     "reach_z_min": -0.20,
     "reach_z_max": 1.30,
+    # 臂可达**优先余量**：规划时每个节点都要求站位留出该余量（r ∈
+    # [r_min+m, r_max-m]）；只有当某个节点无论如何都排不出有余量站位时，
+    # 才对该节点退回贴边可达（目标级回退），保证覆盖率不掉。
+    # 实测对接锚点误差 0.03~0.055 m：若按 r_max 贴边排站（余量约 1 cm），
+    # 到位后节点会掉出可达域 → 机械臂报够不着 → 触发补站，而补站候选常被
+    # 旋转安全包络 / 占据栅格否决。0 = 关闭（全部贴边可达）。
+    "reach_margin_m": 0.05,
     # 候选采样：距离环（base_link 到目标点）与方位角网格
     "candidate_distances": [0.70, 0.85, 0.95, 1.10],
     "bearing_start_deg": -180.0,
@@ -41,6 +48,12 @@ PARAM_DEFAULTS = {
     "target_keepout_margin": 0.10,
     # 假设值：目标外轮廓（extent）外扩安全间隙作禁入区
     "target_box_clearance": 0.12,
+    # 原地旋转安全包络：对接精对准可能原地转向，碰撞监控停车多边形
+    # （PolygonStop: x∈[-0.45,0.48], y∈[-0.38,0.38]）的外接圆半径
+    # = hypot(0.48, 0.38) = 0.6124 m。站位到障碍物物理外廓的最小距离必须
+    # 大于该半径 + 裕量，否则原地转向会被持续 PolygonStop 卡死。
+    "rotation_clearance_radius": 0.6124,
+    "rotation_clearance_margin": 0.04,
     # 假设值
     "staging_offset": 0.60,
     "tol_xy": 0.08,
@@ -76,6 +89,10 @@ def params_from_mapping(mapping):
         safe_clearance=float(_get(mapping, "safe_clearance")),
         target_keepout_margin=float(_get(mapping, "target_keepout_margin")),
         target_box_clearance=float(_get(mapping, "target_box_clearance")),
+        rotation_clearance_radius=float(
+            _get(mapping, "rotation_clearance_radius")),
+        rotation_clearance_margin=float(
+            _get(mapping, "rotation_clearance_margin")),
     )
     reach = AnnulusReachModel(
         r_min=float(_get(mapping, "reach_r_min")),
@@ -86,6 +103,9 @@ def params_from_mapping(mapping):
         arm_offset_y=float(_get(mapping, "arm_offset_y")),
         arm_offset_z=float(_get(mapping, "arm_offset_z")),
     )
+    reach_margin = float(_get(mapping, "reach_margin_m"))
+    if reach_margin < 0.0:
+        raise ValueError("reach_margin_m 不能为负")
     params = PlanParams(
         candidate=candidate,
         tol_xy=float(_get(mapping, "tol_xy")),
@@ -96,5 +116,6 @@ def params_from_mapping(mapping):
         tol_margin_ratio=float(_get(mapping, "tol_margin_ratio")),
         tol_xy_min=float(_get(mapping, "tol_xy_min")),
         tol_yaw_min=float(_get(mapping, "tol_yaw_min")),
+        reach_margin_m=reach_margin,
     )
     return reach, params

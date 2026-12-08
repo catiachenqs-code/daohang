@@ -10,7 +10,8 @@ import math
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
-from .geometry import Pose2D, back_off, normalize_angle, obb_overlaps
+from .geometry import (Pose2D, back_off, normalize_angle, obb_overlaps,
+                       point_to_obb_distance)
 from .reach import ReachModel
 
 
@@ -65,12 +66,23 @@ class CandidateParams:
     target_keepout_margin: float = 0.10
     # 目标外包络禁入区（针对平放网片等悬空目标，在 extent 外扩该安全间隙）。【假设值】
     target_box_clearance: float = 0.12
+    # 原地旋转安全包络：对接精对准阶段车体可能原地转向，而碰撞监控的停车多边形
+    # （PolygonStop）比 footprint 更大且随朝向扫出一整个外接圆。若站位离障碍物
+    # 物理外廓小于该外接圆半径，机器人会在精对准途中被持续 PolygonStop 卡死。
+    # 该半径应 >= 碰撞监控停车多边形的外接圆半径；0 = 关闭该检查（退回旧行为）。
+    rotation_clearance_radius: float = 0.0
+    # 在 rotation_clearance_radius 之上再加的安全裕量，米。
+    rotation_clearance_margin: float = 0.0
 
     def __post_init__(self):
         if self.target_keepout_margin < 0.0:
             raise ValueError("target_keepout_margin 不能为负")
         if self.target_box_clearance < 0.0:
             raise ValueError("target_box_clearance 不能为负")
+        if self.rotation_clearance_radius < 0.0:
+            raise ValueError("rotation_clearance_radius 不能为负")
+        if self.rotation_clearance_margin < 0.0:
+            raise ValueError("rotation_clearance_margin 不能为负")
         if not self.distances:
             raise ValueError("candidate_distances 不能为空")
         if any(d <= 0.0 for d in self.distances):
@@ -107,6 +119,22 @@ def _covers_any_target(pose, targets, params):
     return False
 
 
+def _rotation_sweep_violates(pose, targets, keepout_box, need):
+    """原地旋转外接圆（半径 need）是否扫进禁入区或任一目标节点。
+
+    站位/预备位姿的车体朝向可能原地改变（对接精对准），因此按**外接圆**而不是
+    某个朝向下的矩形来判定，保证 360° 原地旋转都不触碰障碍物物理外廓。
+    """
+    if keepout_box is not None:
+        bpose, bhl, bhw = keepout_box
+        if point_to_obb_distance(pose.x, pose.y, bpose, bhl, bhw) < need:
+            return True
+    for t in targets:
+        if math.hypot(t.x - pose.x, t.y - pose.y) < need:
+            return True
+    return False
+
+
 def generate_candidates(targets, reach_model: ReachModel,
                         params: CandidateParams,
                         occupancy: Optional[object] = None,
@@ -120,9 +148,13 @@ def generate_candidates(targets, reach_model: ReachModel,
     targets = tuple(targets)
     result = []
     keepout_box = None
+    outline_box = None
     if target_obb is not None:
         box_pose, box_hx, box_hy = target_obb
         if box_hx > 0.0 or box_hy > 0.0:
+            # 物理外廓（extent 原值）：原地旋转外接圆按它度量，
+            # 避免把 target_box_clearance 再叠一次导致过度约束。
+            outline_box = (box_pose, float(box_hx), float(box_hy))
             keepout_box = (
                 box_pose,
                 float(box_hx) + params.target_box_clearance,
@@ -155,6 +187,16 @@ def generate_candidates(targets, reach_model: ReachModel,
                             or obb_overlaps(staging_pose, params.half_length,
                                             params.half_width, bpose, bhl, bhw)):
                         continue
+
+                # 原地旋转安全包络：站位与预备位姿都必须让外接圆避开目标物理外廓/节点。
+                rotation_need = (float(params.rotation_clearance_radius)
+                                 + float(params.rotation_clearance_margin))
+                if rotation_need > 0.0 and (
+                        _rotation_sweep_violates(pose, targets, outline_box,
+                                                 rotation_need)
+                        or _rotation_sweep_violates(staging_pose, targets,
+                                                    outline_box, rotation_need)):
+                    continue
 
                 if occupancy is not None:
                     if not occupancy.is_free_footprint(

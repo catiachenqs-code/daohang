@@ -1,0 +1,158 @@
+[INFO] [1796727603.409341731] [docking_node]: docking_node 就绪：action=/dock_to_station cmd_vel=/cmd_vel_raw tf=target->base_link relative_pose=/docking/relative_pose lateral_enabled=False
+[INFO] [1796727642.374388910] [docking_node]: 对接 t=11.8s phase=2 err=0.000m/0.000rad mode=idle cmd=(0.000,0.000,0.000) src=- nf=0 dp=inf dy=inf why=无可用来源（tf: 有效帧不足 1/8；relative: 窗口内无观测） 位姿估计丢失，停车等待
+[INFO] [1796727643.388094206] [docking_node]: 对接 t=12.2s phase=2 err=0.558m/0.036rad mode=idle cmd=(0.000,0.000,0.000) src=fused nf=20 dp=0.001 dy=0.001 停稳 0.23/0.50s
+[INFO] [1796727644.388809568] [docking_node]: 对接 t=12.6s phase=3 err=0.558m/0.034rad mode=diff_turn cmd=(0.000,0.000,0.100) src=fused nf=23 dp=0.001 dy=0.001 粗接近 0.558 m
+[INFO] [1796727645.392093398] [docking_node]: 对接 t=13.0s phase=3 err=0.561m/0.006rad mode=diff_turn cmd=(0.000,0.000,0.300) src=fused nf=25 dp=0.001 dy=0.001 粗接近 0.561 m
+[INFO] [1796727646.399498846] [docking_node]: 对接 t=13.4s phase=3 err=0.569m/0.089rad mode=diff_drive cmd=(0.081,0.000,0.300) src=fused nf=23 dp=0.001 dy=0.001 粗接近 0.569 m
+[INFO] [1796727647.412732657] [docking_node]: 对接 t=13.8s phase=3 err=0.563m/0.198rad mode=diff_drive cmd=(0.184,0.000,0.196) src=fused nf=26 dp=0.001 dy=0.001 粗接近 0.563 m
+[INFO] [1796727648.433788589] [docking_node]: 对接 t=14.2s phase=3 err=0.506m/0.296rad mode=diff_drive cmd=(0.200,0.000,0.039) src=fused nf=27 dp=0.001 dy=0.001 粗接近 0.506 m
+[INFO] [1796727649.475182132] [docking_node]: 对接 t=14.6s phase=3 err=0.443m/0.326rad mode=diff_drive cmd=(0.200,0.000,-0.057) src=fused nf=25 dp=0.001 dy=0.001 粗接近 0.443 m
+[INFO] [1796727650.520133239] [docking_node]: 对接 t=14.9s phase=3 err=0.365m/0.306rad mode=diff_drive cmd=(0.200,0.000,-0.081) src=fused nf=25 dp=0.001 dy=0.001 粗接近 0.365 m
+[INFO] [1796727651.521415695] [docking_node]: 对接 t=15.3s phase=3 err=0.302m/0.275rad mode=diff_drive cmd=(0.200,0.000,-0.068) src=fused nf=28 dp=0.001 dy=0.001 粗接近 0.302 m
+[INFO] [1796727652.547783771] [docking_node]: 对接 t=15.7s phase=4 err=0.245m/0.248rad mode=diff_drive cmd=(0.050,0.000,-0.046) src=fused nf=26 dp=0.001 dy=0.001 精对准 0.245 m / 0.248 rad
+[INFO] [1796727653.554008772] [docking_node]: 对接 t=16.1s phase=4 err=0.226m/0.223rad mode=diff_drive cmd=(0.050,0.000,-0.088) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.226 m / 0.223 rad
+[INFO] [1796727654.596693640] [docking_node]: 对接 t=16.5s phase=4 err=0.207m/0.195rad mode=diff_drive cmd=(0.050,0.000,-0.163) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.207 m / 0.195 rad
+[INFO] [1796727655.630525997] [docking_node]: 对接 t=16.9s phase=4 err=0.208m/0.172rad mode=diff_drive cmd=(0.050,0.000,-0.174) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.208 m / 0.172 rad
+[INFO] [1796727656.643056896] [docking_node]: 对接 t=17.3s phase=4 err=0.193m/0.146rad mode=diff_drive cmd=(0.050,0.000,-0.125) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.193 m / 0.146 rad
+[INFO] [1796727657.663092949] [docking_node]: 对接 t=17.7s phase=4 err=0.176m/0.107rad mode=diff_drive cmd=(0.050,0.000,-0.126) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.176 m / 0.107 rad
+[INFO] [1796727658.735942656] [docking_node]: 对接 t=18.1s phase=4 err=0.157m/0.055rad mode=diff_drive cmd=(0.050,0.000,-0.054) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.157 m / 0.055 rad
+[INFO] [1796727659.735812024] [docking_node]: 对接 t=18.5s phase=4 err=0.135m/0.024rad mode=diff_drive cmd=(0.050,0.000,0.135) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.135 m / 0.024 rad
+[INFO] [1796727660.750059488] [docking_node]: 对接 t=18.9s phase=4 err=0.096m/0.022rad mode=diff_drive cmd=(0.050,0.000,0.300) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.096 m / 0.022 rad
+[INFO] [1796727661.817185008] [docking_node]: 对接 t=19.4s phase=5 err=0.061m/0.112rad mode=diff_drive cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 保持校验 0.15/2.00s
+[INFO] [1796727662.818263489] [docking_node]: 对接 t=19.8s phase=4 err=0.057m/0.174rad mode=diff_align cmd=(0.000,0.000,-0.004) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.057 m / 0.174 rad
+[INFO] [1796727663.851004100] [docking_node]: 对接 t=20.1s phase=4 err=0.062m/0.193rad mode=diff_align cmd=(0.000,0.000,-0.213) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.062 m / 0.193 rad
+[INFO] [1796727664.881650449] [docking_node]: 对接 t=20.6s phase=4 err=0.069m/0.130rad mode=diff_align cmd=(0.000,0.000,-0.195) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.069 m / 0.130 rad
+[INFO] [1796727665.886507784] [docking_node]: 对接 t=21.0s phase=4 err=0.075m/0.035rad mode=diff_align cmd=(0.000,0.000,-0.052) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.075 m / 0.035 rad
+[INFO] [1796727666.903219708] [docking_node]: 对接 t=21.4s phase=4 err=0.080m/0.002rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.080 m / 0.002 rad
+[INFO] [1796727667.902535601] [docking_node]: 对接 t=21.8s phase=4 err=0.081m/0.006rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.081 m / 0.006 rad
+[INFO] [1796727668.949020297] [docking_node]: 对接 t=22.2s phase=4 err=0.083m/0.005rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.083 m / 0.005 rad
+[INFO] [1796727669.947815055] [docking_node]: 对接 t=22.6s phase=4 err=0.083m/0.004rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.083 m / 0.004 rad
+[INFO] [1796727670.977781565] [docking_node]: 对接 t=23.0s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727671.990885167] [docking_node]: 对接 t=23.4s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727672.991882957] [docking_node]: 对接 t=23.8s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=21 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727674.014306080] [docking_node]: 对接 t=24.3s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727675.036321341] [docking_node]: 对接 t=24.7s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727676.037333929] [docking_node]: 对接 t=25.1s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727677.082266461] [docking_node]: 对接 t=25.5s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=26 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727678.134604700] [docking_node]: 对接 t=25.9s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727679.165544518] [docking_node]: 对接 t=26.3s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727680.202591029] [docking_node]: 对接 t=26.8s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727681.252853096] [docking_node]: 对接 t=27.2s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727682.278188009] [docking_node]: 对接 t=27.6s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727683.319512061] [docking_node]: 对接 t=28.1s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727684.327557519] [docking_node]: 对接 t=28.4s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727685.355372828] [docking_node]: 对接 t=28.9s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727686.360327431] [docking_node]: 对接 t=29.3s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727687.396506974] [docking_node]: 对接 t=29.7s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727688.442137275] [docking_node]: 对接 t=30.1s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727689.451897184] [docking_node]: 对接 t=30.4s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=30 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727690.483516357] [docking_node]: 对接 t=30.9s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727691.535087227] [docking_node]: 对接 t=31.3s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727692.571731522] [docking_node]: 对接 t=31.7s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727693.621219398] [docking_node]: 对接 t=32.1s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727694.642869642] [docking_node]: 对接 t=32.5s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727695.656495709] [docking_node]: 对接 t=32.9s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727696.691838873] [docking_node]: 对接 t=33.3s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727697.727592943] [docking_node]: 对接 t=33.8s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727698.767087764] [docking_node]: 对接 t=34.2s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727699.775811086] [docking_node]: 对接 t=34.6s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727700.842139370] [docking_node]: 对接 t=35.0s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727701.872392978] [docking_node]: 对接 t=35.4s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727702.916371347] [docking_node]: 对接 t=35.9s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727703.937870533] [docking_node]: 对接 t=36.3s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727704.974881481] [docking_node]: 对接 t=36.7s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727705.978871202] [docking_node]: 对接 t=37.1s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727706.990842304] [docking_node]: 对接 t=37.5s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727708.030093940] [docking_node]: 对接 t=37.9s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727709.060670391] [docking_node]: 对接 t=38.4s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727710.058667724] [docking_node]: 对接 t=38.7s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=28 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727711.080481814] [docking_node]: 对接 t=39.2s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727712.122062212] [docking_node]: 对接 t=39.6s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727713.163601456] [docking_node]: 对接 t=40.0s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727714.172932751] [docking_node]: 对接 t=40.4s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727715.209629442] [docking_node]: 对接 t=40.8s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727716.220680065] [docking_node]: 对接 t=41.2s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727717.236049017] [docking_node]: 对接 t=41.7s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727718.285667031] [docking_node]: 对接 t=42.1s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727719.313609263] [docking_node]: 对接 t=42.5s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727720.355877291] [docking_node]: 对接 t=42.9s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727721.400778264] [docking_node]: 对接 t=43.3s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727722.423562028] [docking_node]: 对接 t=43.7s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=26 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727723.451181352] [docking_node]: 对接 t=44.1s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727724.503971114] [docking_node]: 对接 t=44.6s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727725.539599351] [docking_node]: 对接 t=45.0s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727726.553959200] [docking_node]: 对接 t=45.4s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727727.568618838] [docking_node]: 对接 t=45.8s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727728.567660950] [docking_node]: 对接 t=46.2s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727729.603117719] [docking_node]: 对接 t=46.6s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727730.608217316] [docking_node]: 对接 t=47.0s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=27 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727731.622711399] [docking_node]: 对接 t=47.4s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727732.660927070] [docking_node]: 对接 t=47.9s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727733.652374646] [docking_node]: 对接 t=48.2s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727734.664396109] [docking_node]: 对接 t=48.7s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727735.687263281] [docking_node]: 对接 t=49.1s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[INFO] [1796727736.718168750] [docking_node]: 对接 t=49.5s phase=4 err=0.084m/0.003rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 精对准 0.084 m / 0.003 rad
+[WARN] [1796727776.969362604] [docking_node]: 相对位姿方差过大被丢弃：var_xy=0.0005 var_yaw=0.0476
+[INFO] [1796727776.971979624] [docking_node]: 对接 t=14.8s phase=2 err=0.000m/0.000rad mode=idle cmd=(0.000,0.000,0.000) src=- nf=0 dp=inf dy=inf why=无可用来源（tf: 有效帧不足 1/8；relative: 窗口内无观测） 位姿估计丢失，停车等待
+[INFO] [1796727777.985009658] [docking_node]: 对接 t=15.1s phase=2 err=0.406m/0.237rad mode=idle cmd=(0.000,0.000,0.000) src=fused nf=20 dp=0.001 dy=0.001 停稳 0.21/0.50s
+[INFO] [1796727779.016887175] [docking_node]: 对接 t=15.6s phase=3 err=0.406m/0.238rad mode=diff_drive cmd=(0.035,0.000,0.067) src=fused nf=23 dp=0.001 dy=0.001 粗接近 0.406 m
+[INFO] [1796727780.057762379] [docking_node]: 对接 t=15.9s phase=3 err=0.391m/0.234rad mode=diff_drive cmd=(0.155,0.000,0.089) src=fused nf=26 dp=0.001 dy=0.001 粗接近 0.391 m
+[INFO] [1796727781.099225368] [docking_node]: 对接 t=16.4s phase=3 err=0.338m/0.194rad mode=diff_drive cmd=(0.200,0.000,0.052) src=fused nf=22 dp=0.001 dy=0.001 粗接近 0.338 m
+[INFO] [1796727782.104532545] [docking_node]: 对接 t=16.8s phase=4 err=0.257m/0.163rad mode=diff_drive cmd=(0.050,0.000,-0.003) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.257 m / 0.163 rad
+[INFO] [1796727783.132072256] [docking_node]: 对接 t=17.2s phase=4 err=0.229m/0.158rad mode=diff_drive cmd=(0.050,0.000,-0.021) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.229 m / 0.158 rad
+[INFO] [1796727784.139668234] [docking_node]: 对接 t=17.6s phase=4 err=0.208m/0.163rad mode=diff_drive cmd=(0.050,0.000,-0.020) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.208 m / 0.163 rad
+[INFO] [1796727785.162607657] [docking_node]: 对接 t=18.1s phase=4 err=0.187m/0.171rad mode=diff_drive cmd=(0.050,0.000,-0.007) src=fused nf=22 dp=0.001 dy=0.001 精对准 0.187 m / 0.171 rad
+[INFO] [1796727786.167586345] [docking_node]: 对接 t=18.4s phase=4 err=0.171m/0.175rad mode=diff_drive cmd=(0.050,0.000,0.027) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.171 m / 0.175 rad
+[INFO] [1796727787.177314148] [docking_node]: 对接 t=18.8s phase=4 err=0.160m/0.169rad mode=diff_drive cmd=(0.050,0.000,0.028) src=fused nf=25 dp=0.001 dy=0.001 精对准 0.160 m / 0.169 rad
+[INFO] [1796727788.226843892] [docking_node]: 对接 t=19.3s phase=4 err=0.144m/0.158rad mode=diff_drive cmd=(0.050,0.000,0.012) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.144 m / 0.158 rad
+[INFO] [1796727789.282984941] [docking_node]: 对接 t=19.7s phase=4 err=0.121m/0.152rad mode=diff_drive cmd=(0.050,0.000,-0.015) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.121 m / 0.152 rad
+[INFO] [1796727790.327953417] [docking_node]: 对接 t=20.1s phase=4 err=0.099m/0.155rad mode=diff_drive cmd=(0.050,0.000,-0.064) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.099 m / 0.155 rad
+[INFO] [1796727791.322985788] [docking_node]: 对接 t=20.5s phase=4 err=0.072m/0.169rad mode=diff_drive cmd=(0.050,0.000,-0.073) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.072 m / 0.169 rad
+[INFO] [1796727792.345139114] [docking_node]: 对接 t=20.9s phase=4 err=0.048m/0.191rad mode=diff_align cmd=(0.000,0.000,0.135) src=fused nf=23 dp=0.001 dy=0.001 精对准 0.048 m / 0.191 rad
+[INFO] [1796727793.390465869] [docking_node]: 对接 t=21.3s phase=4 err=0.047m/0.181rad mode=diff_align cmd=(0.000,0.000,0.284) src=fused nf=26 dp=0.001 dy=0.001 精对准 0.047 m / 0.181 rad
+[INFO] [1796727794.415970509] [docking_node]: 对接 t=21.8s phase=5 err=0.041m/0.063rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 保持校验 0.03/2.00s
+[INFO] [1796727795.474501459] [docking_node]: 对接 t=22.2s phase=5 err=0.034m/0.005rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 保持校验 0.41/2.00s
+[INFO] [1796727796.517653465] [docking_node]: 对接 t=22.6s phase=5 err=0.033m/0.010rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=23 dp=0.001 dy=0.001 保持校验 0.83/2.00s
+[INFO] [1796727797.547941371] [docking_node]: 对接 t=23.1s phase=5 err=0.034m/0.013rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=22 dp=0.001 dy=0.001 保持校验 1.25/2.00s
+[INFO] [1796727798.568511696] [docking_node]: 对接 t=23.4s phase=5 err=0.034m/0.014rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=24 dp=0.001 dy=0.001 保持校验 1.63/2.00s
+[WARN] [1796727799.618901335] [docking_node]: 收到 /arm/stowed=False，立即零速联锁
+[INFO] [1796727949.815885997] [docking_node]: 对接 t=11.0s phase=2 err=0.546m/0.253rad mode=idle cmd=(0.000,0.000,0.000) src=odom_locked nf=1 dp=0.020 dy=0.020 收集估计 1/5
+[INFO] [1796727950.835964604] [docking_node]: 对接 t=11.1s phase=2 err=0.548m/0.231rad mode=idle cmd=(0.000,0.000,0.000) src=fused nf=20 dp=0.001 dy=0.001 停稳 0.14/0.50s
+[INFO] [1796727951.890891416] [docking_node]: 对接 t=11.5s phase=2 err=0.548m/0.231rad mode=idle cmd=(0.000,0.000,0.000) src=fused nf=39 dp=0.001 dy=0.001 停稳 0.48/0.50s
+[INFO] [1796727952.957863779] [docking_node]: 对接 t=11.6s phase=3 err=0.551m/0.232rad mode=diff_drive cmd=(0.044,0.000,0.040) src=fused nf=39 dp=0.001 dy=0.001 粗接近 0.551 m
+[INFO] [1796727953.957418972] [docking_node]: 对接 t=12.0s phase=3 err=0.549m/0.233rad mode=diff_drive cmd=(0.151,0.000,0.050) src=fused nf=37 dp=0.001 dy=0.001 粗接近 0.549 m
+[INFO] [1796727954.982617424] [docking_node]: 对接 t=12.1s phase=3 err=0.525m/0.235rad mode=diff_drive cmd=(0.200,0.000,0.060) src=fused nf=37 dp=0.001 dy=0.001 粗接近 0.525 m
+[INFO] [1796727956.019918273] [docking_node]: 对接 t=12.5s phase=3 err=0.512m/0.245rad mode=diff_drive cmd=(0.200,0.000,0.034) src=fused nf=37 dp=0.001 dy=0.001 粗接近 0.512 m
+[INFO] [1796727957.057515084] [docking_node]: 对接 t=12.7s phase=3 err=0.442m/0.259rad mode=diff_drive cmd=(0.200,0.000,0.012) src=fused nf=37 dp=0.001 dy=0.001 粗接近 0.442 m
+[INFO] [1796727958.108947735] [docking_node]: 对接 t=13.0s phase=3 err=0.413m/0.269rad mode=diff_drive cmd=(0.200,0.000,-0.005) src=fused nf=39 dp=0.001 dy=0.001 粗接近 0.413 m
+[INFO] [1796727959.133068537] [docking_node]: 对接 t=13.1s phase=3 err=0.358m/0.275rad mode=diff_drive cmd=(0.200,0.000,-0.015) src=fused nf=39 dp=0.001 dy=0.001 粗接近 0.358 m
+[INFO] [1796727960.173849715] [docking_node]: 对接 t=13.5s phase=3 err=0.328m/0.277rad mode=diff_drive cmd=(0.200,0.000,-0.020) src=fused nf=38 dp=0.001 dy=0.001 粗接近 0.328 m
+[INFO] [1796727961.207203709] [docking_node]: 对接 t=13.7s phase=4 err=0.257m/0.276rad mode=diff_drive cmd=(0.050,0.000,-0.023) src=fused nf=38 dp=0.001 dy=0.001 精对准 0.257 m / 0.276 rad
+[INFO] [1796727962.253512815] [docking_node]: 对接 t=14.0s phase=4 err=0.243m/0.274rad mode=diff_drive cmd=(0.050,0.000,-0.023) src=fused nf=41 dp=0.001 dy=0.001 精对准 0.243 m / 0.274 rad
+[INFO] [1796727963.294511910] [docking_node]: 对接 t=14.2s phase=4 err=0.223m/0.270rad mode=diff_drive cmd=(0.050,0.000,-0.029) src=fused nf=37 dp=0.001 dy=0.001 精对准 0.223 m / 0.270 rad
+[INFO] [1796727964.317284955] [docking_node]: 对接 t=14.5s phase=4 err=0.216m/0.262rad mode=diff_drive cmd=(0.050,0.000,-0.040) src=fused nf=41 dp=0.001 dy=0.001 精对准 0.216 m / 0.262 rad
+[INFO] [1796727965.362757360] [docking_node]: 对接 t=14.7s phase=4 err=0.201m/0.254rad mode=diff_drive cmd=(0.050,0.000,-0.014) src=fused nf=38 dp=0.001 dy=0.001 精对准 0.201 m / 0.254 rad
+[INFO] [1796727966.389025506] [docking_node]: 对接 t=14.9s phase=4 err=0.193m/0.248rad mode=diff_drive cmd=(0.050,0.000,-0.049) src=fused nf=46 dp=0.001 dy=0.001 精对准 0.193 m / 0.248 rad
+[INFO] [1796727967.419529087] [docking_node]: 对接 t=15.2s phase=4 err=0.181m/0.243rad mode=diff_drive cmd=(0.050,0.000,-0.008) src=fused nf=40 dp=0.001 dy=0.001 精对准 0.181 m / 0.243 rad
+[INFO] [1796727968.436526274] [docking_node]: 对接 t=15.4s phase=4 err=0.172m/0.237rad mode=diff_drive cmd=(0.050,0.000,0.023) src=fused nf=46 dp=0.001 dy=0.001 精对准 0.172 m / 0.237 rad
+[INFO] [1796727969.437598546] [docking_node]: 对接 t=15.7s phase=4 err=0.159m/0.228rad mode=diff_drive cmd=(0.050,0.000,-0.029) src=fused nf=39 dp=0.001 dy=0.001 精对准 0.159 m / 0.228 rad
+[INFO] [1796727970.471262606] [docking_node]: 对接 t=15.9s phase=4 err=0.145m/0.226rad mode=diff_drive cmd=(0.050,0.000,-0.021) src=fused nf=45 dp=0.001 dy=0.001 精对准 0.145 m / 0.226 rad
+[INFO] [1796727971.507706295] [docking_node]: 对接 t=16.2s phase=4 err=0.135m/0.223rad mode=diff_drive cmd=(0.050,0.000,0.013) src=fused nf=39 dp=0.001 dy=0.001 精对准 0.135 m / 0.223 rad
+[INFO] [1796727972.546555189] [docking_node]: 对接 t=16.4s phase=4 err=0.127m/0.219rad mode=diff_drive cmd=(0.050,0.000,0.011) src=fused nf=44 dp=0.001 dy=0.001 精对准 0.127 m / 0.219 rad
+[INFO] [1796727973.566213303] [docking_node]: 对接 t=16.7s phase=4 err=0.111m/0.217rad mode=diff_drive cmd=(0.050,0.000,-0.002) src=fused nf=39 dp=0.001 dy=0.001 精对准 0.111 m / 0.217 rad
+[INFO] [1796727974.571810264] [docking_node]: 对接 t=16.9s phase=4 err=0.099m/0.219rad mode=diff_drive cmd=(0.050,0.000,0.005) src=fused nf=43 dp=0.001 dy=0.001 精对准 0.099 m / 0.219 rad
+[INFO] [1796727975.606084193] [docking_node]: 对接 t=17.2s phase=4 err=0.085m/0.222rad mode=diff_drive cmd=(0.050,0.000,0.044) src=fused nf=38 dp=0.001 dy=0.001 精对准 0.085 m / 0.222 rad
+[INFO] [1796727976.623652517] [docking_node]: 对接 t=17.4s phase=4 err=0.075m/0.231rad mode=diff_drive cmd=(0.050,0.000,0.117) src=fused nf=42 dp=0.001 dy=0.001 精对准 0.075 m / 0.231 rad
+[INFO] [1796727977.653106301] [docking_node]: 对接 t=17.7s phase=4 err=0.057m/0.249rad mode=diff_align cmd=(0.000,0.000,0.077) src=fused nf=38 dp=0.001 dy=0.001 精对准 0.057 m / 0.249 rad
+[INFO] [1796727978.667104158] [docking_node]: 对接 t=17.9s phase=4 err=0.043m/0.255rad mode=diff_align cmd=(0.000,0.000,-0.059) src=fused nf=43 dp=0.001 dy=0.001 精对准 0.043 m / 0.255 rad
+[INFO] [1796727979.672265411] [docking_node]: 对接 t=18.2s phase=4 err=0.020m/0.245rad mode=diff_align cmd=(0.000,0.000,-0.244) src=fused nf=37 dp=0.001 dy=0.001 精对准 0.020 m / 0.245 rad
+[INFO] [1796727980.702864295] [docking_node]: 对接 t=18.4s phase=4 err=0.017m/0.209rad mode=diff_align cmd=(0.000,0.000,-0.300) src=fused nf=42 dp=0.001 dy=0.001 精对准 0.017 m / 0.209 rad
+[INFO] [1796727981.763142116] [docking_node]: 对接 t=18.7s phase=4 err=0.021m/0.146rad mode=diff_align cmd=(0.000,0.000,-0.219) src=fused nf=39 dp=0.001 dy=0.001 精对准 0.021 m / 0.146 rad
+[INFO] [1796727982.785679231] [docking_node]: 对接 t=18.9s phase=5 err=0.022m/0.067rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=33 dp=0.001 dy=0.001 进入保持校验
+[INFO] [1796727983.790111372] [docking_node]: 对接 t=19.3s phase=5 err=0.021m/0.001rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=32 dp=0.001 dy=0.001 保持校验 0.37/2.00s
+[INFO] [1796727984.823403942] [docking_node]: 对接 t=19.6s phase=5 err=0.020m/0.036rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=32 dp=0.001 dy=0.001 保持校验 0.68/2.00s
+[INFO] [1796727985.891054098] [docking_node]: 对接 t=19.9s phase=5 err=0.021m/0.041rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=32 dp=0.001 dy=0.001 保持校验 0.96/2.00s
+[INFO] [1796727986.895992766] [docking_node]: 对接 t=20.2s phase=5 err=0.022m/0.041rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=31 dp=0.001 dy=0.001 保持校验 1.28/2.00s
+[INFO] [1796727987.914922733] [docking_node]: 对接 t=20.5s phase=5 err=0.022m/0.041rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=30 dp=0.001 dy=0.001 保持校验 1.57/2.00s
+[INFO] [1796727988.962929694] [docking_node]: 对接 t=20.8s phase=5 err=0.022m/0.041rad mode=diff_align cmd=(0.000,0.000,0.000) src=fused nf=29 dp=0.001 dy=0.001 保持校验 1.89/2.00s
+[WARN] [1796727989.494174861] [docking_node]: 收到 /arm/stowed=False，立即零速联锁

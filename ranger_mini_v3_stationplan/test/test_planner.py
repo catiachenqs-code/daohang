@@ -43,9 +43,10 @@ def set_cell(grid, x, y, value=100):
 def test_coverage_matrix():
     targets = [Target(1, 2.0, 0.0, 0.6), Target(2, 2.0, 1.0, 0.6)]
     candidates = [cand(1.0, 0.0), cand(5.0, 0.0)]
-    matrix = build_coverage(candidates, targets, MODEL)
+    matrix, required = build_coverage(candidates, targets, MODEL)
     # 候选 (1,0)：臂基座 (1.25,0)，到目标1 r=0.75（可达），到目标2 r=1.25（不可达）
     assert matrix == [[True, False], [False, False]]
+    assert required == [0.0, 0.0]
 
 
 def test_greedy_set_cover():

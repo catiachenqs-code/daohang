@@ -29,6 +29,15 @@ stationplan_node:
     reach_z_min: -0.20
     reach_z_max: 1.30
 
+    # 臂可达安全余量（派工单 #12 收口项）。
+    # 规划时把可达环向内收缩该值：只有 r ∈ [r_min+m, r_max-m] 的站位才算覆盖。
+    # 实测对接锚点误差 0.03~0.055 m；若按 r_max=1.15 贴边排站（余量仅约 1 cm），
+    # 到位后节点会掉出可达域 → 机械臂报"够不着"→ 触发补站，而补站候选常被
+    # 旋转安全包络 / 占据栅格否决，最终 plan_stations_failed。
+    # 离线仿真（scripts/_sim_plan_arm.py）：m=0 时锚点误差 0.05 m 仅 5/8 方向 4/4，
+    # m=0.05 时 0.03/0.05/0.08 m 均 8/8 方向 4/4。0 = 关闭（贴边可达）。
+    reach_margin_m: 0.05
+
     # 候选站位采样：base_link 到目标点的距离环 × 方位角网格。
     # 【假设值】距离环与方位步长未做实验标定。
     candidate_distances: [0.70, 0.85, 0.95, 1.10]
@@ -48,6 +57,18 @@ stationplan_node:
     target_keepout_margin: 0.10
     # 目标外轮廓（extent）外扩安全间隙作为禁入区，防机械臂/底盘撞到悬空平放网片边缘。【假设值】
     target_box_clearance: 0.12
+
+    # 原地旋转安全包络（派工单 #12 路线 1）。
+    # 对接精对准阶段车体可能原地转向，而碰撞监控的停车多边形 PolygonStop
+    # （ranger_mini_v3_sim_ext/config/collision_monitor_params.yaml：
+    #  x∈[-0.45,0.48], y∈[-0.38,0.38]）比本文件 footprint（0.40×0.35）更大，
+    # 且随朝向扫出整个外接圆 hypot(0.48, 0.38) = 0.6124 m。
+    # 站位/预备位姿到禁入区（extent 外扩 target_box_clearance）与任一节点的
+    # 最小距离必须 >= rotation_clearance_radius + rotation_clearance_margin，
+    # 从几何上保证原地 360° 旋转不会触发 PolygonStop。
+    # 0 = 关闭该检查（退回旧行为，会排出 0.5675 m 这类被停障卡死的站位）。
+    rotation_clearance_radius: 0.6124
+    rotation_clearance_margin: 0.04
 
     # staging pose 沿车头反方向后退距离。【假设值】
     staging_offset: 0.60

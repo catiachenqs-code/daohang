@@ -6,7 +6,11 @@ destination:
   x: 0.0
   y: 0.0
   yaw: 0.0
-extent: [0.58, 0.58, 0.52]
+# extent = 目标**物理外廓**包围盒（含 4 个角墩外表面 ±0.36 m，即 0.72x0.72 m），
+# 供 stationplan 的禁入区与"原地旋转安全包络"使用（派工单 #12 路线 1）。
+# 网片本体仍是 0.58x0.58（见 target_prior.size 与 support_prior.inner_half），
+# 节点坐标与 pitch 不变。
+extent: [0.72, 0.72, 0.52]
 pitch_x: 0.29
 pitch_y: 0.29
 nodes:

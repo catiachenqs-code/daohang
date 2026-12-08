@@ -47,6 +47,13 @@ class PlanParams:
     tol_margin_ratio: float = 0.50
     tol_xy_min: float = 0.02
     tol_yaw_min: float = 0.03
+    # 臂可达优先余量：每个节点都要求站位留出该余量；某节点若排不出有余量
+    # 站位，则对该节点退回贴边可达（目标级回退），保证覆盖率不掉。0 = 关闭。
+    reach_margin_m: float = 0.0
+
+    def __post_init__(self):
+        if self.reach_margin_m < 0.0:
+            raise ValueError("reach_margin_m 不能为负")
 
 
 def derive_station_tolerance(station_pose: Pose2D, covered_targets,
@@ -157,15 +164,29 @@ class PlanResult:
     strategy: str = STRATEGY_NAME
 
 
-def build_coverage(candidates, targets, reach_model: ReachModel):
-    """覆盖矩阵 matrix[i][j]：候选 i 是否覆盖目标 j（臂可达）。"""
-    matrix = []
-    for cand in candidates:
-        row = []
-        for target in targets:
-            row.append(reach_model.check(cand.pose, target.xyz).reachable)
-        matrix.append(row)
-    return matrix
+def build_coverage(candidates, targets, reach_model: ReachModel,
+                   margin: float = 0.0):
+    """覆盖矩阵 matrix[i][j]：候选 i 是否覆盖目标 j（臂可达）。
+
+    ``margin`` > 0 时还要求余量 >= margin，余量不足的候选不计入覆盖。但这是
+    **目标级**要求：若某个目标在所有候选里的最好余量都达不到 margin（几何上
+    排不出有余量站位），该目标退回贴边可达（要求 0），避免覆盖率下降。
+    返回 (matrix, required_margins)。
+    """
+    plain = [[reach_model.check(cand.pose, target.xyz) for target in targets]
+             for cand in candidates]
+    required = [0.0] * len(targets)
+    if margin > 0.0:
+        for j in range(len(targets)):
+            best = max((row[j].margin for row in plain if row[j].reachable),
+                       default=-math.inf)
+            required[j] = margin if best >= margin else 0.0
+    matrix = [
+        [row[j].reachable and row[j].margin >= required[j] - 1e-9
+         for j in range(len(targets))]
+        for row in plain
+    ]
+    return matrix, required
 
 
 def path_length(start, poses):
@@ -314,7 +335,8 @@ def plan_stations(task: TaskSpec, robot_pose: Pose2D,
             task,
             "目的地不可达：没有候选站位同时满足臂可达与 footprint 空闲")
 
-    matrix = build_coverage(candidates, targets, reach_model)
+    matrix, _required = build_coverage(
+        candidates, targets, reach_model, margin=params.reach_margin_m)
     target_covered = [any(row[j] for row in matrix) for j in range(total)]
     if not any(target_covered):
         return _failure(

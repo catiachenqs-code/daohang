@@ -74,6 +74,23 @@ def back_off(pose, offset):
     )
 
 
+def point_to_obb_distance(px, py, box_pose, half_l, half_w):
+    """点 (px, py) 到有向矩形（OBB）的**有符号**距离：矩形内部为负。
+
+    外部返回到最近边/角的欧氏距离；内部返回到最近边的负距离。
+    用于"原地旋转外接圆不得扫进禁入区"这类圆形包络判定。
+    """
+    cb, sb = math.cos(box_pose.yaw), math.sin(box_pose.yaw)
+    dx, dy = px - box_pose.x, py - box_pose.y
+    lx = cb * dx + sb * dy
+    ly = -sb * dx + cb * dy
+    qx = abs(lx) - float(half_l)
+    qy = abs(ly) - float(half_w)
+    outside = math.hypot(max(qx, 0.0), max(qy, 0.0))
+    inside = min(max(qx, qy), 0.0)
+    return outside + inside
+
+
 def obb_overlaps(pose_a, hl_a, hw_a, pose_b, hl_b, hw_b):
     """用分离轴定理（SAT）判定两个二维有向矩形（OBB）是否相交。"""
     ca, sa = math.cos(pose_a.yaw), math.sin(pose_a.yaw)

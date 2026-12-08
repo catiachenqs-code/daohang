@@ -59,8 +59,28 @@ def test_flat_target_in_target_frame_single_station_and_keepout():
     assert result.ok, result.message
     assert result.frame_id == "target"
     assert result.coverage == pytest.approx(1.0)
+    # 默认 reach_margin_m=0.05：16 个节点不再由单站贴边覆盖，改为 2 站，
+    # 换取每站可达余量 >= 0.05 m（见 test_reach_margin.py）。
+    assert 1 <= len(result.stations) <= 2
+    for st in result.stations:
+        _assert_clear_of_keepout(st, (0.58, 0.58), params.candidate.target_box_clearance)
+
+
+def test_flat_target_single_station_when_reach_margin_disabled():
+    """关闭可达余量（0）时退回旧行为：单站贴边覆盖 16 个节点。"""
+    reach, params = params_from_mapping({"reach_margin_m": 0.0})
+    nodes = discretize_target_nodes("flat", (0.58, 0.58, 0.52), pitch_x=0.15, pitch_y=0.15)
+    task = TaskSpec(
+        map_id="rebar_flat",
+        frame_id="target",
+        destination=(0.0, 0.0, 0.52),
+        extent=(0.58, 0.58, 0.52),
+        nodes=nodes,
+    )
+    result = plan_stations(task, Pose2D(-1.2, 0.0, 0.0), reach, params)
+    assert result.ok, result.message
+    assert result.coverage == pytest.approx(1.0)
     assert len(result.stations) == 1
-    _assert_clear_of_keepout(result.stations[0], (0.58, 0.58), params.candidate.target_box_clearance)
 
 
 def test_tolerance_derived_from_reach_margin_and_large_target_multi_station():

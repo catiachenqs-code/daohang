@@ -1,0 +1,86 @@
+{
+  "map_id": "rebar_flat_target_frame",
+  "completed": false,
+  "stations_planned": 2,
+  "stations_succeeded": 2,
+  "plan_coverage": 1.0,
+  "total_duration_s": 201.170805,
+  "results": [
+    {
+      "station_id": 0,
+      "success": true,
+      "failure_reason": 0,
+      "failure_name": "FAIL_NONE",
+      "attempts": 1,
+      "duration_s": 19.379999,
+      "detail": "保持 2.00s 通过，对接成功",
+      "final_pose": {
+        "x": -1.0683633400804613,
+        "y": 0.17086605141423208,
+        "yaw": -0.5974737936791649
+      },
+      "anchor_err_pos": 0.05541424825787544,
+      "anchor_err_yaw": 0.07387501746416092,
+      "truth_anchor_err_pos": 0.05351037779221007,
+      "truth_anchor_err_yaw": 0.0653072877070886,
+      "station_nominal": {
+        "x": -1.0261215932167727,
+        "y": 0.1350000000000003,
+        "yaw": -0.5235987755982983
+      },
+      "tol_xy": 0.07999999821186066,
+      "tol_yaw": 0.0872659981250763,
+      "work_success": false,
+      "completed_node_ids": [
+        1,
+        3
+      ],
+      "unreachable_node_ids": [
+        2,
+        4
+      ],
+      "work_detail": "存在够不着节点: [2, 4]"
+    },
+    {
+      "station_id": 0,
+      "success": true,
+      "failure_reason": 0,
+      "failure_name": "FAIL_NONE",
+      "attempts": 1,
+      "duration_s": 37.450001,
+      "detail": "保持 2.03s 通过，对接成功",
+      "final_pose": {
+        "x": -0.15853273639034363,
+        "y": 1.053488154999638,
+        "yaw": -0.9903956114225547
+      },
+      "anchor_err_pos": 0.03609319031238556,
+      "anchor_err_yaw": 0.056801941245794296,
+      "truth_anchor_err_pos": 0.03630711497611879,
+      "truth_anchor_err_yaw": 0.05677720104203976,
+      "station_nominal": {
+        "x": -0.1349999999999995,
+        "y": 1.026121593216773,
+        "yaw": -1.0471975511965983
+      },
+      "tol_xy": 0.07999999821186066,
+      "tol_yaw": 0.0872659981250763,
+      "work_success": false,
+      "completed_node_ids": [
+        4
+      ],
+      "unreachable_node_ids": [
+        2
+      ],
+      "work_detail": "存在够不着节点: [2]"
+    }
+  ],
+  "abort_reason": "plan_stations_failed",
+  "error": "停靠规划失败：目的地不可达：没有候选站位同时满足臂可达与 footprint 空闲",
+  "replan_count": 2,
+  "unreachable_node_ids": [
+    2
+  ],
+  "started_at": "2026-12-08T18:17:11+08:00",
+  "finished_at": "2026-12-08T18:20:32+08:00"
+}
