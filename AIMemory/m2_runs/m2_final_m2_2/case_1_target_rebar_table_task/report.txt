@@ -1,0 +1,153 @@
+header:
+  stamp:
+    sec: 343
+    nanosec: 445000000
+  frame_id: target
+map_id: rebar_tying_table_target_frame
+completed: true
+stations_planned: 5
+stations_succeeded: 0
+plan_coverage: 1.0
+total_duration_s: 733.3917846679688
+results:
+- header:
+    stamp:
+      sec: 343
+      nanosec: 445000000
+    frame_id: target
+  station_id: 0
+  success: false
+  final_pose:
+    header:
+      stamp:
+        sec: 343
+        nanosec: 445000000
+      frame_id: target
+    pose:
+      position:
+        x: -0.4920398804256889
+        y: 0.9493555191918692
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.5158643137424824
+        w: 0.8566703040300846
+  anchor_err_pos: 0.1887235939502716
+  anchor_err_yaw: 0.03683498129248619
+  failure_reason: 1
+  duration_s: 40.03499984741211
+  detail: 精对准停滞（距离 0.189 m 不再下降）
+- header:
+    stamp:
+      sec: 343
+      nanosec: 445000000
+    frame_id: target
+  station_id: 1
+  success: false
+  final_pose:
+    header:
+      stamp:
+        sec: 343
+        nanosec: 445000000
+      frame_id: target
+    pose:
+      position:
+        x: -0.42147697151280816
+        y: 1.0668523629417117
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.5014091325491425
+        w: 0.8652103107316258
+  anchor_err_pos: 0.03187314420938492
+  anchor_err_yaw: 0.0032557835802435875
+  failure_reason: 2
+  duration_s: 42.3849983215332
+  detail: 保持 2.00s 通过，对接成功；严格门控拒收：感知未锁定（require_perception_lock=true）｜感知未锁定：先验 TF 降级
+- header:
+    stamp:
+      sec: 343
+      nanosec: 445000000
+    frame_id: target
+  station_id: 2
+  success: false
+  final_pose:
+    header:
+      stamp:
+        sec: 343
+        nanosec: 445000000
+      frame_id: target
+    pose:
+      position:
+        x: -0.16458226414094046
+        y: 1.2258386535568317
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.5024753048498914
+        w: 0.8645915613837604
+  anchor_err_pos: 0.20768015086650848
+  anchor_err_yaw: 0.005721203982830048
+  failure_reason: 1
+  duration_s: 22.459999084472656
+  detail: 精对准停滞（距离 0.208 m 不再下降）
+- header:
+    stamp:
+      sec: 343
+      nanosec: 445000000
+    frame_id: target
+  station_id: 3
+  success: false
+  final_pose:
+    header:
+      stamp:
+        sec: 343
+        nanosec: 445000000
+      frame_id: target
+    pose:
+      position:
+        x: -0.2530598684823746
+        y: 1.1594979219713566
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: 0.953492878512765
+        w: 0.3014155447641039
+  anchor_err_pos: 0.711135983467102
+  anchor_err_yaw: 1.6595513820648193
+  failure_reason: 1
+  duration_s: 23.479999542236328
+  detail: 粗接近停滞（距离 0.711 m 不再下降）
+- header:
+    stamp:
+      sec: 343
+      nanosec: 445000000
+    frame_id: target
+  station_id: 4
+  success: false
+  final_pose:
+    header:
+      stamp:
+        sec: 343
+        nanosec: 445000000
+      frame_id: target
+    pose:
+      position:
+        x: 0.614854962046973
+        y: 1.0219230039899492
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.8499152299961872
+        w: 0.5269194452860211
+  anchor_err_pos: 0.04666869342327118
+  anchor_err_yaw: 0.0627463161945343
+  failure_reason: 2
+  duration_s: 33.880001068115234
+  detail: 保持 2.02s 通过，对接成功；严格门控拒收：感知未锁定（require_perception_lock=true）｜感知未锁定：先验 TF 降级
+---

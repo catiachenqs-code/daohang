@@ -1,0 +1,39 @@
+[INFO] [1796734414.759803991] [mission_manager]: 真值订阅：/ground_truth/odom（固定变换 (-3.6, -1.85, -0.0)）
+[INFO] [1796734414.773245209] [mission_manager]: 感知锁定订阅：/target_perception/locked（严格门控 require_perception_lock=True）
+[INFO] [1796734414.823833320] [mission_manager]: mission_manager 就绪：max_retries=1 on_fail=skip report_dir=/mnt/d/导航/AIMemory/m2_runs/m2_final_m2_2/case_1_target_rebar_table_task/reports
+[INFO] [1796734421.364766033] [mission_manager]: 站 0（第 1/2 次尝试）
+[INFO] [1796734492.989899092] [mission_manager]: 站 0 真值误差：pos=0.1039 m yaw=0.1774 rad
+[INFO] [1796734493.008099699] [mission_manager]: 站 0（第 2/2 次尝试）
+[INFO] [1796734583.134979590] [mission_manager]: 站 0 真值误差：pos=0.5610 m yaw=0.0876 rad
+[INFO] [1796734583.145089023] [mission_manager]: 站 0 失败后按 skip 策略继续
+[INFO] [1796734583.156309561] [mission_manager]: 站 1（第 1/2 次尝试）
+[INFO] [1796734652.025313269] [mission_manager]: 站 1 真值误差：pos=0.4764 m yaw=0.5340 rad
+[INFO] [1796734652.027289863] [mission_manager]: 站 1（第 2/2 次尝试）
+[WARN] [1796734755.259117300] [mission_manager]: 站 1 对接判成功但感知**未锁定**（locked=False ever=False age=1.88 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796734755.262673644] [mission_manager]: 站 1 真值误差：pos=0.4918 m yaw=0.0510 rad
+[INFO] [1796734755.264393603] [mission_manager]: 站 1 告警：对接判成功但感知**未锁定**（perception_locked=False, ever=False, age=1.8793216869999014 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796734755.266099321] [mission_manager]: 站 1 因严格门控被拒收（FAIL_TARGET_LOST）
+[INFO] [1796734755.267635617] [mission_manager]: 站 1 失败后按 skip 策略继续
+[INFO] [1796734755.269414122] [mission_manager]: 站 2（第 1/2 次尝试）
+[INFO] [1796734823.861086280] [mission_manager]: 站 2 真值误差：pos=0.2923 m yaw=1.5878 rad
+[INFO] [1796734823.863119271] [mission_manager]: 站 2（第 2/2 次尝试）
+[INFO] [1796734876.172998046] [mission_manager]: 站 2 真值误差：pos=0.1649 m yaw=0.0849 rad
+[INFO] [1796734876.174841497] [mission_manager]: 站 2 失败后按 skip 策略继续
+[INFO] [1796734876.176563003] [mission_manager]: 站 3（第 1/2 次尝试）
+[INFO] [1796734979.267907387] [mission_manager]: 站 3 真值误差：pos=0.9159 m yaw=1.5104 rad
+[INFO] [1796734979.278355346] [mission_manager]: 站 3（第 2/2 次尝试）
+[INFO] [1796735031.077657315] [mission_manager]: 站 3 真值误差：pos=0.7255 m yaw=1.4881 rad
+[INFO] [1796735031.080797700] [mission_manager]: 站 3 失败后按 skip 策略继续
+[INFO] [1796735031.082393259] [mission_manager]: 站 4（第 1/2 次尝试）
+[WARN] [1796735080.520360565] [mission_manager]: 站 4 对接判成功但感知**未锁定**（locked=False ever=False age=3.25 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796735080.522648975] [mission_manager]: 站 4 真值误差：pos=0.2916 m yaw=0.0344 rad
+[INFO] [1796735080.525481269] [mission_manager]: 站 4 告警：对接判成功但感知**未锁定**（perception_locked=False, ever=False, age=3.2509811439995246 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796735080.528012693] [mission_manager]: 站 4 因严格门控被拒收（FAIL_TARGET_LOST）
+[INFO] [1796735080.530959066] [mission_manager]: 站 4（第 2/2 次尝试）
+[WARN] [1796735154.459800039] [mission_manager]: 站 4 对接判成功但感知**未锁定**（locked=False ever=False age=3.18 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796735154.469961624] [mission_manager]: 站 4 真值误差：pos=0.2651 m yaw=0.0915 rad
+[INFO] [1796735154.472908205] [mission_manager]: 站 4 告警：对接判成功但感知**未锁定**（perception_locked=False, ever=False, age=3.18459659400105 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796735154.484124767] [mission_manager]: 站 4 因严格门控被拒收（FAIL_TARGET_LOST）
+[INFO] [1796735154.501540414] [mission_manager]: 站 4 失败后按 skip 策略继续
+[INFO] [1796735154.518465206] [mission_manager]: 任务报告：completed=True planned=5 succeeded=0 perception_locked_all=False degraded_prior_only=2 -> /mnt/d/导航/AIMemory/m2_runs/m2_final_m2_2/case_1_target_rebar_table_task/reports/mission_report_20261208_210554.json
+[WARN] [1796735154.521884214] [mission_manager]: 本次任务有 2 个站是**感知未锁定**下判成功的（先验 TF 降级），anchor_err_* 不代表看见目标；实车请打开 require_perception_lock

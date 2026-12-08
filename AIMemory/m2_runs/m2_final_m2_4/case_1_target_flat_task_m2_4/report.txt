@@ -1,0 +1,69 @@
+header:
+  stamp:
+    sec: 155
+    nanosec: 300000000
+  frame_id: target
+map_id: rebar_flat_target_frame
+completed: true
+stations_planned: 2
+stations_succeeded: 1
+plan_coverage: 1.0
+total_duration_s: 289.9668884277344
+results:
+- header:
+    stamp:
+      sec: 155
+      nanosec: 300000000
+    frame_id: target
+  station_id: 0
+  success: true
+  final_pose:
+    header:
+      stamp:
+        sec: 155
+        nanosec: 300000000
+      frame_id: target
+    pose:
+      position:
+        x: -1.0804358360847504
+        y: 0.6947719339548311
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: -0.25469595823618296
+        w: 0.9670211832520281
+  anchor_err_pos: 0.057958707213401794
+  anchor_err_yaw: 0.008532216772437096
+  failure_reason: 0
+  duration_s: 14.800000190734863
+  detail: 保持 2.00s 通过，对接成功｜感知已锁定
+- header:
+    stamp:
+      sec: 155
+      nanosec: 300000000
+    frame_id: target
+  station_id: 1
+  success: false
+  final_pose:
+    header:
+      stamp:
+        sec: 155
+        nanosec: 300000000
+      frame_id: target
+    pose:
+      position:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      orientation:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+        w: 1.0
+  anchor_err_pos: 0.0
+  anchor_err_yaw: 0.0
+  failure_reason: 6
+  duration_s: 60.845001220703125
+  detail: Nav2 到预备位姿失败：预备导航超时 120.0s｜感知已锁定
+---

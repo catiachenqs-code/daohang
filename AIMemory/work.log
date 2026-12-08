@@ -867,3 +867,46 @@ Task: 派工单 #15 第 1 项 **已闭合**（配置落盘 + 门禁全绿），�
   在 require_perception_lock=true 下这些站会被判 FAIL_TARGET_LOST 拒收；按硬死线**不调参二跑**，
   如实列原始日志与节流拒收原因后直接归档收口。
 - 红线遵守：未改 fitting.py、未在 scripts/ 新建一次性脚本、未碰受保护包与 lab.pgm。
+
+### 2026-12-08 21:40 | doubao-exec-p0 | FILES_CREATED
+Task: 派工单 #15（M2 终局收官单）｜第 2/3/4 项 三组终局 Gazebo 会话 + 终局报告
+- D:\导航\AIMemory\m2_runs\m2_final_m2_2\（M2-2 矮台车 V5，独立会话，含 evidence.txt / error_decompose.log / error_budget.json / mission_report_20261208_210554.json）
+- D:\导航\AIMemory\m2_runs\m2_final_m2_3\（M2-3 角墩缩进悬挑，独立会话，含 error_budget.json / evidence.txt / mission_report_*.json）
+- D:\导航\AIMemory\m2_runs\m2_final_m2_4\（M2-4 扰动先验·全向，独立会话，含 error_budget.json / evidence.txt / mission_report_20261208_211714.json）
+- D:\导航\AIMemory\p15_final_m2_closure.doubao-exec-p0.md（四组终局总表 + 四笔账 + M2-4 根因 + M3 遗留）
+说明：临时包装脚本写在 Windows 临时目录（非 scripts/），跑完即删；未在 scripts/ 新建任何一次性脚本。
+
+### 2026-12-08 21:42 | doubao-exec-p0 | WORK_END
+Task: 派工单 #15（M2 终局收官单）｜配置落盘 + 唯一一轮 M2-2 / M2-3 / M2-4 终局回归
+Status: **complete（三组会话全部跑完并出四笔账；未做任何调参重试；M2-2 未达标已如实记录）**
+- 门禁（实跑前，提交 a0926e9）：63 / 128 / 93 / 79 / 8 全绿零跳过；audit 0；指纹 ddbf574aaccc / 16。
+- M2-2（V5 首次实跑）：5 站 / 32 节点覆盖 1.000，**succeeded 0**；感知全程未锁定（confidence 0）；
+  V5 把"高度带 0 点"变成"955-2794 点但 `声明支撑但本帧未检出可用支撑竖直面`"，另有大量
+  `支撑路径低速门控拒收本帧`；true_reach 11/32=0.3438；min_stowed_arm_clearance 0.0976；
+  cm_speed_reductions 461；**PolygonStop 0 次**（PolygonSlow 4）；**本轮无 FAIL_STAGING**；
+  degraded_prior_only=2（站 1/站 4 先验 TF 假成功被严格门控拒收 FAIL_TARGET_LOST）；0 Traceback。
+- M2-3（首次实跑）：**2/2 一次通过**（27.63 s / 26.20 s，mode=omni，src=fused）；
+  锁定 0.0019 m / 0.5°，partial=False span=(0.58,0.58)；truth 0.0587 / 0.0590 m、yaw 0.0035 / 0.0048；
+  true_reach 4/4；clearance 0.1317；cm_speed_reductions 4；PolygonStop 0；0 Traceback。
+- M2-4（全向）：站 0 达标（14.8 s，truth 0.0552 m / 0.0086）；锁定 0.0054 m / 0.363°；
+  **站 1 FAIL_STAGING**（预备导航 120 s 超时，PolygonStop 1 次）；true_reach 2/4；
+  clearance 0.2550；cm_speed_reductions 66；degraded_prior_only 0；perception_locked_all true；0 Traceback。
+- 详见 AIMemory/p15_final_m2_closure.doubao-exec-p0.md。
+
+### 2026-12-08 21:44 | doubao-exec-p0 | NOTE
+**M2-4 站 1 FAIL_STAGING 根因（只读离线核算实锤，未调参、未二跑）**：
+栅格旋转包络**确实生效**，但它只保证**排站时刻的 target 系**。排站请求 1796735545.01，
+感知锁定 1796735563.39（晚 18.4 s）→ 排站用**先验系** TF，执行用**锁定系≈真值**，
+两者差 +0.40 m / 23.6°。同一 local 位姿：
+- 先验系：站位 (5.0542,2.9659) 墙距 0.8611 m / 栅格自由圆 0.7970 m；预备位 (5.3680,3.4773) 墙距 1.2000 m / 0.8660 m → **PASS**（需求 0.7524 m）
+- 锁定系：站位 (5.0261,2.5650) 墙距 0.6321 m / 0.5882 m；预备位 (5.5184,2.9080) 墙距 0.6135 m / 0.5445 m → **FAIL**
+Nav2 实发预备目标 (5.64,2.86)，GT 卡死点 (5.5376,2.8320)，物理墙距 0.5356 m < 0.6524 m → PolygonStop。
+→ require_perception_lock=true 只能拦"未锁定判成功"，拦不住"先验排站 + 锁定后执行"的位姿漂移。
+**M3 修复方向**：锁定后重排站（replan with locked frame），或执行前按锁定系复核墙距/包络并拒收不安全站位。
+
+**另两条必须带进 M3 的结论**：
+1) M2-2 瓶颈已从"看不到"转为"支撑竖直面判定"（V5 高度带内已有 955-2794 点仍被拒收）；
+   相机离地 0.23 m < 台面板 0.30-0.33 m 的几何遮挡未变，实车需换/抬高相机，不要再在仿真里调 fitting.py。
+2) **离线预检与实跑排站不一致**：预检预测 M2-2 为 7 站（staging_only）、M2-4 真值系站 1 为 (3.285,2.876)，
+   实跑分别是 5 站与 (5.026,2.565)；预检未向 plan_stations 传 support_outer_half（节点会传）。
+   需先对齐口径，才能把 p12_station_precheck.py 当作 M3 验收依据。

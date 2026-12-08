@@ -1,0 +1,475 @@
+=== [1] telemetry.json ===
+{
+  "gt_samples": 16201,
+  "min_stowed_arm_clearance_m": 0.0976,
+  "perception_locked": false,
+  "perception_max_confidence": 0.0,
+  "perception_target_pose_odom": null,
+  "perception_err_pos_m": null,
+  "perception_err_yaw_deg": null,
+  "work_station_gt_poses": [
+    [
+      4.159679633479732,
+      3.1518767954005846,
+      -2.0028555183571966
+    ]
+  ],
+  "true_reachable_nodes": 11,
+  "total_nodes": 32,
+  "true_reach_coverage": 0.3438,
+  "cmd_vel_raw_msgs": 14173,
+  "cmd_vel_out_msgs": 14061,
+  "cm_speed_reductions": 461
+}
+=== [2] manager.log 全文 ===
+[INFO] [1796734414.759803991] [mission_manager]: 真值订阅：/ground_truth/odom（固定变换 (-3.6, -1.85, -0.0)）
+[INFO] [1796734414.773245209] [mission_manager]: 感知锁定订阅：/target_perception/locked（严格门控 require_perception_lock=True）
+[INFO] [1796734414.823833320] [mission_manager]: mission_manager 就绪：max_retries=1 on_fail=skip report_dir=/mnt/d/导航/AIMemory/m2_runs/m2_final_m2_2/case_1_target_rebar_table_task/reports
+[INFO] [1796734421.364766033] [mission_manager]: 站 0（第 1/2 次尝试）
+[INFO] [1796734492.989899092] [mission_manager]: 站 0 真值误差：pos=0.1039 m yaw=0.1774 rad
+[INFO] [1796734493.008099699] [mission_manager]: 站 0（第 2/2 次尝试）
+[INFO] [1796734583.134979590] [mission_manager]: 站 0 真值误差：pos=0.5610 m yaw=0.0876 rad
+[INFO] [1796734583.145089023] [mission_manager]: 站 0 失败后按 skip 策略继续
+[INFO] [1796734583.156309561] [mission_manager]: 站 1（第 1/2 次尝试）
+[INFO] [1796734652.025313269] [mission_manager]: 站 1 真值误差：pos=0.4764 m yaw=0.5340 rad
+[INFO] [1796734652.027289863] [mission_manager]: 站 1（第 2/2 次尝试）
+[WARN] [1796734755.259117300] [mission_manager]: 站 1 对接判成功但感知**未锁定**（locked=False ever=False age=1.88 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796734755.262673644] [mission_manager]: 站 1 真值误差：pos=0.4918 m yaw=0.0510 rad
+[INFO] [1796734755.264393603] [mission_manager]: 站 1 告警：对接判成功但感知**未锁定**（perception_locked=False, ever=False, age=1.8793216869999014 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796734755.266099321] [mission_manager]: 站 1 因严格门控被拒收（FAIL_TARGET_LOST）
+[INFO] [1796734755.267635617] [mission_manager]: 站 1 失败后按 skip 策略继续
+[INFO] [1796734755.269414122] [mission_manager]: 站 2（第 1/2 次尝试）
+[INFO] [1796734823.861086280] [mission_manager]: 站 2 真值误差：pos=0.2923 m yaw=1.5878 rad
+[INFO] [1796734823.863119271] [mission_manager]: 站 2（第 2/2 次尝试）
+[INFO] [1796734876.172998046] [mission_manager]: 站 2 真值误差：pos=0.1649 m yaw=0.0849 rad
+[INFO] [1796734876.174841497] [mission_manager]: 站 2 失败后按 skip 策略继续
+[INFO] [1796734876.176563003] [mission_manager]: 站 3（第 1/2 次尝试）
+[INFO] [1796734979.267907387] [mission_manager]: 站 3 真值误差：pos=0.9159 m yaw=1.5104 rad
+[INFO] [1796734979.278355346] [mission_manager]: 站 3（第 2/2 次尝试）
+[INFO] [1796735031.077657315] [mission_manager]: 站 3 真值误差：pos=0.7255 m yaw=1.4881 rad
+[INFO] [1796735031.080797700] [mission_manager]: 站 3 失败后按 skip 策略继续
+[INFO] [1796735031.082393259] [mission_manager]: 站 4（第 1/2 次尝试）
+[WARN] [1796735080.520360565] [mission_manager]: 站 4 对接判成功但感知**未锁定**（locked=False ever=False age=3.25 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796735080.522648975] [mission_manager]: 站 4 真值误差：pos=0.2916 m yaw=0.0344 rad
+[INFO] [1796735080.525481269] [mission_manager]: 站 4 告警：对接判成功但感知**未锁定**（perception_locked=False, ever=False, age=3.2509811439995246 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796735080.528012693] [mission_manager]: 站 4 因严格门控被拒收（FAIL_TARGET_LOST）
+[INFO] [1796735080.530959066] [mission_manager]: 站 4（第 2/2 次尝试）
+[WARN] [1796735154.459800039] [mission_manager]: 站 4 对接判成功但感知**未锁定**（locked=False ever=False age=3.18 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796735154.469961624] [mission_manager]: 站 4 真值误差：pos=0.2651 m yaw=0.0915 rad
+[INFO] [1796735154.472908205] [mission_manager]: 站 4 告警：对接判成功但感知**未锁定**（perception_locked=False, ever=False, age=3.18459659400105 s）→ 属先验 TF 降级，anchor_err 不代表看见目标
+[INFO] [1796735154.484124767] [mission_manager]: 站 4 因严格门控被拒收（FAIL_TARGET_LOST）
+[INFO] [1796735154.501540414] [mission_manager]: 站 4 失败后按 skip 策略继续
+[INFO] [1796735154.518465206] [mission_manager]: 任务报告：completed=True planned=5 succeeded=0 perception_locked_all=False degraded_prior_only=2 -> /mnt/d/导航/AIMemory/m2_runs/m2_final_m2_2/case_1_target_rebar_table_task/reports/mission_report_20261208_210554.json
+[WARN] [1796735154.521884214] [mission_manager]: 本次任务有 2 个站是**感知未锁定**下判成功的（先验 TF 降级），anchor_err_* 不代表看见目标；实车请打开 require_perception_lock
+
+=== [3] targetperception.log 全文 ===
+[INFO] [1796734411.687600565] [targetperception_node]: targetperception_node 就绪：cloud=/depth/points prior=/target_prior rel=/docking/relative_pose
+[WARN] [1796734411.761930439] [targetperception_node]: 尚未收到 TargetPrior，丢弃点云帧
+[WARN] [1796734414.113610624] [targetperception_node]: 尚未收到 TargetPrior，丢弃点云帧
+[INFO] [1796734414.947920070] [targetperception_node]: 收到 TargetPrior id=rebar_tying_table type=1 frame=map size=(1.54,0.74)
+[WARN] [1796734414.997680557] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734415.016419430] [targetperception_node]: 收到 TargetSupportPrior id=rebar_tying_table outer=(0.77,0.37) inner=(0.00,0.00)
+[WARN] [1796734417.277085288] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734419.556613674] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734421.817898999] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.228 w=0.108
+[INFO] [1796734424.147640956] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.273 w=0.196
+[INFO] [1796734426.442914165] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.197 w=0.152
+[INFO] [1796734428.865740762] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.133 w=0.069
+[INFO] [1796734431.074385568] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.031 w=0.430
+[INFO] [1796734433.515381999] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.059 w=0.069
+[INFO] [1796734435.631342155] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.017 w=0.461
+[INFO] [1796734437.786698279] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.036 w=0.403
+[INFO] [1796734439.798170019] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.034 w=0.418
+[WARN] [1796734441.643343525] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1305 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734441.903569206] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.022 w=0.360
+[INFO] [1796734444.008288738] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.028 w=0.448
+[INFO] [1796734446.055865078] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.016 w=0.471
+[INFO] [1796734448.114349218] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.033 w=0.422
+[WARN] [1796734450.336220028] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734450.803113293] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.024 w=0.423
+[INFO] [1796734453.136247425] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.024 w=0.493
+[INFO] [1796734455.249167207] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.036 w=0.400
+[INFO] [1796734457.563632680] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.027 w=0.419
+[INFO] [1796734459.786195621] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.023 w=0.439
+[INFO] [1796734461.915947759] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.036 w=0.400
+[INFO] [1796734463.942012444] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.039 w=0.386
+[INFO] [1796734465.990926544] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.018 w=0.454
+[WARN] [1796734468.386268300] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1393 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734470.194994931] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.102 w=0.113
+[WARN] [1796734470.946995036] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1394 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734472.308832637] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.190 w=0.145
+[WARN] [1796734492.486754135] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2474 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734492.599449248] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796734503.407157926] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2794 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734503.462167337] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.007 w=0.110
+[INFO] [1796734505.760679891] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.026 w=0.337
+[WARN] [1796734506.016491006] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2540 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734508.246527033] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.013 w=0.403
+[INFO] [1796734510.247871716] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.031 w=0.510
+[INFO] [1796734512.376184874] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.006 w=0.448
+[INFO] [1796734514.560706924] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.182 w=0.418
+[INFO] [1796734517.031114084] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.139 w=0.342
+[INFO] [1796734519.093476753] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.039 w=0.131
+[INFO] [1796734521.247902800] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.036 w=0.428
+[WARN] [1796734521.818384327] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734523.310676347] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.037 w=0.558
+[INFO] [1796734525.396238580] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.058 w=1.126
+[INFO] [1796734527.569879775] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.008 w=0.452
+[WARN] [1796734529.169505155] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1000 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734529.861275890] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.025 w=0.351
+[INFO] [1796734532.254994998] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.020 w=0.402
+[INFO] [1796734534.459630982] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.029 w=0.415
+[INFO] [1796734536.524188132] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.029 w=0.601
+[INFO] [1796734538.731153369] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.011 w=0.182
+[WARN] [1796734539.077809562] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734540.964313434] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.005 w=0.227
+[INFO] [1796734543.285107075] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.036 w=0.402
+[INFO] [1796734545.453440805] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.049 w=0.774
+[INFO] [1796734547.509064107] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.025 w=0.403
+[INFO] [1796734549.711545035] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.036 w=0.380
+[WARN] [1796734551.784857937] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1426 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734559.128598615] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1426 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734559.137716226] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.198 w=0.331
+[INFO] [1796734561.281874665] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.035 w=0.511
+[WARN] [1796734565.564891221] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=955 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734565.654644200] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.065 w=0.340
+[INFO] [1796734568.080951686] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.160 w=0.087
+[WARN] [1796734568.251198099] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1538 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734570.197672383] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.131 w=0.085
+[INFO] [1796734572.227092032] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.038 w=0.122
+[WARN] [1796734599.972939503] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2047 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734600.076360208] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.037 w=0.397
+[INFO] [1796734602.304566517] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.014 w=0.421
+[INFO] [1796734604.609635879] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.021 w=0.429
+[WARN] [1796734605.844022408] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1095 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734607.701788237] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.115 w=0.146
+[WARN] [1796734608.440316011] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1095 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734609.884605660] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.168 w=0.306
+[WARN] [1796734621.599309865] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1702 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734621.719599103] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796734626.814807456] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1670 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734627.000979773] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796734631.765703728] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1566 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734631.799179705] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.018 w=0.341
+[WARN] [1796734632.228695508] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796734634.267303286] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1746 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734664.363624664] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2094 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734664.459976076] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.019 w=0.453
+[INFO] [1796734666.644283929] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.011 w=0.474
+[INFO] [1796734668.773390328] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.028 w=0.478
+[INFO] [1796734670.964442504] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.023 w=0.375
+[INFO] [1796734673.180463147] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.022 w=0.417
+[INFO] [1796734675.502401132] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.041 w=0.640
+[WARN] [1796734676.964705375] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1057 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734677.772791747] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.032 w=0.522
+[INFO] [1796734680.098884197] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.029 w=0.426
+[INFO] [1796734682.418440145] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.023 w=0.373
+[INFO] [1796734684.565859067] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.030 w=0.494
+[INFO] [1796734686.683994573] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.025 w=0.472
+[WARN] [1796734688.577887453] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734689.276872341] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.023 w=0.305
+[INFO] [1796734691.533264095] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.004 w=0.485
+[INFO] [1796734693.536820509] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.023 w=0.385
+[INFO] [1796734695.842788830] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.023 w=0.366
+[INFO] [1796734698.102775746] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.003 w=0.406
+[INFO] [1796734700.487509733] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.015 w=0.523
+[INFO] [1796734702.638570609] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.037 w=0.563
+[INFO] [1796734704.728107892] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.027 w=0.419
+[INFO] [1796734707.021947876] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.023 w=0.375
+[INFO] [1796734709.169107320] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.030 w=0.489
+[INFO] [1796734711.364211543] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.110 w=0.697
+[INFO] [1796734713.709787385] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.013 w=0.302
+[INFO] [1796734715.932153321] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.021 w=0.436
+[INFO] [1796734718.086459669] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.035 w=0.411
+[INFO] [1796734720.368516636] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.008 w=0.606
+[INFO] [1796734723.007805074] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.022 w=0.434
+[INFO] [1796734725.043676041] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.023 w=0.369
+[INFO] [1796734727.100794652] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.028 w=0.474
+[INFO] [1796734729.286519042] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.057 w=0.937
+[WARN] [1796734730.596480235] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1309 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734736.905425382] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1309 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734736.943062409] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.036 w=0.340
+[WARN] [1796734737.318491689] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796734742.929851922] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1960 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734742.974575119] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.058 w=0.331
+[WARN] [1796734746.582373593] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=980 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734746.610432166] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.173 w=0.067
+[INFO] [1796734748.667807651] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.159 w=0.316
+[WARN] [1796734748.761584641] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1343 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734750.836184891] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.070 w=0.286
+[WARN] [1796734752.695880802] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1796 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734777.895089553] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1844 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734777.936379241] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.089 w=0.739
+[INFO] [1796734780.098675413] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.008 w=0.508
+[INFO] [1796734782.170203137] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.035 w=0.716
+[INFO] [1796734784.241201834] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.013 w=0.363
+[INFO] [1796734786.346663968] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.023 w=0.379
+[WARN] [1796734787.586009152] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1149 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734791.648555494] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1193 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734791.671045394] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.182 w=0.337
+[WARN] [1796734796.250466256] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1641 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734796.261217677] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.184 w=0.060
+[WARN] [1796734800.239638615] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1193 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734800.262552222] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.022 w=0.195
+[WARN] [1796734800.938505225] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796734806.546870036] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1184 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734806.597829538] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.050 w=0.295
+[WARN] [1796734807.256179876] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796734809.039154039] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2661 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734821.653990247] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2661 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734821.804617648] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.071 w=0.309
+[INFO] [1796734824.141694883] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.048 w=0.142
+[WARN] [1796734825.433039510] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=934 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734826.265942996] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.033 w=0.423
+[INFO] [1796734828.504648085] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.008 w=0.348
+[INFO] [1796734830.751796323] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.235 w=0.481
+[INFO] [1796734833.218860713] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.157 w=0.346
+[INFO] [1796734835.595245443] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.094 w=0.278
+[INFO] [1796734837.773944297] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.036 w=0.274
+[INFO] [1796734840.089607960] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.041 w=0.378
+[INFO] [1796734842.313372637] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.036 w=0.465
+[INFO] [1796734844.394337069] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.024 w=0.436
+[INFO] [1796734846.462524198] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.016 w=0.462
+[INFO] [1796734848.597692147] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.017 w=0.188
+[INFO] [1796734850.861571599] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.020 w=0.458
+[WARN] [1796734852.485574865] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=964 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734854.808314194] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.046 w=0.131
+[WARN] [1796734855.435340982] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=983 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734856.947164494] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.188 w=0.161
+[INFO] [1796734859.059865786] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.058 w=0.009
+[WARN] [1796734874.806519746] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2093 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734874.961717627] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796734885.715315277] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2784 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734885.874499351] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796734892.850830909] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1774 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734892.880734674] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.038 w=0.391
+[INFO] [1796734895.101234914] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.268 w=0.353
+[INFO] [1796734897.456415867] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.271 w=0.163
+[INFO] [1796734899.475389609] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.219 w=0.064
+[INFO] [1796734901.524244692] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.166 w=0.019
+[INFO] [1796734903.632884814] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.116 w=0.014
+[INFO] [1796734906.040547121] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.011 w=0.381
+[INFO] [1796734908.317743459] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.027 w=0.423
+[INFO] [1796734910.762129917] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.049 w=0.710
+[WARN] [1796734912.879391367] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=572 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734913.633350605] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.028 w=0.392
+[INFO] [1796734915.900490746] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.033 w=0.539
+[INFO] [1796734918.108340175] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.196 w=0.022
+[WARN] [1796734918.850031690] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734920.279869295] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.028 w=0.399
+[WARN] [1796734922.122861251] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=306 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734922.335727344] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.009 w=0.141
+[INFO] [1796734924.515451276] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.027 w=0.381
+[WARN] [1796734925.785834137] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=258 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734926.602555765] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.097 w=0.654
+[INFO] [1796734928.834835018] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.019 w=0.466
+[WARN] [1796734931.142657762] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=221 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734931.493640994] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.009 w=0.124
+[INFO] [1796734933.573132450] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.028 w=0.348
+[WARN] [1796734934.229662009] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=219 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734935.787606446] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.028 w=0.429
+[WARN] [1796734936.914036278] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=221 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734938.169214810] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.016 w=0.472
+[INFO] [1796734940.345338455] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.025 w=0.299
+[WARN] [1796734940.702485289] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734942.806753970] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734944.969713757] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734947.159470547] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734949.150666380] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.008 w=0.158
+[INFO] [1796734951.155705144] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.008 w=0.455
+[INFO] [1796734953.740104455] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.032 w=0.438
+[INFO] [1796734955.955297964] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.029 w=0.453
+[INFO] [1796734958.116743354] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.025 w=0.356
+[WARN] [1796734959.527528535] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1488 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796734975.391356084] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1494 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734975.407333588] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.186 w=0.278
+[INFO] [1796734977.822920274] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.122 w=0.414
+[INFO] [1796734980.139930201] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.035 w=0.260
+[WARN] [1796734980.835194895] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796734982.399103448] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.032 w=0.503
+[INFO] [1796734984.632653426] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.030 w=0.508
+[INFO] [1796734986.706003493] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.043 w=0.681
+[INFO] [1796734988.917293466] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.029 w=0.347
+[INFO] [1796734991.028718932] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.015 w=0.368
+[INFO] [1796734993.168682063] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.201 w=0.654
+[INFO] [1796734995.491339828] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.273 w=0.296
+[INFO] [1796734997.661954135] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.271 w=0.028
+[INFO] [1796734999.951865701] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.143 w=0.045
+[INFO] [1796735002.110133553] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.033 w=0.274
+[INFO] [1796735004.308711522] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.034 w=0.416
+[INFO] [1796735006.765512230] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.021 w=0.379
+[INFO] [1796735008.922900579] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.019 w=0.483
+[WARN] [1796735011.074571290] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1412 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796735025.864872095] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1400 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735025.932027012] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.172 w=0.290
+[INFO] [1796735028.191721402] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.171 w=0.143
+[INFO] [1796735030.563716541] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.161 w=0.302
+[INFO] [1796735032.585021417] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.008 w=0.250
+[INFO] [1796735034.831819092] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.014 w=0.381
+[INFO] [1796735037.043883186] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.029 w=0.476
+[INFO] [1796735039.126391222] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.029 w=0.486
+[INFO] [1796735041.546902091] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.027 w=0.419
+[INFO] [1796735043.970859738] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.241 w=0.596
+[INFO] [1796735046.013577640] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.256 w=0.308
+[INFO] [1796735048.027894182] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.271 w=0.102
+[INFO] [1796735050.252668939] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.172 w=0.011
+[INFO] [1796735052.426761132] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.019 w=0.411
+[INFO] [1796735054.561419533] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.018 w=0.481
+[INFO] [1796735056.960223264] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.030 w=0.499
+[INFO] [1796735059.144872302] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.037 w=0.399
+[INFO] [1796735061.266248260] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.020 w=0.343
+[WARN] [1796735068.506426366] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1135 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735068.567254780] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.156 w=0.310
+[WARN] [1796735069.089289906] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796735072.615044373] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1040 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735072.656976296] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.046 w=0.257
+[WARN] [1796735074.752661431] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1396 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735075.069807434] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.044 w=0.157
+[WARN] [1796735104.413501757] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1949 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735104.443995735] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.040 w=0.608
+[INFO] [1796735106.621175845] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.052 w=0.785
+[INFO] [1796735108.702335814] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.007 w=0.153
+[WARN] [1796735109.192377967] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1050 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735110.862017759] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.027 w=0.444
+[INFO] [1796735113.262869868] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.030 w=0.452
+[INFO] [1796735115.276251423] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.040 w=0.382
+[WARN] [1796735117.381169525] [targetperception_node]: 拟合拒收: 高度带与 ROI 裁剪后点数不足: 0 < 15 | 可见点数=0 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735117.740169445] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.019 w=0.337
+[INFO] [1796735119.901281142] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.039 w=0.387
+[INFO] [1796735122.371688151] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.014 w=0.379
+[INFO] [1796735124.691411043] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.018 w=0.418
+[WARN] [1796735126.556560494] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1051 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735126.927853408] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.035 w=0.567
+[WARN] [1796735128.958554129] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1213 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[WARN] [1796735133.426438696] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1213 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735133.440489277] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.181 w=0.357
+[WARN] [1796735139.011728848] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1396 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735139.019361859] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.039 w=0.429
+[WARN] [1796735139.630059730] [targetperception_node]: 按点云时间戳查 TF 失败，已回退到最新 TF
+[WARN] [1796735145.079500040] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1213 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735145.141177566] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.034 w=0.344
+[WARN] [1796735147.336383576] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=1348 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+[INFO] [1796735147.484708997] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.084 w=0.346
+[INFO] [1796735149.532678985] [targetperception_node]: 支撑路径低速门控拒收本帧: v=0.039 w=0.199
+[WARN] [1796735163.504134867] [targetperception_node]: 拟合拒收: 声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合） | 可见点数=2453 先验尺寸=(1.54,0.74) 高度带=[0.10,0.34]
+The following exception was never retrieved: cannot use Destroyable because destruction was requested
+The following exception was never retrieved: cannot use Destroyable because destruction was requested
+The following exception was never retrieved: cannot use Destroyable because destruction was requested
+The following exception was never retrieved: cannot use Destroyable because destruction was requested
+
+=== [4] stationplan.log 全文 ===
+[INFO] [1796734411.756966445] [stationplan_node]: 已加载静态地图 /mnt/d/导航/ranger_mini_v3_nav2/maps/lab.yaml（202x93 格，0.050 m）
+[INFO] [1796734411.760800485] [stationplan_node]: 未配置 costmap_topic，按全自由空间规划
+[INFO] [1796734411.769304153] [stationplan_node]: 订阅支撑外廓先验: /target_support_prior
+[INFO] [1796734411.787574068] [stationplan_node]: stationplan_node 就绪：服务 plan_stations
+[INFO] [1796734421.352522237] [stationplan_node]: 计划成功：5 站，覆盖 32/32 个目标
+
+=== [5] nav2_safe.log 碰撞监控关键行 ===
+155:[behavior_server-7] [INFO] [1796734370.664614546] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+156:[behavior_server-7] [INFO] [1796734370.667254880] [behavior_server]: Configuring spin
+173:[collision_monitor-11] [INFO] [1796734371.191199428] [collision_monitor]: [PolygonStop]: Creating Polygon
+174:[collision_monitor-11] [INFO] [1796734371.194831515] [collision_monitor]: [PolygonSlow]: Creating Polygon
+225:[behavior_server-7] [INFO] [1796734381.041185918] [behavior_server]: Activating spin
+391:[controller_server-4] [ERROR] [1796734449.781002512] [controller_server]: Failed to make progress
+470:[collision_monitor-11] [INFO] [1796734478.674036184] [collision_monitor]: Robot to slowdown for 40.000000 percents due to PolygonSlow polygon
+471:[collision_monitor-11] [INFO] [1796734492.983374235] [collision_monitor]: Robot to continue normal operation
+474:[collision_monitor-11] [INFO] [1796734493.047757287] [collision_monitor]: Robot to slowdown for 40.000000 percents due to PolygonSlow polygon
+510:[collision_monitor-11] [INFO] [1796734503.207520743] [collision_monitor]: Robot to continue normal operation
+574:[controller_server-4] [ERROR] [1796734518.619600903] [controller_server]: Failed to make progress
+689:[controller_server-4] [ERROR] [1796734542.292300359] [controller_server]: Failed to make progress
+927:[controller_server-4] [ERROR] [1796734676.229349523] [controller_server]: Failed to make progress
+1023:[controller_server-4] [ERROR] [1796734700.000303700] [controller_server]: Failed to make progress
+1025:[behavior_server-7] [INFO] [1796734700.028975327] [behavior_server]: Running spin
+1026:[behavior_server-7] [INFO] [1796734700.029390241] [behavior_server]: Turning 1.57 for spin behavior.
+1027:[behavior_server-7] [INFO] [1796734709.329682576] [behavior_server]: spin completed successfully
+1203:[controller_server-4] [ERROR] [1796734778.637576605] [controller_server]: Failed to make progress
+1336:[controller_server-4] [ERROR] [1796734848.304571946] [controller_server]: Failed to make progress
+1356:[collision_monitor-11] [INFO] [1796734865.772389973] [collision_monitor]: Robot to slowdown for 40.000000 percents due to PolygonSlow polygon
+1357:[collision_monitor-11] [INFO] [1796734876.166928516] [collision_monitor]: Robot to continue normal operation
+1360:[collision_monitor-11] [INFO] [1796734876.209176293] [collision_monitor]: Robot to slowdown for 40.000000 percents due to PolygonSlow polygon
+1415:[collision_monitor-11] [INFO] [1796734890.575984993] [collision_monitor]: Robot to continue normal operation
+1540:[controller_server-4] [ERROR] [1796734921.691674123] [controller_server]: Failed to make progress
+1622:[controller_server-4] [ERROR] [1796734940.601183060] [controller_server]: Failed to make progress
+2051:[controller_server-4] [ERROR] [1796735105.215959501] [controller_server]: Failed to make progress
+2140:[controller_server-4] [ERROR] [1796735125.825994498] [controller_server]: Failed to make progress
+
+=== [6] docking.log 关键行（phase/来源/失败） ===
+2:[INFO] [1796734467.199844435] [docking_node]: 对接 t=19.2s phase=2 err=0.000m/0.000rad mode=idle cmd=(0.000,0.000,0.000) src=- nf=0 dp=inf dy=inf why=无可用来源（tf: 有效帧不足 1/8；relative: 窗口内无观测） 位姿估计丢失，停车等待
+3:[INFO] [1796734468.220965918] [docking_node]: 对接 t=19.5s phase=2 err=0.460m/0.203rad mode=idle cmd=(0.000,0.000,0.000) src=tf nf=20 dp=0.007 dy=0.001 停稳 0.23/0.50s
+8:[INFO] [1796734473.397626491] [docking_node]: 对接 t=21.5s phase=4 err=0.284m/0.040rad mode=omni cmd=(0.033,0.017,0.059) src=tf nf=18 dp=0.024 dy=0.006 精对准 0.284 m / 0.040 rad
+9:[INFO] [1796734474.408036772] [docking_node]: 对接 t=22.0s phase=4 err=0.242m/0.028rad mode=omni cmd=(0.047,0.018,0.042) src=tf nf=19 dp=0.004 dy=0.011 精对准 0.242 m / 0.028 rad
+10:[INFO] [1796734475.455949693] [docking_node]: 对接 t=22.4s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=20 dp=0.000 dy=0.000 精对准 0.237 m / 0.014 rad
+11:[INFO] [1796734476.478065665] [docking_node]: 对接 t=22.9s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=23 dp=0.000 dy=0.000 精对准 0.237 m / 0.014 rad
+12:[INFO] [1796734477.504433301] [docking_node]: 对接 t=23.4s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=22 dp=0.000 dy=0.000 精对准 0.237 m / 0.014 rad
+13:[INFO] [1796734478.542485678] [docking_node]: 对接 t=23.9s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=21 dp=0.000 dy=0.000 精对准 0.237 m / 0.014 rad
+14:[INFO] [1796734479.586806914] [docking_node]: 对接 t=24.4s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=20 dp=0.000 dy=0.000 精对准 0.237 m / 0.014 rad
+15:[INFO] [1796734480.628601728] [docking_node]: 对接 t=24.9s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=20 dp=0.000 dy=0.000 精对准 0.237 m / 0.014 rad
+16:[INFO] [1796734481.652348014] [docking_node]: 对接 t=25.3s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=21 dp=0.000 dy=0.000 精对准 0.237 m / 0.014 rad
+17:[INFO] [1796734482.664577549] [docking_node]: 对接 t=25.7s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=25 dp=0.000 dy=-0.000 精对准 0.237 m / 0.014 rad
+18:[INFO] [1796734483.680335474] [docking_node]: 对接 t=26.2s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=24 dp=0.000 dy=-0.000 精对准 0.237 m / 0.014 rad
+19:[INFO] [1796734484.713973953] [docking_node]: 对接 t=26.6s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=25 dp=0.000 dy=-0.000 精对准 0.237 m / 0.014 rad
+20:[INFO] [1796734485.737051325] [docking_node]: 对接 t=27.0s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=23 dp=0.000 dy=0.000 精对准 0.237 m / 0.014 rad
+21:[INFO] [1796734486.778359497] [docking_node]: 对接 t=27.4s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=25 dp=0.000 dy=-0.000 精对准 0.237 m / 0.014 rad
+22:[INFO] [1796734487.813532947] [docking_node]: 对接 t=27.8s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=23 dp=0.000 dy=0.000 精对准 0.237 m / 0.014 rad
+23:[INFO] [1796734488.839985557] [docking_node]: 对接 t=28.2s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=26 dp=0.000 dy=-0.000 精对准 0.237 m / 0.014 rad
+24:[INFO] [1796734489.885100142] [docking_node]: 对接 t=28.5s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=25 dp=0.000 dy=-0.000 精对准 0.237 m / 0.014 rad
+25:[INFO] [1796734490.923081105] [docking_node]: 对接 t=28.9s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=27 dp=0.000 dy=-0.000 精对准 0.237 m / 0.014 rad
+26:[INFO] [1796734491.950359734] [docking_node]: 对接 t=29.3s phase=4 err=0.237m/0.014rad mode=omni cmd=(0.047,0.018,0.021) src=tf nf=27 dp=0.000 dy=-0.000 精对准 0.237 m / 0.014 rad
+27:[INFO] [1796734492.952481459] [docking_node]: 对接 t=29.7s phase=6 err=0.237m/0.014rad mode=idle cmd=(0.000,0.000,0.000) src=tf nf=27 dp=0.000 dy=-0.000 精对准停滞（距离 0.237 m 不再下降）
+28:[INFO] [1796734551.181926291] [docking_node]: 对接 t=24.9s phase=2 err=0.000m/0.000rad mode=idle cmd=(0.000,0.000,0.000) src=- nf=0 dp=inf dy=inf why=无可用来源（tf: 有效帧不足 1/8；relative: 窗口内无观测） 位姿估计丢失，停车等待
+29:[INFO] [1796734552.214726607] [docking_node]: 对接 t=25.5s phase=2 err=0.371m/0.211rad mode=idle cmd=(0.000,0.000,0.000) src=tf nf=17 dp=0.000 dy=-0.000 停稳 0.38/0.50s
+37:[INFO] [1796734560.395752175] [docking_node]: 对接 t=29.0s phase=4 err=0.246m/0.787rad mode=omni cmd=(-0.050,-0.004,-0.169) src=tf nf=19 dp=0.031 dy=0.032 精对准 0.246 m / 0.787 rad
+38:[INFO] [1796734561.444877928] [docking_node]: 对接 t=29.6s phase=4 err=0.225m/0.731rad mode=omni cmd=(-0.049,-0.007,-0.300) src=tf nf=18 dp=0.008 dy=0.074 精对准 0.225 m / 0.731 rad
+39:[INFO] [1796734562.467737959] [docking_node]: 对接 t=30.0s phase=4 err=0.229m/0.574rad mode=omni cmd=(-0.048,-0.015,-0.190) src=tf nf=21 dp=0.001 dy=0.012 精对准 0.229 m / 0.574 rad
+40:[INFO] [1796734563.494090127] [docking_node]: 对接 t=30.4s phase=4 err=0.229m/0.569rad mode=omni cmd=(-0.048,-0.015,-0.300) src=tf nf=25 dp=0.000 dy=0.000 精对准 0.229 m / 0.569 rad
+41:[INFO] [1796734564.518449694] [docking_node]: 对接 t=30.7s phase=4 err=0.229m/0.569rad mode=omni cmd=(-0.048,-0.015,-0.300) src=tf nf=28 dp=0.000 dy=0.000 精对准 0.229 m / 0.569 rad
+42:[INFO] [1796734565.541665929] [docking_node]: 对接 t=31.1s phase=4 err=0.229m/0.569rad mode=omni cmd=(-0.048,-0.015,-0.300) src=tf nf=35 dp=0.000 dy=0.000 精对准 0.229 m / 0.569 rad
+44:[INFO] [1796734567.599108366] [docking_node]: 对接 t=31.8s phase=4 err=0.202m/0.275rad mode=omni cmd=(-0.049,-0.011,-0.101) src=tf nf=29 dp=0.008 dy=0.007 精对准 0.202 m / 0.275 rad
+45:[INFO] [1796734568.629990070] [docking_node]: 对接 t=32.1s phase=4 err=0.180m/0.289rad mode=omni cmd=(-0.050,-0.007,-0.294) src=tf nf=29 dp=0.016 dy=0.016 精对准 0.180 m / 0.289 rad
+46:[INFO] [1796734569.687253578] [docking_node]: 对接 t=32.6s phase=4 err=0.284m/0.164rad mode=omni cmd=(-0.049,-0.009,-0.246) src=tf nf=19 dp=0.061 dy=0.029 精对准 0.284 m / 0.164 rad
+47:[INFO] [1796734570.675941400] [docking_node]: 对接 t=33.2s phase=4 err=0.269m/0.063rad mode=omni cmd=(-0.048,-0.015,-0.095) src=tf nf=17 dp=0.024 dy=0.025 精对准 0.269 m / 0.063 rad
+48:[INFO] [1796734571.716270150] [docking_node]: 对接 t=33.8s phase=4 err=0.196m/0.068rad mode=omni cmd=(-0.047,-0.016,-0.102) src=tf nf=17 dp=0.011 dy=0.016 精对准 0.196 m / 0.068 rad
+49:[INFO] [1796734572.719239912] [docking_node]: 对接 t=34.3s phase=4 err=0.182m/0.001rad mode=omni cmd=(-0.046,-0.020,0.000) src=tf nf=16 dp=0.012 dy=0.015 精对准 0.182 m / 0.001 rad
+50:[INFO] [1796734573.730435553] [docking_node]: 对接 t=34.9s phase=4 err=0.190m/0.036rad mode=omni cmd=(-0.044,-0.024,0.054) src=tf nf=16 dp=0.003 dy=0.001 精对准 0.190 m / 0.036 rad
+51:[INFO] [1796734574.771185859] [docking_node]: 对接 t=35.5s phase=4 err=0.189m/0.037rad mode=omni cmd=(-0.044,-0.024,0.055) src=tf nf=16 dp=0.000 dy=-0.000 精对准 0.189 m / 0.037 rad
+52:[INFO] [1796734575.814600870] [docking_node]: 对接 t=36.1s phase=4 err=0.189m/0.037rad mode=omni cmd=(-0.044,-0.024,0.055) src=tf nf=17 dp=0.000 dy=-0.000 精对准 0.189 m / 0.037 rad
+53:[INFO] [1796734576.871874727] [docking_node]: 对接 t=36.7s phase=4 err=0.189m/0.037rad mode=omni cmd=(-0.044,-0.024,0.055) src=tf nf=17 dp=0.000 dy=-0.000 精对准 0.189 m / 0.037 rad
+54:[INFO] [1796734577.928067430] [docking_node]: 对接 t=37.3s phase=4 err=0.189m/0.037rad mode=omni cmd=(-0.044,-0.024,0.055) src=tf nf=17 dp=0.000 dy=-0.000 精对准 0.189 m / 0.037 rad
+55:[INFO] [1796734578.966344417] [docking_node]: 对接 t=37.9s phase=4 err=0.189m/0.037rad mode=omni cmd=(-0.044,-0.024,0.055) src=tf nf=16 dp=0.000 dy=-0.000 精对准 0.189 m / 0.037 rad
+56:[INFO] [1796734580.016824310] [docking_node]: 对接 t=38.5s phase=4 err=0.189m/0.037rad mode=omni cmd=(-0.044,-0.024,0.055) src=tf nf=17 dp=0.000 dy=-0.000 精对准 0.189 m / 0.037 rad
+57:[INFO] [1796734581.014017525] [docking_node]: 对接 t=39.0s phase=4 err=0.189m/0.037rad mode=omni cmd=(-0.044,-0.024,0.055) src=tf nf=17 dp=0.000 dy=-0.000 精对准 0.189 m / 0.037 rad
+58:[INFO] [1796734582.027594511] [docking_node]: 对接 t=39.5s phase=4 err=0.189m/0.037rad mode=omni cmd=(-0.044,-0.024,0.055) src=tf nf=18 dp=0.000 dy=-0.000 精对准 0.189 m / 0.037 rad
+59:[INFO] [1796734583.036676103] [docking_node]: 对接 t=40.0s phase=4 err=0.189m/0.037rad mode=omni cmd=(-0.044,-0.024,0.055) src=tf nf=23 dp=0.000 dy=0.000 精对准 0.189 m / 0.037 rad
+60:[INFO] [1796734605.218954875] [docking_node]: 对接 t=8.7s phase=2 err=0.000m/0.000rad mode=idle cmd=(0.000,0.000,0.000) src=- nf=0 dp=inf dy=inf why=无可用来源（tf: 有效帧不足 1/8；relative: 窗口内无观测） 位姿估计丢失，停车等待
+61:[INFO] [1796734606.252872752] [docking_node]: 对接 t=9.0s phase=2 err=0.413m/0.233rad mode=idle cmd=(0.000,0.000,0.000) src=tf nf=20 dp=0.000 dy=0.001 停稳 0.28/0.50s
+65:[INFO] [1796734610.331062707] [docking_node]: 对接 t=10.5s phase=4 err=0.252m/0.057rad mode=omni cmd=(0.018,0.018,-0.036) src=tf nf=19 dp=0.060 dy=0.035 精对准 0.252 m / 0.057 rad
+66:[INFO] [1796734611.339917261] [docking_node]: 对接 t=11.1s phase=4 err=0.205m/0.027rad mode=omni cmd=(0.043,0.025,0.040) src=tf nf=16 dp=0.003 dy=0.009 精对准 0.205 m / 0.027 rad
+67:[INFO] [1796734612.403208904] [docking_node]: 对接 t=11.6s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=19 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+68:[INFO] [1796734613.420492855] [docking_node]: 对接 t=12.2s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=18 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+69:[INFO] [1796734614.464306603] [docking_node]: 对接 t=12.8s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=17 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+70:[INFO] [1796734615.476561539] [docking_node]: 对接 t=13.3s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=18 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+71:[INFO] [1796734616.509338846] [docking_node]: 对接 t=13.8s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=20 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+72:[INFO] [1796734617.561653127] [docking_node]: 对接 t=14.2s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=20 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+73:[INFO] [1796734618.554323896] [docking_node]: 对接 t=14.7s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=22 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+74:[INFO] [1796734619.609986201] [docking_node]: 对接 t=15.1s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=22 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+75:[INFO] [1796734620.644286941] [docking_node]: 对接 t=15.5s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=27 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+76:[INFO] [1796734621.656184424] [docking_node]: 对接 t=15.8s phase=4 err=0.203m/0.034rad mode=omni cmd=(0.043,0.025,0.051) src=tf nf=32 dp=0.000 dy=-0.000 精对准 0.203 m / 0.034 rad
+--- docking.log 尾 15 行 ---
+[INFO] [1796735141.806804169] [docking_node]: 对接 t=28.2s phase=4 err=0.076m/0.428rad mode=omni cmd=(0.049,0.009,-0.300) src=tf nf=16 dp=0.000 dy=-0.000 精对准 0.076 m / 0.428 rad
+[INFO] [1796735142.859931332] [docking_node]: 对接 t=28.8s phase=4 err=0.076m/0.428rad mode=omni cmd=(0.049,0.009,-0.300) src=tf nf=19 dp=0.000 dy=-0.000 精对准 0.076 m / 0.428 rad
+[INFO] [1796735143.866672825] [docking_node]: 对接 t=29.2s phase=4 err=0.076m/0.428rad mode=omni cmd=(0.049,0.009,-0.300) src=tf nf=21 dp=0.000 dy=-0.000 精对准 0.076 m / 0.428 rad
+[INFO] [1796735144.879388944] [docking_node]: 对接 t=29.5s phase=4 err=0.076m/0.428rad mode=omni cmd=(0.049,0.009,-0.300) src=tf nf=26 dp=0.000 dy=-0.000 精对准 0.076 m / 0.428 rad
+[INFO] [1796735145.889376348] [docking_node]: 对接 t=29.9s phase=4 err=0.076m/0.428rad mode=idle cmd=(0.000,0.000,0.000) src=tf nf=32 dp=0.089 dy=0.422 位姿估计丢失，停车等待
+[INFO] [1796735146.891985729] [docking_node]: 对接 t=30.2s phase=4 err=0.089m/0.398rad mode=omni cmd=(-0.016,-0.016,0.032) src=tf nf=34 dp=0.024 dy=0.011 精对准 0.089 m / 0.398 rad
+[INFO] [1796735147.913065989] [docking_node]: 对接 t=30.5s phase=4 err=0.090m/0.334rad mode=omni cmd=(-0.049,-0.009,0.238) src=tf nf=28 dp=0.005 dy=0.050 精对准 0.090 m / 0.334 rad
+[INFO] [1796735148.955299301] [docking_node]: 对接 t=31.1s phase=4 err=0.102m/0.138rad mode=omni cmd=(-0.050,0.005,0.246) src=tf nf=19 dp=0.005 dy=0.065 精对准 0.102 m / 0.138 rad
+[INFO] [1796735149.999015538] [docking_node]: 对接 t=31.6s phase=4 err=0.078m/0.034rad mode=omni cmd=(-0.049,0.011,-0.051) src=tf nf=18 dp=0.009 dy=0.023 精对准 0.078 m / 0.034 rad
+[INFO] [1796735151.038180388] [docking_node]: 对接 t=32.2s phase=5 err=0.046m/0.061rad mode=omni cmd=(0.000,0.000,0.000) src=tf nf=18 dp=0.006 dy=0.009 保持校验 0.31/2.00s
+[INFO] [1796735152.037669692] [docking_node]: 对接 t=32.7s phase=5 err=0.047m/0.063rad mode=omni cmd=(0.000,0.000,0.000) src=tf nf=18 dp=0.000 dy=0.000 保持校验 0.84/2.00s
+[INFO] [1796735153.061567359] [docking_node]: 对接 t=33.2s phase=5 err=0.047m/0.063rad mode=omni cmd=(0.000,0.000,0.000) src=tf nf=19 dp=0.000 dy=0.000 保持校验 1.35/2.00s
+[INFO] [1796735154.085007598] [docking_node]: 对接 t=33.7s phase=5 err=0.047m/0.063rad mode=omni cmd=(0.000,0.000,0.000) src=tf nf=21 dp=0.000 dy=0.000 保持校验 1.84/2.00s
+docking_node spin 退出：failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+The following exception was never retrieved: cannot use Destroyable because destruction was requested
+
+=== [7] Traceback 计数 ===
+/mnt/d/导航/AIMemory/m2_runs/m2_final_m2_2/evidence.txt:1
