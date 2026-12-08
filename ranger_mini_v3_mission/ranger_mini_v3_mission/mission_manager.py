@@ -91,6 +91,9 @@ class MissionManager(Node):
         self.declare_parameter('cmd_vel_topic', '/cmd_vel')
         self.declare_parameter('max_replans', 2)
         self.declare_parameter('arm_stow_timeout_s', 10.0)
+        # 派工单 #14 第 3 项：感知锁定可观测性 + 严格门控
+        self.declare_parameter('perception_locked_topic', '/target_perception/locked')
+        self.declare_parameter('require_perception_lock', False)
 
         self._map_frame = str(self.get_parameter('map_frame').value)
         self._plan_frame = self._map_frame
@@ -126,6 +129,11 @@ class MissionManager(Node):
         self._latest_truth_frame = ''
         self._latest_task_map = None
         self._arm_stowed = True
+        # 感知锁定状态（std_msgs/Bool，由 targetperception 周期发布）
+        self._perception_lock = threading.Lock()
+        self._perception_locked = False
+        self._perception_locked_mono = None
+        self._perception_locked_ever = False
 
         self._callback_group = ReentrantCallbackGroup()
         self._tf_buffer = tf2_ros.Buffer()
@@ -164,6 +172,19 @@ class MissionManager(Node):
         if truth_topic:
             self.create_subscription(Odometry, truth_topic, self._on_truth, 10)
             self.get_logger().info('真值订阅：%s（固定变换 %s）' % (truth_topic, self._truth_tf))
+
+        lock_topic = str(self.get_parameter('perception_locked_topic').value or '').strip()
+        if lock_topic:
+            self.create_subscription(
+                Bool, lock_topic, self._on_perception_locked, 10,
+                callback_group=self._callback_group)
+            self.get_logger().info(
+                '感知锁定订阅：%s（严格门控 require_perception_lock=%s）'
+                % (lock_topic, bool(self.get_parameter('require_perception_lock').value)))
+        else:
+            self.get_logger().warn(
+                'perception_locked_topic 为空：无法观测感知锁定，'
+                '未锁定时的先验 TF 降级将**无法**在报告中暴露（实车禁止此配置）')
 
         self.create_service(Trigger, '/mission/start', self._on_start)
         self.create_service(Trigger, '/mission/cancel', self._on_cancel)
@@ -214,7 +235,9 @@ class MissionManager(Node):
                 max_retries=int(self.get_parameter('max_retries').value),
                 on_fail=str(self.get_parameter('on_fail').value),
                 max_replans=int(self.get_parameter('max_replans').value),
-                arm_stow_timeout_s=float(self.get_parameter('arm_stow_timeout_s').value))
+                arm_stow_timeout_s=float(self.get_parameter('arm_stow_timeout_s').value),
+                require_perception_lock=bool(
+                    self.get_parameter('require_perception_lock').value))
             logic = MissionLogic(
                 get_task_map=self._get_task_map,
                 get_robot_pose=self._get_robot_pose,
@@ -345,6 +368,10 @@ class MissionManager(Node):
         if not self._dock_client.wait_for_server(timeout_sec=self._service_timeout):
             return self._failed_outcome(station, 'DockToStation 动作服务不可用')
 
+        # 每次对接尝试独立统计“本次期间是否曾锁定”，避免上一站的锁定状态
+        # 掩盖本站的未锁定降级。
+        self._reset_perception_lock_ever()
+
         stamp = self.get_clock().now().to_msg()
         plan_frame = self._plan_frame or self._map_frame
         station_msg = Station()
@@ -419,6 +446,13 @@ class MissionManager(Node):
                 self._current_goal_handle = None
 
         docking = action_response.result.result
+        locked_now, locked_ever, lock_age = self._perception_lock_snapshot()
+        if bool(docking.success) and not locked_ever:
+            self.get_logger().warn(
+                '站 %d 对接判成功但感知**未锁定**（locked=%s ever=%s age=%s s）'
+                '→ 属先验 TF 降级，anchor_err 不代表看见目标'
+                % (station.id, locked_now, locked_ever,
+                   'None' if lock_age is None else '%.2f' % lock_age))
         truth_pos = None
         truth_yaw = None
         with self._truth_lock:
@@ -455,7 +489,11 @@ class MissionManager(Node):
             self.get_logger().info(
                 '站 %d 真值误差：pos=%.4f m yaw=%.4f rad' % (station.id, truth_pos, truth_yaw))
 
-        return self._outcome_from_result(station, docking, truth_pos, truth_yaw)
+        return self._outcome_from_result(
+            station, docking, truth_pos, truth_yaw,
+            perception_locked=locked_now,
+            perception_locked_ever=locked_ever,
+            perception_lock_age_s=lock_age)
 
     def _work_at_station(self, station):
         if self._work_client is None:
@@ -515,10 +553,16 @@ class MissionManager(Node):
         )
 
     def _failed_outcome(self, station, detail, reason=FAIL_TIMEOUT, duration=0.0):
-        return DockOutcome(False, reason, duration_s=duration, detail=detail)
+        locked, locked_ever, age = self._perception_lock_snapshot()
+        return DockOutcome(False, reason, duration_s=duration, detail=detail,
+                          perception_locked=locked,
+                          perception_locked_ever=locked_ever,
+                          perception_lock_age_s=age)
 
-    @staticmethod
-    def _outcome_from_result(station, docking, truth_pos, truth_yaw):
+    def _outcome_from_result(self, station, docking, truth_pos, truth_yaw,
+                             perception_locked=None,
+                             perception_locked_ever=False,
+                             perception_lock_age_s=None):
         final_pose = None
         final_pose_frame = str(docking.final_pose.header.frame_id or '').strip()
         fp = docking.final_pose.pose
@@ -536,7 +580,10 @@ class MissionManager(Node):
             anchor_err_pos=float(docking.anchor_err_pos),
             anchor_err_yaw=float(docking.anchor_err_yaw),
             truth_anchor_err_pos=truth_pos,
-            truth_anchor_err_yaw=truth_yaw)
+            truth_anchor_err_yaw=truth_yaw,
+            perception_locked=perception_locked,
+            perception_locked_ever=perception_locked_ever,
+            perception_lock_age_s=perception_lock_age_s)
 
     def _on_dock_feedback(self, feedback):
         msg = feedback.feedback
@@ -559,6 +606,27 @@ class MissionManager(Node):
             self._latest_truth = (pose.position.x, pose.position.y, yaw)
             self._latest_truth_frame = str(msg.header.frame_id or '').strip()
 
+    # ---- 感知锁定（派工单 #14 第 3 项）--------------------------------
+    def _on_perception_locked(self, msg):
+        locked = bool(msg.data)
+        with self._perception_lock:
+            self._perception_locked = locked
+            self._perception_locked_mono = time.monotonic()
+            if locked:
+                self._perception_locked_ever = True
+
+    def _perception_lock_snapshot(self):
+        """返回 (当前锁定标志, 本次对接期间是否曾锁定, 标志消息年龄秒)。"""
+        with self._perception_lock:
+            age = None
+            if self._perception_locked_mono is not None:
+                age = time.monotonic() - self._perception_locked_mono
+            return (self._perception_locked, self._perception_locked_ever, age)
+
+    def _reset_perception_lock_ever(self):
+        with self._perception_lock:
+            self._perception_locked_ever = False
+
     def _publish_report(self, report):
         msg = MissionReport()
         msg.header.frame_id = self._plan_frame or self._map_frame
@@ -574,9 +642,17 @@ class MissionManager(Node):
         self._report_pub.publish(msg)
 
         path = self._write_json(report)
+        degraded = int(report.get('stations_degraded_prior_only', 0) or 0)
         self.get_logger().info(
-            '任务报告：completed=%s planned=%d succeeded=%d -> %s'
-            % (msg.completed, msg.stations_planned, msg.stations_succeeded, path))
+            '任务报告：completed=%s planned=%d succeeded=%d '
+            'perception_locked_all=%s degraded_prior_only=%d -> %s'
+            % (msg.completed, msg.stations_planned, msg.stations_succeeded,
+               bool(report.get('perception_locked_all', False)), degraded, path))
+        if degraded:
+            self.get_logger().warn(
+                '本次任务有 %d 个站是**感知未锁定**下判成功的（先验 TF 降级），'
+                'anchor_err_* 不代表看见目标；实车请打开 require_perception_lock'
+                % degraded)
 
     def _result_msg(self, entry, stamp):
         docking = DockingResult()
@@ -590,7 +666,14 @@ class MissionManager(Node):
         docking.anchor_err_yaw = float(entry.get('anchor_err_yaw', 0.0))
         docking.failure_reason = int(entry.get('failure_reason', 0))
         docking.duration_s = float(entry.get('duration_s', 0.0))
-        docking.detail = str(entry.get('detail', ''))
+        # MissionReport.msg / DockingResult.msg 没有锁定字段（不改接口包），
+        # 这里把锁定状态压进 detail，保证 ROS 话题侧同样可见、不可静默。
+        detail = str(entry.get('detail', ''))
+        if entry.get('degraded_prior_only'):
+            detail = '%s｜感知未锁定：先验 TF 降级' % detail
+        elif entry.get('perception_locked_ever'):
+            detail = '%s｜感知已锁定' % detail
+        docking.detail = detail
         final_pose = entry.get('final_pose')
         if final_pose:
             docking.final_pose = _pose_stamped(

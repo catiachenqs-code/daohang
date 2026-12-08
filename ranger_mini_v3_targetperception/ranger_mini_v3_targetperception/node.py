@@ -75,6 +75,9 @@ _PARAMS = [
     ("tf_use_msg_stamp", True),
     ("cloud_stride", 2),
     ("stale_perception_s", 0.30),       # 假设值
+    # 拟合拒收 / partial 帧的节流日志周期（#14 第 1 项）：M2-2 曾出现"感知零有效
+    # 观测且零日志"的盲查，2 s 一条足够定位，又不会在拒收循环里刷爆日志。
+    ("reject_log_throttle_s", 2.0),
     # 拟合参数（均为假设值）
     ("roi_margin_m", 0.65),
     ("denoise_cell_m", 0.02),
@@ -227,6 +230,7 @@ class TargetPerceptionNode(Node):
         )
         self._tracker = OdomTargetTracker(self._tracker_params)
         self._lock_logged = False
+        self._last_reject_reason = ""
         self._lock = threading.Lock()
         # 支撑外廓先验（可选 latched 话题）与当前底盘速度（低速门控用）
         self._support: Optional[SupportPriorSpec] = None
@@ -548,16 +552,51 @@ class TargetPerceptionNode(Node):
         with self._cloud_lock:
             self._cloud_buf.clear()
 
+    def _reject_throttle_s(self) -> float:
+        return max(0.1, float(self._p("reject_log_throttle_s")))
+
+    def _log_fit_outcome(self, fit, prior_odom) -> None:
+        """拟合拒收 / partial 帧的节流日志（#14 第 1 项，纯日志不参与判定）。
+
+        M2-2 曾出现"感知零有效观测且零日志"的盲查：既看不到拒收原因，也看不到
+        可见尺寸。这里把最近一次拒收原因与可见尺寸按 ``reject_log_throttle_s``
+        打出来；``fit.ok`` 但 ``partial`` 且开启完整帧门时也提示"会被拒锁"，
+        避免把"锁定门饿死"误判成"拟合失败"。
+        """
+        if not fit.ok:
+            self._last_reject_reason = str(fit.reason)
+            self.get_logger().warn(
+                "拟合拒收: %s | 可见点数=%d 先验尺寸=(%.2f,%.2f) 高度带=[%.2f,%.2f]"
+                % (fit.reason, int(fit.n_inliers), prior_odom.size_x,
+                   prior_odom.size_y, prior_odom.z_min, prior_odom.z_max),
+                throttle_duration_sec=self._reject_throttle_s())
+            return
+        if fit.partial and bool(self._p("require_full_frame_for_lock")):
+            ratio = float(self._p("partial_span_ratio"))
+            self.get_logger().warn(
+                "拟合 ok 但为 partial 帧，require_full_frame_for_lock=true 会拒锁: "
+                "span=(%.3f,%.3f) 需 >= (%.3f,%.3f)"
+                % (fit.span_x, fit.span_y, prior_odom.size_x * ratio,
+                   prior_odom.size_y * ratio),
+                throttle_duration_sec=self._reject_throttle_s())
+
     def _on_cloud(self, msg: PointCloud2):
         with self._lock:
             prior_entry = self._prior
             support = self._support
             speed = self._speed
         if prior_entry is None:
+            self.get_logger().warn(
+                "尚未收到 TargetPrior，丢弃点云帧",
+                throttle_duration_sec=self._reject_throttle_s())
             return
         prior_frame, prior_spec = prior_entry
         prior_odom = self._prior_in_odom(prior_frame, prior_spec)
         if prior_odom is None:
+            self.get_logger().warn(
+                "先验无法变换到 %s 系（frame=%s），丢弃点云帧"
+                % (self._p("odom_frame"), prior_frame),
+                throttle_duration_sec=self._reject_throttle_s())
             return
 
         use_support = (
@@ -569,6 +608,9 @@ class TargetPerceptionNode(Node):
             # 低速门控必须拦在解包与 _push_cloud_frame() 之前：否则停稳后的首帧
             # 一旦回退 _accumulated_cloud()，1 s 滑窗里会混入停稳前的高速运动帧，
             # 等于绕过门控（#11 第一段实测运动帧把锁定误差从 0.004 拖到 0.097 m）。
+            self.get_logger().info(
+                "支撑路径低速门控拒收本帧: v=%.3f w=%.3f" % (speed[0], speed[1]),
+                throttle_duration_sec=self._reject_throttle_s())
             return
 
         odom_frame = self._p("odom_frame")
@@ -580,6 +622,9 @@ class TargetPerceptionNode(Node):
                               nanoseconds=int(msg.header.stamp.nanosec))
         mat = self._lookup_mat44(odom_frame, cloud_frame, query_time)
         if mat is None:
+            self.get_logger().warn(
+                "查不到 %s -> %s 的 TF，丢弃点云帧" % (odom_frame, cloud_frame),
+                throttle_duration_sec=self._reject_throttle_s())
             return
 
         try:
@@ -588,6 +633,9 @@ class TargetPerceptionNode(Node):
             self.get_logger().warn(f"点云解包失败: {exc}")
             return
         if pts.shape[0] == 0:
+            self.get_logger().warn(
+                "点云为空，丢弃本帧",
+                throttle_duration_sec=self._reject_throttle_s())
             return
 
         pts_odom = transform_points_3d(pts, mat)
@@ -633,6 +681,7 @@ class TargetPerceptionNode(Node):
                     if fit_acc.ok:
                         fit = fit_acc
 
+        self._log_fit_outcome(fit, prior_odom)
         odom_pose = self._lookup_se2(odom_frame, self._p("base_frame"))
         now_s = self._now_s()
         with self._lock:

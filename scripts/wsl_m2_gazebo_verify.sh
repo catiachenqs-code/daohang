@@ -37,7 +37,10 @@ INIT_X="${INIT_X:-2.3}"
 INIT_Y="${INIT_Y:-2.4}"
 INIT_YAW="${INIT_YAW:-1.5708}"
 USE_OMNI_BASE="${USE_OMNI_BASE:-true}"
-LATERAL_ENABLED="${LATERAL_ENABLED:-false}"
+# 全向横移精对准已由总调度拍板转正（M2-4b 实测胜出），默认 true；
+# 差速对照显式 LATERAL_ENABLED=false（如 scripts/m2_4a_case_run.sh）。
+# 注意：本变量会**覆盖** docking_l2.yaml 的 lateral_enabled，两者必须同向。
+LATERAL_ENABLED="${LATERAL_ENABLED:-true}"
 ENABLE_3D_COSTMAP="${ENABLE_3D_COSTMAP:-true}"
 OCCLUDE_AXIS="${OCCLUDE_AXIS:-}"          # 可选: "x_gt" 或 "y_gt" 半遮挡点云过滤
 OCCLUDE_CUTOFF="${OCCLUDE_CUTOFF:-0.0}"   # odom 系裁剪阈值

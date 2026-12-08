@@ -57,3 +57,6 @@ mission_manager:
     cmd_vel_topic: /cmd_vel
     max_replans: 2                # 假设值
     arm_stow_timeout_s: 10.0      # 假设值
+    # 派工单 #14 第 3 项：感知锁定可观测性 + 严格门控（mock 链路同样暴露）
+    perception_locked_topic: /target_perception/locked
+    require_perception_lock: false

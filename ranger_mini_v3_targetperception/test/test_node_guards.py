@@ -64,3 +64,39 @@ def test_timer_lock_logging_inside_lock():
     # 锁内赋值、锁外打印
     assert body.find("self._lock_logged = True") < body.find(
         "self._locked_pub.publish(")
+
+
+# ---------------------------------------------------------------------------
+# #14 第 1 项：拟合拒收 / partial 帧的节流日志（消灭"零观测零日志"盲查）
+# ---------------------------------------------------------------------------
+def test_reject_log_param_declared():
+    src = _source()
+    assert '("reject_log_throttle_s", 2.0)' in src, "缺少拒收日志节流参数"
+
+
+def test_fit_outcome_logged_before_tracker_update():
+    body = _method_body(_source(), "_on_cloud")
+    log_at = body.find("self._log_fit_outcome(")
+    upd_at = body.find("self._tracker.update_perception(")
+    assert log_at != -1, "_on_cloud 未调用 _log_fit_outcome"
+    assert upd_at != -1
+    assert log_at < upd_at, "拒收日志必须在喂给 tracker 之前打印"
+
+
+def test_reject_log_reports_reason_and_visible_size():
+    body = _method_body(_source(), "_log_fit_outcome")
+    assert "拟合拒收" in body
+    assert "fit.reason" in body, "拒收日志必须带拒收原因"
+    assert "可见点数" in body, "拒收日志必须带可见点数"
+    assert "throttle_duration_sec" in body, "拒收日志必须节流"
+    assert "_last_reject_reason" in body
+    # partial + 完整帧门 的提示（避免把"锁定门饿死"误判成"拟合失败"）
+    assert "require_full_frame_for_lock" in body
+    assert "partial" in body
+
+
+def test_silent_early_returns_now_log():
+    """先验缺失 / TF 查不到 / 点云为空 原本是静默 return，必须补节流日志。"""
+    body = _method_body(_source(), "_on_cloud")
+    for phrase in ("尚未收到 TargetPrior", "先验无法变换到", "查不到", "点云为空"):
+        assert phrase in body, "缺少静默早退日志: %s" % phrase

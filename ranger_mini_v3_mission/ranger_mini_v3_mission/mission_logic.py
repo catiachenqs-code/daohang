@@ -67,6 +67,14 @@ class DockOutcome:
     truth_anchor_err_pos: Optional[float] = None
     truth_anchor_err_yaw: Optional[float] = None
     attempts: int = 1
+    # ---- 感知锁定可观测性（派工单 #14 第 3 项）----
+    # 未锁定时 docking 靠 targetperception 广播的**先验 TF** 判“对接成功”，
+    # anchor_err_* 反映的是“先验 vs 实际停靠”，不代表目标被真正看见。
+    # 实车安全红线：必须显式暴露，绝不允许静默降级。
+    perception_locked: Optional[bool] = None       # 对接完成时刻的最新锁定标志
+    perception_locked_ever: bool = False           # 本次对接期间是否曾经锁定
+    perception_lock_age_s: Optional[float] = None  # 锁定标志消息年龄（秒）
+    degraded_prior_only: bool = False              # 成功但感知未锁定 → 先验降级
 
 
 @dataclass
@@ -86,6 +94,11 @@ class MissionConfig:
     max_replans: int = 2
     arm_stow_timeout_s: float = 10.0
     arm_poll_interval_s: float = 0.05
+    # 派工单 #14 第 3 项：严格门控开关。
+    # False（默认）= 只记录 + 告警，保持现有行为（仿真回归不受影响）；
+    # True  = 对接成功但感知从未锁定时**拒收**该站（判 FAIL_TARGET_LOST），
+    #         实车建议打开，防止未锁定时静默判成功。
+    require_perception_lock: bool = False
 
     def __post_init__(self):
         if self.max_retries < 0:
@@ -96,6 +109,9 @@ class MissionConfig:
             raise ValueError('max_replans 不能为负：%r' % (self.max_replans,))
         if self.arm_stow_timeout_s < 0.0:
             raise ValueError('arm_stow_timeout_s 不能为负：%r' % (self.arm_stow_timeout_s,))
+        if not isinstance(self.require_perception_lock, bool):
+            raise ValueError('require_perception_lock 必须是 bool：%r'
+                             % (self.require_perception_lock,))
 
 
 def _pose_dict(pose):
@@ -180,6 +196,10 @@ class MissionLogic:
             'error': '',
             'replan_count': 0,
             'unreachable_node_ids': [],
+            # 派工单 #14 第 3 项：感知锁定可观测性汇总
+            'require_perception_lock': bool(self._config.require_perception_lock),
+            'stations_degraded_prior_only': 0,
+            'perception_locked_all': True,
             'started_at': _now_iso(),
             'finished_at': '',
         }
@@ -187,6 +207,7 @@ class MissionLogic:
         def finish():
             report['total_duration_s'] = round(self._clock() - started, 6)
             report['finished_at'] = _now_iso()
+            self._summarize_lock(report)
             self._report_callback(report)
             return report
 
@@ -262,6 +283,7 @@ class MissionLogic:
                     if outcome is None:
                         outcome = DockOutcome(False, FAIL_INVALID_GOAL, detail='dock 回调返回 None')
                     outcome.attempts = attempt
+                    self._apply_perception_lock_gate(station, outcome)
                     if outcome.success:
                         break
                     if outcome.failure_reason == FAIL_COLLISION and self._config.abort_on_collision:
@@ -340,6 +362,45 @@ class MissionLogic:
             report['abort_reason'] = 'aborted'
         return finish()
 
+    # ---- 感知锁定门控（派工单 #14 第 3 项）------------------------------
+    def _apply_perception_lock_gate(self, station, outcome):
+        """显式暴露感知锁定状态；严格开关打开时拒收“未锁定却判成功”的站。
+
+        - 成功但感知从未锁定 → 标记 degraded_prior_only（先验 TF 降级），
+          报告里逐站可见，顶层汇总 stations_degraded_prior_only / perception_locked_all；
+        - require_perception_lock=True 时进一步把该站判为失败（FAIL_TARGET_LOST），
+          杜绝实车上“靠先验 TF 静默判对接成功”。
+        """
+        locked_ever = bool(getattr(outcome, 'perception_locked_ever', False))
+        outcome.degraded_prior_only = bool(outcome.success and not locked_ever)
+        if outcome.degraded_prior_only:
+            self._log(
+                '站 %d 告警：对接判成功但感知**未锁定**（perception_locked=%s, '
+                'ever=%s, age=%s s）→ 属先验 TF 降级，anchor_err 不代表看见目标'
+                % (station.id, outcome.perception_locked, locked_ever,
+                   outcome.perception_lock_age_s))
+            if self._config.require_perception_lock:
+                outcome.success = False
+                outcome.failure_reason = FAIL_TARGET_LOST
+                outcome.detail = (
+                    '%s；严格门控拒收：感知未锁定（require_perception_lock=true）'
+                    % (outcome.detail or '对接判成功'))
+                self._log('站 %d 因严格门控被拒收（FAIL_TARGET_LOST）' % station.id)
+        return outcome
+
+    def _summarize_lock(self, report):
+        """把逐站锁定状态汇总到报告顶层。"""
+        degraded = 0
+        locked_all = True
+        for entry in report.get('results', []):
+            if entry.get('degraded_prior_only'):
+                degraded += 1
+            if entry.get('success') and not entry.get('perception_locked_ever'):
+                locked_all = False
+        report['stations_degraded_prior_only'] = degraded
+        report['perception_locked_all'] = bool(locked_all and not degraded)
+        return report
+
     @staticmethod
     def _result_entry(station: StationInfo, outcome: DockOutcome,
                       work_outcome: Optional[WorkOutcome] = None):
@@ -362,6 +423,16 @@ class MissionLogic:
             'station_nominal': _pose_dict(station.nominal),
             'tol_xy': float(station.tol_xy),
             'tol_yaw': float(station.tol_yaw),
+            # 派工单 #14 第 3 项：感知锁定可观测性（禁止静默先验降级）
+            'perception_locked': (None if getattr(outcome, 'perception_locked', None) is None
+                                  else bool(outcome.perception_locked)),
+            'perception_locked_ever': bool(
+                getattr(outcome, 'perception_locked_ever', False)),
+            'perception_lock_age_s': (
+                None if getattr(outcome, 'perception_lock_age_s', None) is None
+                else round(float(outcome.perception_lock_age_s), 3)),
+            'degraded_prior_only': bool(
+                getattr(outcome, 'degraded_prior_only', False)),
         }
         if work_outcome is not None:
             entry['work_success'] = bool(work_outcome.success)

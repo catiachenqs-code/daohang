@@ -1,0 +1,119 @@
+[geom] 解析到 18 个碰撞体：tabletop/collision(box), cart_frame/collision(box), caster_sw/collision(cylinder), caster_se/collision(cylinder), caster_nw/collision(cylinder), caster_ne/collision(cylinder), rebar_grid_4x8/long_0(cylinder), rebar_grid_4x8/long_1(cylinder), rebar_grid_4x8/long_2(cylinder), rebar_grid_4x8/long_3(cylinder), rebar_grid_4x8/cross_0(cylinder), rebar_grid_4x8/cross_1(cylinder), rebar_grid_4x8/cross_2(cylinder), rebar_grid_4x8/cross_3(cylinder), rebar_grid_4x8/cross_4(cylinder), rebar_grid_4x8/cross_5(cylinder), rebar_grid_4x8/cross_6(cylinder), rebar_grid_4x8/cross_7(cylinder)
+[cam] base_z=0.31 cam_z=0.230 hfov=1.518 vfov=1.2367 near=0.1 far=10.0
+[geom] tabletop/collision: x[2.80,4.40] y[1.45,2.25] z[0.300,0.330]
+[geom] cart_frame/collision: x[2.83,4.37] y[1.48,2.22] z[0.100,0.300]
+
+=== 站 0 世界位姿 (2.918,2.897,-0.967) 距目标中心 1.250 m | 可见点 30869 ===
+  V0_现状(size1.60x0.80,z0.28-0.48,full_frame=True)
+     带内点数=9980 真值系 u/v 跨度=(1.249,0.247)
+     ok=False reason='平放目标可见尺寸不足: (1.249, 0.247) < (0.640, 0.320)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V1_假设①(size1.40x0.60网片)
+     带内点数=9980 真值系 u/v 跨度=(1.249,0.247)
+     ok=True reason='ok_partial' partial=True span=[1.2488, 0.247] conf=0.7737 center_err=0.1621 yaw_err=0.0 lock_allowed=False
+  V2_假设②(现状+require_full_frame=False)
+     带内点数=9980 真值系 u/v 跨度=(1.249,0.247)
+     ok=False reason='平放目标可见尺寸不足: (1.249, 0.247) < (0.640, 0.320)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V3_高度带改车框(size1.54x0.74,z0.10-0.34)
+     带内点数=28310 真值系 u/v 跨度=(1.243,0.030)
+     ok=False reason='平放目标可见尺寸不足: (1.243, 0.030) < (0.616, 0.296)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V4_方案A(现状z带+support outer0.80/0.40)
+     带内点数=9980 真值系 u/v 跨度=(1.249,0.247)
+     ok=False reason='声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合）' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V5_方案A(车框z带+support outer0.77/0.37)
+     带内点数=28310 真值系 u/v 跨度=(1.243,0.030)
+     ok=False reason='声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合）' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V6_现状z带放宽到0.10-0.48(size仍1.60x0.80)
+     带内点数=30618 真值系 u/v 跨度=(1.240,0.211)
+     ok=False reason='平放目标可见尺寸不足: (1.240, 0.211) < (0.640, 0.320)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V7_现状+min_visible_ratio=0.30(看下一道门是否接住)
+     带内点数=9980 真值系 u/v 跨度=(1.249,0.247)
+     ok=False reason='平放目标两轴同时残缺过多，无法可靠校验尺寸: (1.249, 0.247)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+
+=== 站 1 世界位姿 (3.117,2.913,-0.967) 距目标中心 1.168 m | 可见点 28415 ===
+  V0_现状(size1.60x0.80,z0.28-0.48,full_frame=True)
+     带内点数=9200 真值系 u/v 跨度=(1.063,0.256)
+     ok=False reason='平放目标可见尺寸不足: (1.063, 0.256) < (0.640, 0.320)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V1_假设①(size1.40x0.60网片)
+     带内点数=9200 真值系 u/v 跨度=(1.063,0.256)
+     ok=False reason='平放目标两轴同时残缺过多，无法可靠校验尺寸: (1.063, 0.256)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V2_假设②(现状+require_full_frame=False)
+     带内点数=9200 真值系 u/v 跨度=(1.063,0.256)
+     ok=False reason='平放目标可见尺寸不足: (1.063, 0.256) < (0.640, 0.320)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V3_高度带改车框(size1.54x0.74,z0.10-0.34)
+     带内点数=26090 真值系 u/v 跨度=(1.051,0.030)
+     ok=False reason='平放目标可见尺寸不足: (1.051, 0.030) < (0.616, 0.296)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V4_方案A(现状z带+support outer0.80/0.40)
+     带内点数=9200 真值系 u/v 跨度=(1.063,0.256)
+     ok=False reason='声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合）' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V5_方案A(车框z带+support outer0.77/0.37)
+     带内点数=26090 真值系 u/v 跨度=(1.051,0.030)
+     ok=False reason='声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合）' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V6_现状z带放宽到0.10-0.48(size仍1.60x0.80)
+     带内点数=28213 真值系 u/v 跨度=(1.054,0.217)
+     ok=False reason='平放目标可见尺寸不足: (1.054, 0.217) < (0.640, 0.320)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V7_现状+min_visible_ratio=0.30(看下一道门是否接住)
+     带内点数=9200 真值系 u/v 跨度=(1.063,0.256)
+     ok=False reason='平放目标两轴同时残缺过多，无法可靠校验尺寸: (1.063, 0.256)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+
+=== 站 2 世界位姿 (3.516,2.945,-0.967) 距目标中心 1.098 m | 可见点 20824 ===
+  V0_现状(size1.60x0.80,z0.28-0.48,full_frame=True)
+     带内点数=6794 真值系 u/v 跨度=(0.690,0.277)
+     ok=False reason='平放目标可见尺寸不足: (0.690, 0.277) < (0.640, 0.320)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V1_假设①(size1.40x0.60网片)
+     带内点数=6794 真值系 u/v 跨度=(0.690,0.277)
+     ok=False reason='平放目标两轴同时残缺过多，无法可靠校验尺寸: (0.690, 0.277)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V2_假设②(现状+require_full_frame=False)
+     带内点数=6794 真值系 u/v 跨度=(0.690,0.277)
+     ok=False reason='平放目标可见尺寸不足: (0.690, 0.277) < (0.640, 0.320)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V3_高度带改车框(size1.54x0.74,z0.10-0.34)
+     带内点数=19107 真值系 u/v 跨度=(0.675,0.030)
+     ok=False reason='平放目标可见尺寸不足: (0.675, 0.030) < (0.616, 0.296)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V4_方案A(现状z带+support outer0.80/0.40)
+     带内点数=6794 真值系 u/v 跨度=(0.690,0.277)
+     ok=False reason='声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合）' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V5_方案A(车框z带+support outer0.77/0.37)
+     带内点数=19107 真值系 u/v 跨度=(0.675,0.030)
+     ok=False reason='声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合）' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V6_现状z带放宽到0.10-0.48(size仍1.60x0.80)
+     带内点数=20590 真值系 u/v 跨度=(0.675,0.226)
+     ok=False reason='平放目标可见尺寸不足: (0.675, 0.226) < (0.640, 0.320)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V7_现状+min_visible_ratio=0.30(看下一道门是否接住)
+     带内点数=6794 真值系 u/v 跨度=(0.690,0.277)
+     ok=False reason='平放目标两轴同时残缺过多，无法可靠校验尺寸: (0.690, 0.277)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+
+=== 站 3 世界位姿 (5.062,2.465,-2.538) 距目标中心 1.586 m | 可见点 24324 ===
+  V0_现状(size1.60x0.80,z0.28-0.48,full_frame=True)
+     带内点数=7931 真值系 u/v 跨度=(0.964,0.779)
+     ok=True reason='ok_partial' partial=True span=[0.9636, 0.779] conf=0.8622 center_err=0.0105 yaw_err=0.0 lock_allowed=False
+  V1_假设①(size1.40x0.60网片)
+     带内点数=7931 真值系 u/v 跨度=(0.964,0.779)
+     ok=False reason='平放目标尺寸超限（疑似混入角墩/支撑块）: (0.964, 0.779) > (1.568, 0.672)' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V2_假设②(现状+require_full_frame=False)
+     带内点数=7931 真值系 u/v 跨度=(0.964,0.779)
+     ok=True reason='ok_partial' partial=True span=[0.9636, 0.779] conf=0.8622 center_err=0.0105 yaw_err=0.0 lock_allowed=True
+  V3_高度带改车框(size1.54x0.74,z0.10-0.34)
+     带内点数=22742 真值系 u/v 跨度=(0.789,0.761)
+     ok=True reason='ok_partial' partial=True span=[0.7895, 0.7611] conf=0.8509 center_err=0.0329 yaw_err=0.0002 lock_allowed=False
+  V4_方案A(现状z带+support outer0.80/0.40)
+     带内点数=7931 真值系 u/v 跨度=(0.964,0.779)
+     ok=False reason='声明支撑但本帧未检出可用支撑竖直面（不退化到表面拟合）' partial=False span=[0.0, 0.0] conf=0.0 center_err=None yaw_err=None lock_allowed=False
+  V5_方案A(车框z带+support outer0.77/0.37)
+     带内点数=22742 真值系 u/v 跨度=(0.789,0.761)
+     ok=True reason='ok_support' partial=False span=[1.54, 0.74] conf=0.8 center_err=0.0054 yaw_err=0.0087 lock_allowed=True
+  V6_现状z带放宽到0.10-0.48(size仍1.60x0.80)
+     带内点数=23996 真值系 u/v 跨度=(0.751,0.761)
+     ok=True reason='ok_partial' partial=True span=[0.761, 0.7506] conf=0.8095 center_err=0.6065 yaw_err=1.571 lock_allowed=False
+  V7_现状+min_visible_ratio=0.30(看下一道门是否接住)
+     带内点数=7931 真值系 u/v 跨度=(0.964,0.779)
+     ok=True reason='ok_partial' partial=True span=[0.9636, 0.779] conf=0.8622 center_err=0.0105 yaw_err=0.0 lock_allowed=False
+
+=== 完整帧几何上限（沿站 0 视线方向后退，观察 1.60x0.80 台面是否全进 FOV）===
+  后退 0.0 m（站距中心 1.25 m）：四角全进 FOV=False 最大 lat/depth=9.900（门限 0.949）
+  后退 0.2 m（站距中心 1.45 m）：四角全进 FOV=False 最大 lat/depth=1.687（门限 0.949）
+  后退 0.4 m（站距中心 1.65 m）：四角全进 FOV=False 最大 lat/depth=0.966（门限 0.949）
+  后退 0.6 m（站距中心 1.85 m）：四角全进 FOV=True 最大 lat/depth=0.677（门限 0.949）
+  后退 0.8 m（站距中心 2.05 m）：四角全进 FOV=True 最大 lat/depth=0.578（门限 0.949）
+  后退 1.0 m（站距中心 2.25 m）：四角全进 FOV=True 最大 lat/depth=0.511（门限 0.949）
+  后退 1.5 m（站距中心 2.75 m）：四角全进 FOV=True 最大 lat/depth=0.397（门限 0.949）
+
+[out] 已写 /mnt/d/导航/AIMemory/m2_2_offline_visibility_bz0.31.json

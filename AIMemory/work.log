@@ -783,3 +783,59 @@ Status: **complete（3 组会话全部 rc=0、0 Traceback；M2-2 与 M2-4 站 1 
   PolygonStop 矩形之外 → 冲突与**朝向相关**，纯距离阈值不足以保证。
 - 未处理（按执行单"不要私自调参重试"）：M2-2 感知零观测根因（需离线门禁/诊断，节点对拟合失败无日志）；
   docking 在感知未锁定时的静默先验降级；隔断墙地图-世界不一致与旋转包络未覆盖栅格。
+
+### 2026-12-08 21:10 | doubao-exec-p0 | FILES_CREATED
+- D:\导航\scripts\m2_2_offline_visibility_check.py / scripts\_wl_m22_vis.sh（#14-1 只读离线可见性核查）
+- D:\导航\AIMemory\m2_2_offline_visibility_bz0.31.json / .log（权威结果，base_z 0.31 管线口径）
+- D:\导航\ranger_mini_v3_stationplan\test\test_rotation_grid_clearance.py（17 条，#14-2）
+- D:\导航\ranger_mini_v3_mission\test\test_perception_lock_gate.py（11 条，#14-3）
+- D:\导航\scripts\_wl_p14_precheck.sh / scripts\_wl_p14_gate.sh（WSL 包装）
+- D:\导航\AIMemory\p14_station_precheck.log / p14_param_audit.md / p14_offline_closure.doubao-exec-p0.md
+
+### 2026-12-08 21:10 | doubao-exec-p0 | FILES_MODIFIED
+- ranger_mini_v3_targetperception/.../node.py（reject_log_throttle_s + _log_fit_outcome + 5 处早退节流日志）
+- ranger_mini_v3_targetperception/test/test_node_guards.py（+4 条）+ config/targetperception.yaml（+reject_log_throttle_s）
+- ranger_mini_v3_stationplan/.../{occupancy.py,candidates.py,config.py}（is_free_disc / rotation_grid_mode / rotation_grid_margin_m）
+- ranger_mini_v3_stationplan/config/stationplan.yaml（两键，默认 off）
+- ranger_mini_v3_mission/.../{mission_logic.py,mission_manager.py}（perception_locked 可观测性 + require_perception_lock 严格门控）
+- ranger_mini_v3_mission/config/{real_stack_params.yaml,mock_stack_params.yaml}（+2 键）
+- ranger_mini_v3_docking/config/docking_l2.yaml（lateral_enabled -> true）+ README.md（控制策略/参数表同步）
+- scripts/wsl_m2_gazebo_verify.sh（LATERAL_ENABLED 默认 false -> true，否则会覆盖 yaml 使转正失效）
+- scripts/p12_station_precheck.py（五场景 + 墙距 + 栅格四档对照 + 规划系/物理双尺）
+
+### 2026-12-08 21:10 | doubao-exec-p0 | WORK_END
+Task: 派工单 #14（P0）｜M2 终局收口四项通用修复（纯离线，本轮不跑 Gazebo）
+Status: **complete（四项全部落地 + 门禁全绿；栅格包络档位与 M2-2 修法方向待总调度拍板）**
+- 红线：未改 fitting.py、未改受保护包、未改只读地图 lab.pgm、未跑 Gazebo；指纹 ddbf574aaccc / 16 不变。
+- 门禁：targetperception 63 / stationplan 128 / docking 93 / mission 79 / sim_ext 8 全绿零跳过；
+  audit_param_consistency 0 问题；四个改动包已重新同步并构建进 ~/ranger_ws（build_rc=0）。
+- #14-1：M2-2 零观测真根因 = **相机离地 0.23 m 低于台面板 0.30-0.33 m → 台面板遮挡**，
+  既非 size 不匹配（证伪），也非 full-frame 门为主因（仅端部站位成立）。站 0-2 任何纯配置都出不了帧；
+  站 3 端部斜视可出帧（V0 err 0.0105 m 被 full-frame 门拒锁 / V5 方案A+车框带 err 0.0054 m 可锁）。
+  未擅自改 target_rebar_table_task.yaml，改为回报数据 + 选项。node.py 节流拒收日志已落地。
+- #14-2：栅格旋转包络机制落地（默认 off）。预检**精确复现两次实跑撞墙**（M2-4 站1预备位墙距 0.5676 m、
+  M2-2 末站预备位 0.4806 m）。四档对照：**all 掉覆盖率**（M2-1/M2-3/M2-4 1.000->0.750，M2-2 ->0.875）；
+  **staging_only 是唯一五场景覆盖率全 1.000 且墙距全 >=0.86 m 的档位**（M2-2 站数 6->7）；layered 在
+  M2-4 先验系掉到 0.750。建议拍板 staging_only + margin 0.10，当前默认仍 off，未擅自启用。
+- #14-3：mission 报告/结果显式暴露 perception_locked / perception_locked_ever /
+  perception_lock_age_s / degraded_prior_only，顶层汇总 stations_degraded_prior_only /
+  perception_locked_all；严格开关 require_perception_lock（默认 false 只记录+告警，true 拒收判
+  FAIL_TARGET_LOST）。ROS 话题侧不改接口包，改为把锁定状态压进 DockingResult.detail。
+- #14-4：docking_l2.yaml lateral_enabled -> true；**同时修掉 wsl_m2_gazebo_verify.sh 用
+  -p lateral_enabled:=false 覆盖 yaml 的坑**（默认值改 true，m2_4a_case_run.sh 仍显式 false 可对照）。
+- 详见 AIMemory/p14_offline_closure.doubao-exec-p0.md（待拍板 4 项 + 已知遗留）。
+
+### 2026-12-08 21:10 | doubao-exec-p0 | NOTE
+**新发现（必须上报，未擅自处理）**：旋转安全包络只对**规划系外廓**（先验或锁定后的 target）生效，
+**不保证到物理障碍物的距离**。未锁定场景下先验与物理偏差最大 0.30 m / 15°：
+M2-4 先验系排站时站位**物理**距离仅 0.5718 m（< 0.65），候选最小物理距离 0.4452 m。
+这正是 M2-2 的真实处境（零观测未锁定 + 靠先验 TF 判成功）→ 与 #14-3 的 perception_locked
+门控是同一风险的两面：未锁定时"规划保证"不等于"物理安全"。
+建议实车与 M2 终局回归开启 require_perception_lock=true。
+
+另：预检口径已修正为"排站 target 系必须与实跑一致"——M2-1/M2-4a 实跑已锁定（0.0009/0.0046 m）
+→ 真值系；M2-2 实跑未锁定 → 先验系 (3.65,1.90,0.08)。早期按先验系排 M2-4 会得到完全不同的站位
+（站 1 (4.975,3.018) 墙距 0.9521 m），复现不出实跑卡死点。
+
+待总调度拍板：① 栅格包络档位（建议 staging_only + 0.10）；② M2-2 零观测修法方向；
+③ require_perception_lock 默认值；④ M2-2 在 staging_only 下站数 6->7 是否接受。

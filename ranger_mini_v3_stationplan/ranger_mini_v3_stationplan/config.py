@@ -57,6 +57,12 @@ PARAM_DEFAULTS = {
     # 大于该半径 + 裕量，否则原地转向会被持续 PolygonStop 卡死。
     "rotation_clearance_radius": 0.6124,
     "rotation_clearance_margin": 0.04,
+    # 占据栅格上的原地旋转安全包络（派工单 #14 第 2 项）：
+    # 栅格是建图时刻的观测，与真实世界有误差（实测 lab.pgm 隔断墙北端比世界墙
+    # 短 10 cm），因此在 rotation_clearance_radius + margin 之外再加地图误差裕量。
+    "rotation_grid_margin_m": 0.10,
+    # 强制范围：off / all（全站位强制）/ staging_only（仅预备位）/ layered（分层裕量）
+    "rotation_grid_mode": "off",
     # 假设值
     "staging_offset": 0.60,
     "tol_xy": 0.08,
@@ -96,6 +102,8 @@ def params_from_mapping(mapping):
             _get(mapping, "rotation_clearance_radius")),
         rotation_clearance_margin=float(
             _get(mapping, "rotation_clearance_margin")),
+        rotation_grid_margin_m=float(_get(mapping, "rotation_grid_margin_m")),
+        rotation_grid_mode=str(_get(mapping, "rotation_grid_mode")).strip(),
     )
     reach = AnnulusReachModel(
         r_min=float(_get(mapping, "reach_r_min")),

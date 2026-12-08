@@ -39,3 +39,10 @@ mission_manager:
     cmd_vel_topic: /cmd_vel
     max_replans: 2                # 假设值：够不着节点后的补站次数上限
     arm_stow_timeout_s: 10.0      # 假设值：等待机械臂收起超时
+    # 派工单 #14 第 3 项：感知锁定可观测性 + 严格门控。
+    # 未锁定时 docking 靠 targetperception 广播的先验 TF 判“对接成功”，
+    # anchor_err_* 不代表看见目标 —— 必须显式暴露，禁止静默降级。
+    perception_locked_topic: /target_perception/locked
+    # false = 只记录 + 告警（保持现有仿真回归行为）；
+    # true  = 对接成功但感知从未锁定 → 拒收该站（FAIL_TARGET_LOST）。实车建议 true。
+    require_perception_lock: false

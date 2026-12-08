@@ -73,6 +73,17 @@ class CandidateParams:
     rotation_clearance_radius: float = 0.0
     # 在 rotation_clearance_radius 之上再加的安全裕量，米。
     rotation_clearance_margin: float = 0.0
+    # ── 占据栅格上的旋转安全包络（派工单 #14 第 2 项）────────────────────────
+    # 目标物理外廓是精确几何，可以直接按 rotation_clearance_radius + margin 度量；
+    # 占据栅格是**建图时刻的观测**，与真实世界存在误差（实测 lab.pgm 的隔断墙
+    # 北端比世界墙短 10 cm），因此栅格侧要额外加一份地图误差裕量。
+    rotation_grid_margin_m: float = 0.0
+    # 栅格旋转包络的强制范围：
+    #   "off"          = 不做栅格旋转包络（退回旧行为，仅按朝向矩形 footprint 判空闲）
+    #   "all"          = 站位与预备位姿都强制（全站位强制）
+    #   "staging_only" = 仅预备位姿强制
+    #   "layered"      = 分层裕量：站位按 need，预备位姿按 need + rotation_grid_margin_m
+    rotation_grid_mode: str = "off"
 
     def __post_init__(self):
         if self.target_keepout_margin < 0.0:
@@ -83,6 +94,12 @@ class CandidateParams:
             raise ValueError("rotation_clearance_radius 不能为负")
         if self.rotation_clearance_margin < 0.0:
             raise ValueError("rotation_clearance_margin 不能为负")
+        if self.rotation_grid_margin_m < 0.0:
+            raise ValueError("rotation_grid_margin_m 不能为负")
+        if self.rotation_grid_mode not in ("off", "all", "staging_only", "layered"):
+            raise ValueError(
+                "rotation_grid_mode 必须是 off/all/staging_only/layered 之一，"
+                "实际为 %r" % (self.rotation_grid_mode,))
         if not self.distances:
             raise ValueError("candidate_distances 不能为空")
         if any(d <= 0.0 for d in self.distances):
@@ -133,6 +150,33 @@ def _rotation_sweep_violates(pose, targets, keepout_box, need):
         if math.hypot(t.x - pose.x, t.y - pose.y) < need:
             return True
     return False
+
+
+def _grid_rotation_violates(occupancy, pose, need, grid_margin, mode, is_staging):
+    """占据栅格上的原地旋转包络：圆内不允许有占据/未知格。
+
+    ``mode`` 决定强制范围（见 :class:`CandidateParams`）：``off`` 不查；
+    ``all`` 站位与预备位都查；``staging_only`` 只查预备位；``layered`` 站位按
+    ``need``、预备位按 ``need + grid_margin``（分层裕量）。
+    """
+    if mode == "off" or occupancy is None:
+        return False
+    if mode == "staging_only" and not is_staging:
+        return False
+    if mode == "all" and not is_staging:
+        radius = need + grid_margin
+    elif mode == "layered" and not is_staging:
+        radius = need
+    else:
+        radius = need + grid_margin
+    if radius <= 0.0:
+        return False
+    checker = getattr(occupancy, "is_free_disc", None)
+    if checker is None:
+        # 传入的是只实现了 footprint/clearance 的旧栅格适配器：宁可漏判也不假装安全，
+        # 交由调用方按需升级适配器。
+        return False
+    return not checker(pose.x, pose.y, radius)
 
 
 def generate_candidates(targets, reach_model: ReachModel,
@@ -214,6 +258,18 @@ def generate_candidates(targets, reach_model: ReachModel,
                     if not occupancy.is_free_footprint(
                             staging.x, staging.y, staging.yaw,
                             params.half_length, params.half_width):
+                        continue
+                    # 占据栅格上的任意朝向安全包络（#14 第 2 项）：隔断墙这类
+                    # "footprint 空闲但原地转向会被 PolygonStop 卡死"的站位在此被剔除。
+                    if _grid_rotation_violates(
+                            occupancy, pose, rotation_need,
+                            float(params.rotation_grid_margin_m),
+                            params.rotation_grid_mode, is_staging=False):
+                        continue
+                    if _grid_rotation_violates(
+                            occupancy, staging, rotation_need,
+                            float(params.rotation_grid_margin_m),
+                            params.rotation_grid_mode, is_staging=True):
                         continue
                     clearance = occupancy.clearance(
                         x, y, params.safe_clearance)

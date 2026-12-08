@@ -74,6 +74,20 @@ stationplan_node:
     rotation_clearance_radius: 0.6124
     rotation_clearance_margin: 0.04
 
+    # 占据栅格上的原地旋转安全包络（派工单 #14 第 2 项）。
+    # 上面两项只对**目标物理外廓/节点**（精确几何）度量；栅格是建图时刻的观测，
+    # 与真实世界有误差（实测 lab.pgm 的隔断墙 wall_partition_south 北端比世界墙
+    # 短 10 cm：地图 y=2.20/2.30 空闲，世界墙到 y=2.30），因此栅格侧额外加
+    # rotation_grid_margin_m。**不改只读地图 lab.pgm**，用裕量吸收误差。
+    # rotation_grid_mode 强制范围：
+    #   off          = 不做栅格旋转包络（退回旧行为）
+    #   all          = 站位与预备位姿都强制（全站位强制）
+    #   staging_only = 仅预备位姿强制
+    #   layered      = 分层裕量：站位按 need，预备位姿按 need + rotation_grid_margin_m
+    # 当前默认 off：M2-2（32 节点）覆盖率影响尚未拍板，见 AIMemory/work.log #14 预检表。
+    rotation_grid_margin_m: 0.10
+    rotation_grid_mode: "off"
+
     # staging pose 沿车头反方向后退距离。【假设值】
     staging_offset: 0.60
 

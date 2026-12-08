@@ -82,6 +82,8 @@ targetperception_node:
     lock_consistency_m: 0.05          # 假设值：gate_N2，连续有效帧位置互差上限（N=3 实测饿死）
     lock_consistency_yaw_rad: 0.10    # 假设值：gate_N2，连续有效帧航向互差上限
     require_full_frame_for_lock: true # 双保险：被锁帧必须 partial=False；M2-2 宽目标近距放不下时可关
+    # 派工单 #14 第 1 项：拟合拒收原因节流日志（解决 M2-2“零观测零日志盲查”）
+    reject_log_throttle_s: 2.0
     lock_hold_gate_m: 0.08            # 假设值：锁定后离锁定点超过此值的帧视为可疑漂移，只缓冲不平滑
     lock_hold_gate_yaw_rad: 0.15      # 假设值：同上，航向紧门限
     drift_confirm_frames: 12          # 假设值：连续可疑帧一致到此数才重锁（≈2 s @6 Hz），瞬态漂移整体丢弃

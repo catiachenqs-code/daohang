@@ -124,6 +124,49 @@ class OccupancyGrid2D:
                     return False
         return True
 
+    def is_free_disc(self, x, y, radius):
+        """半径 ``radius`` 的圆是否完全落在自由空间（**任意朝向安全**）。
+
+        用于原地旋转安全包络：精对准阶段车体可能原地转向，碰撞监控的停车多边形
+        （PolygonStop）随朝向扫出整个外接圆，因此不能只按某个朝向的矩形 footprint
+        判空闲，必须按"圆内无任何占据/未知格"判定。
+
+        保守口径：
+        - 圆必须整体落在地图范围内（与 ``is_free_footprint`` 的四角检查一致）；
+        - 只要某个非自由格的**方格本身**与圆相交（按点到格心最近点距离 <= radius）
+          即判失败——比"格心落在圆内"更保守，避免半格误差漏判。
+        """
+        if radius <= 0.0:
+            return True
+        if (x - radius < self.origin[0]
+                or x + radius > self.origin[0] + self.width * self.resolution
+                or y - radius < self.origin[1]
+                or y + radius > self.origin[1] + self.height * self.resolution):
+            return False
+
+        col0 = max(0, int(math.floor((x - radius - self.origin[0]) / self.resolution)))
+        col1 = min(self.width - 1,
+                   int(math.floor((x + radius - self.origin[0]) / self.resolution)))
+        row0 = max(0, int(math.floor((y - radius - self.origin[1]) / self.resolution)))
+        row1 = min(self.height - 1,
+                   int(math.floor((y + radius - self.origin[1]) / self.resolution)))
+        if col1 < col0 or row1 < row0:
+            return False
+
+        cols = np.arange(col0, col1 + 1)
+        rows = np.arange(row0, row1 + 1)
+        cx = self.origin[0] + (cols + 0.5) * self.resolution
+        cy = self.origin[1] + (rows + 0.5) * self.resolution
+        half = 0.5 * self.resolution
+        dx = np.maximum(np.abs(cx - x) - half, 0.0)
+        dy = np.maximum(np.abs(cy - y) - half, 0.0)
+        dist2 = dx[None, :] ** 2 + dy[:, None] ** 2
+        sub = self.data[row0:row1 + 1, col0:col1 + 1]
+        block = sub >= self.occupied_threshold
+        if self.unknown_is_occupied:
+            block |= sub < 0
+        return not bool(np.any(block & (dist2 <= radius * radius + 1e-12)))
+
     def clearance(self, x, y, max_radius):
         """到最近占据格中心的距离，上限为 max_radius（米）。"""
         if max_radius <= 0.0:
@@ -299,6 +342,10 @@ class TransformedOccupancyAdapter:
         gpose = self.grid_from_task.compose(Pose2D(x, y, normalize_angle(yaw)))
         return self.grid.is_free_footprint(
             gpose.x, gpose.y, gpose.yaw, half_length, half_width)
+
+    def is_free_disc(self, x, y, radius):
+        gx, gy = self.grid_from_task.transform_point(x, y)
+        return self.grid.is_free_disc(gx, gy, radius)
 
     def clearance(self, x, y, max_radius):
         gx, gy = self.grid_from_task.transform_point(x, y)

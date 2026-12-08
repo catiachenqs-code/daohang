@@ -18,7 +18,12 @@ docking_node:
     nav_server_timeout_s: 5.0
     tf_timeout_s: 0.20
 
-    lateral_enabled: false
+    # 全向横移精对准（总调度拍板转正，M2-4b 实测胜出）：
+    #   差速模式卡在 0.088 m 横向误差平台被迫重试（22.28 s）；
+    #   全向模式 1 次收敛（15.2 s，truth_pos 0.0561 m，控制残差降 35%）。
+    #   PolygonSlow 介入增加（cm_speed_reductions 14 -> 36）属可接受安全代价。
+    # 回归/对照需要差速模式时用 -p lateral_enabled:=false 覆盖。
+    lateral_enabled: true
 
     max_linear_approach: 0.20        # 假设值
     max_linear_fine: 0.05            # 假设值
