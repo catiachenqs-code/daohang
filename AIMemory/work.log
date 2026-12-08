@@ -455,3 +455,37 @@ Capability used: filesystem-read, shell-exec (wsl.exe), python3 offline replay
 - P3：全节点 **0 Traceback**（docking/fake_arm/gazebo/initpose/nav2_safe/stationplan/targetperception/manager/taskmap/telemetry 均 0），`mock_taskmap` 干净退出。
 - 根因修正（关键）：103 帧离线拆解显示**完整帧自身**偏差 0.061/0.086/0.116/0.117/0.120（均值 0.100），且 y 向系统性偏负（-0.059/-0.075/-0.115/-0.098）——锁定在干净完整帧上底噪也压不进 0.08 m；EMA 污染在本数据里不是主项（离线锁点 0.073 vs 修复前 0.065）。剩余 0.12 m 在 `_fit_flat` 的完整帧中心估计内（角墩/边缘提取），非 tracker 层。
 - 结论：case_1 未达标（锁定偏差 0.12 m），维持扣留 M2-2～M2-4；下一步需总调度批准触碰 `_fit_flat`（本轮按指令未动）。不附放行提示词。
+
+### 2026-12-08 | doubao-exec-p0 | WORK_END
+【派工单 #8 第 1 项交付：103 帧离线实锤完成；离线门禁未过线，按红线停在离线，不跑 Gazebo；需总调度选路】
+- FILES_CREATED（诊断脚本，均只读点云/源码，不改算法）：
+  `scripts/mesh_obj_bbox.py`（网片 OBJ 包围盒实测）、`scripts/flat_truth_verdict.py`（真值坐标系判决）、
+  `scripts/flat_truth_frame_hypothesis.py`（H_odom vs H_const 残差对比）、`scripts/flat_rigid_offset_check.py`、
+  `scripts/flat_block_derived_center.py`（角墩反推网片中心）、`scripts/flat_frame_dump.py`、
+  `scripts/flat_truth_frame_dump.py`、`scripts/flat_surface_layer_analysis.py`、
+  `scripts/flat_zgate_compare.py`（高度门定义对比）、`scripts/flat_quality_table.py`（逐帧质量指标）、
+  `scripts/flat_estimator_lab.py`（估计器实验台）、`scripts/flat_fix_prototype.py`（原型）、
+  `scripts/flat_replay_truthfix.py`（修正真值重算）、`scripts/flat_tf_skew_estimate.py`（TF 时间错位估算）、
+  `scripts/flat_bias_rootcause.py`
+- 几何核对（无配置偏差）：OBJ 中心 (0.0007,-0.0007)、跨度 0.5753、z 0→0.0171（世界 0.520–0.537）、外表面 ±0.2884；
+  角墩中心 ±0.26、边长 0.2 → 竖直面 ±0.16/±0.36、顶面 z=0.50；高度带 0.45–0.60 同时收进网片与角墩顶 5 cm，
+  带内约 85% 的点是角墩竖直面（帧 16：131 点中 116 点 z<0.515）。
+- **重大更正：旧回放真值口径错误**。`lock_quality_gate_replay.load_frames` 用 `truth = T_odom_map ∘ (4.00,1.85)`，
+  但这批帧的 `tf_map_odom` 从 (-0.003,0.013) 变到 (0.075,-0.004)。静止帧 26 判决：H_const（真值恒为 (4.00,1.85)）下
+  u_min=-0.358（期望 -0.360，差 2 mm）、v_max=+0.359（期望 +0.360）；旧口径差 6.4 cm；竖直面残差与 tf_map_odom.x
+  相关系数 0.955。修正后基线：**完整帧均值 0.132、tracker 锁定误差 0.127**，与实跑 0.117/0.127 吻合（旧口径 0.100/0.073 偏低）。
+  结论：map 帧 ≠ odom 帧（偏 7.5 cm）；此前"完整帧自身偏差 0.061–0.120"的口径作废。
+- 0.12 m 真根因（几何，非 `_fit_flat` 实现 bug）：相机低于网面 0.29 m 且横向落在 +v 侧角墩 v 区间 [0.16,0.36] 内 →
+  相机侧角墩外侧面（±0.36）把该侧边界外推 7.2 cm；被遮挡/掠射丢失的一侧网片最外筋线基本无点、边界内缩 6–23 cm
+  （v 远侧平均缺 23 cm）；两侧同向 → 分位中点被拉向相机侧 0.10–0.13 m。用角墩竖直面独立反推中心验证：完整帧拟合中心
+  vs 反推中心 mean 0.114 m（与真值口径无关）。
+- 已试通用化修复（不写死坐标）：先验 `size_z` 驱动的表面层高度门 z∈[size_z-0.005, size_z+0.030] →
+  全部帧中点误差 0.189→0.093，≤0.05 帧数 3→25（58 帧可用）；单边锚定（近/远/强边）反而更差 0.17–0.24；
+  质量判据（点数/跨度/边缘支撑）无法分开好坏帧（最好 5/36）。**离线门禁未达标。**
+- 附带发现：`node.py` 用 `lookup_transform(..., Time())`（最新 TF）而非点云时间戳；离线估算等效时间差中位 +0.09 s
+  （全局最小二乘 +0.048 s），0.2 m/s 下约 2 cm。建议改为按点云 stamp 查询（通用、与场景无关）。
+- 已删除：`scripts/flat_block_icp.py`（角墩面 ICP 配准在多数帧发散，t 最大 -0.946、残差 0.93，结论不可用，不留误导性证据）。
+- 未完成/待拍板：#8 第 2/3 项未执行（离线未过线，按红线不跑 Gazebo）。方案 A（在任务先验里声明支撑结构外廓偏移 +
+  通用"带内竖直面 → 中心"融合）在运动帧的精度**未验证**（角墩反推中心在运动帧抖动 ±7 cm，且两种独立参考估计器
+  在近距离帧均不可靠；静止帧 26 的放置精度为 2 mm）。方案 B（放宽门禁到锁定误差 ≤0.08）预期 0.12→0.06–0.09。
+- 约束遵守：未触碰受保护包（指纹 ddbf574aaccc/16 未动）、未改 `_fit_flat`、未跑 Gazebo、未改任何算法源码。
