@@ -1,4 +1,15 @@
-# 大体积资产/交接原件不入库（源码、脚本、实验数据、文档入库）
+# 大体积资产/交接原件不入库（源码、脚本、实验数据入库）
+# 2026-12-09 起：全部文字文档（md/docx/pptx/pdf 等）一律不入库，仅本地保留；
+# 历史已用 git filter-repo 重写清除，勿再 git add -f 强行加入。
+*.md
+*.markdown
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.pdf
+commit_msg_*.txt
+README.txt
 论文PDF/
 知识库导出PDF/
 仿真(1)/
