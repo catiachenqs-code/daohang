@@ -1069,3 +1069,33 @@ Task: 编写面向非专业听众的项目汇报（通俗版 .md）：技术路�
 Task: 通俗版项目汇报
 Status: **complete（文档已生成并交付；零代码改动、未动车、未跑 Gazebo）**
 - 未改动：任何业务代码、受保护包指纹 ddbf574aaccc / 16、只读 lab.pgm。
+
+### 2026-12-09 17:19 | doubao-main | PROMPT
+> https://github.com/catiachenqs-code/daohang 我发现还是有些个人信息泄露在库里，帮我清除，只要保留代码类的，技术报告这些文字文档全部不留
+
+### 2026-12-09 17:19 | doubao-main | WORK_START
+Task: 清除 GitHub 仓库中的个人信息与全部文字文档（用户确认：本地保留、重写历史+强推、实验数据保留）
+
+### 2026-12-09 17:19 | doubao-main | FILES_MODIFIED
+- D:\导航\.gitignore（新增 *.md/*.markdown/*.docx/*.doc/*.pptx/*.ppt/*.pdf/commit_msg_*.txt/README.txt 一律不入库）
+- git 历史重写（filter-repo，bare 克隆 D:\daohang_cleanup_2026-12-09\rewrite.git）：全历史删除 143 个文档路径（126 md + 7 pptx + 3 docx + 2 markdown + 5 报告txt，含早期误提交的 node_modules 文档与 ~$ 临时 docx）；作者/提交者邮箱统一为 <noreply>；107→88 提交（19 个纯文档提交被剪除）
+- 强推覆盖远端 master 与 fix/four-arm-2026-10-17；本地 reset --mixed 同步，工作区文件全部保留（103 个当前文档转为未跟踪）
+- D:\导航\.git\config user.email 改为 GitHub noreply（仅 repo 级）
+- 新提交 f160856（.gitignore 防再犯规则）已推送
+
+### 2026-12-09 17:19 | doubao-main | WORK_END
+Task: GitHub 个人信息与文字文档清除
+Status: complete
+- 验证：重写后全历史 0 个文档路径；全部提交身份仅 noreply；提交信息无邮箱；跟踪文件中学号/身份证/手机号/邮箱扫描为空；HEAD 2931 文件（代码+配置+实验数据）
+- 保留：ranger_mini_v3_* 代码包、scripts、Fusion建模脚本、maps_snapshot、实验数据（log/jsonl/npz/yaml/json/数据txt 含 report.txt/start.txt/CMakeLists.txt）、LICENSE
+- 本地文档全部完好（抽查 docx/pptx/md 在盘）；完整旧历史备份 D:\daohang_cleanup_2026-12-09\daohang_full_backup.bundle（git bundle verify 通过）
+
+### 2026-12-09 17:19 | doubao-main | NOTE
+- AIMemory 全部 .md 与根目录 AGENTS.md/README.md 等自此仅本地存在，不再入 GitHub；AIMemory 的 .log/.npz/.json 实验数据按用户决定仍入库。
+- 实验日志内含本机路径 C:/Users/<user>（用户名级信息），用户知情选择保留。
+- GitHub 服务端可能短期缓存旧提交 SHA（不可从分支浏览，但直链 SHA 或仍存在）；如需立即彻底清除可联系 GitHub Support 请求 GC；外部 fork/克隆不受本次重写影响。
+- 本地 .git 与 bundle 备份仍含旧历史（用户要求本地保留）；勿将 bundle 或旧对象推回远端。
+### 2026-12-09 17:24 | gemini-4-neon | FILES_CREATED
+- d:\导航\README_GITHUB_DRAFT.md (zero-PII public GitHub README draft for https://github.com/catiachenqs-code/daohang)
+### 2026-12-09 17:24 | gemini-4-neon | NOTE
+Drafted a clean, zero-PII GitHub README locally (`README_GITHUB_DRAFT.md`, untracked due to `*.md` in `.gitignore`) matching the exact tracked packages in HEAD and verified M2 simulation metrics (`experiments/2026-12-08_m2_navigation_docking.md`). Did not overwrite local `README.md` or push to remote.
